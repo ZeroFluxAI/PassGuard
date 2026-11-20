@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:watch": "vitest",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:e2e": "playwright test --config playwright.config.js"
   },
   "keywords": [],
   "author": "",

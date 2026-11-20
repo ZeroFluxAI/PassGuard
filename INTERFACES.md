@@ -1,7 +1,7 @@
 # PassGuard Shared JavaScript Interface Contract
 
 Version: 1.1
-Status: Owner-approved corrective amendment; Antigravity ratification pending
+Status: v1.1 ratified with comments by Antigravity; comments resolved for integration
 
 ## 1. General rules
 

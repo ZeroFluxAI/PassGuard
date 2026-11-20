@@ -41,7 +41,7 @@ Date: 2026-11-20
 - **Alternatives considered**: UTF-16 code units (rejected because emoji count twice); grapheme clusters (rejected because segmentation behavior requires additional runtime assumptions).
 - **Security implications**: This changes displayed and audited lengths for some Unicode input. It does not change input bytes or normalize passwords.
 - **Affected modules**: `src/modules/password-analyzer.js`, `src/modules/policy-auditor.js`, `INTERFACES.md`.
-- **Approval status**: Approved by the task owner for corrective implementation; Antigravity ratification is pending before shared integration.
+- **Approval status**: Approved by the task owner and ratified with comments by Antigravity; review comments were resolved before UI integration.
 
 ## Decision: Diagnostics report capabilities, not application guarantees
 

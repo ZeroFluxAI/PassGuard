@@ -41,3 +41,33 @@ Privacy tests assert that the tested module calls do not invoke `fetch`, `XMLHtt
 ### Remaining work
 
 Obtain Antigravity ratification for the amended length contract and project-owner review before starting application UI integration.
+
+
+## Log Entry: 2026-11-20 - UI integration
+
+### Files changed
+
+- `index.html` - added navigation and three independent application sections; password fields use `autocomplete=off`.
+- `src/main.js` - connected analysis, editable policy audit, and diagnostics actions; renders results through created DOM nodes and `textContent`.
+- `src/styles/main.css` - added responsive card, form, result, status, focus, and reduced-motion styling.
+- `src/modules/password-analyzer.js` - applied Unicode mode to repeated-code-point regular expressions per ratified review comment.
+- `tests/modules/password-analyzer.test.js` - added a repeated supplementary-character regression.
+- `package.json` - added the `test:e2e` command.
+- `playwright.config.js` - configured a production-preview test server.
+- `tests/e2e/application.pw.js` - added section interaction and network/storage/console instrumentation checks using synthetic values.
+- `INTERFACES.md`, `DECISIONS.md`, and `TASKS.md` - recorded ratification, integration scope, and verification limitations.
+
+### Verification
+
+- Final `npm.cmd test`: 4 files passed; 43 tests passed.
+- Final `npm.cmd run lint`: passed.
+- Final `npm.cmd run build`: passed.
+- `npm.cmd run test:e2e`: 4 browser cases could not launch because the Playwright Chromium executable was missing. The approved full and headless-shell download attempts made no progress and were stopped.
+
+### Security and privacy scope
+
+Application result rendering uses DOM node creation and `textContent`; passwords are not included in result content. Inputs are not intentionally persisted. The new browser test instruments network APIs, storage, cookies, IndexedDB, and console calls across the three actions. Those browser assertions were not executed because Chromium could not be installed in this environment. Existing unit tests verify the imported module calls only. No application-wide privacy guarantee is claimed until browser-level checks run successfully. Browser password-manager and extension behavior is outside the application's control and this verification scope.
+
+### Commit hashes
+
+Integration commits will be recorded in the handoff after commit.

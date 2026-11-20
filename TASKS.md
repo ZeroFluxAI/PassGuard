@@ -56,4 +56,14 @@ Agents must update this file with evidence and completion status.
 - [x] Added module-scope privacy checks for `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, Web Storage, cookies, and IndexedDB. These tests do not claim application-wide behavior before UI integration.
 - [x] Standardized analyzer and policy length as Unicode code points; updated `INTERFACES.md` to v1.1.
 - **Verification**: 42 Vitest tests passed; production build passed; ESLint passed.
-- **Pending**: Antigravity ratification of the Unicode contract amendment and project-owner review before UI integration.
+- **Status**: Antigravity returned RATIFIED WITH COMMENTS; the Unicode contract and regex comments were resolved before UI integration.
+
+
+## Codex UI integration phase - 2026-11-20
+
+- [x] Added separate password analysis, editable policy audit, and browser diagnostics sections to the Vite application shell.
+- [x] Rendered user-derived results with DOM text nodes and `textContent`; no password result is echoed.
+- [x] Added Playwright coverage for all three sections and browser-level network, storage, and console counters.
+- **Verification**: Vitest 43 passed; lint passed; production build passed. Playwright cases are authored but could not launch because the Chromium executable was unavailable and the browser download stalled.
+- **Limitations**: Browser/extension password managers are outside the application's storage instrumentation. Browser-level privacy checks remain unverified until Playwright Chromium is available.
+- **Status**: UI integration is committed on `codex/generator`; not merged into `main`.

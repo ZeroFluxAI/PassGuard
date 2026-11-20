@@ -232,13 +232,13 @@ export function analyzePassword(password) {
   }
 
   // 2. Check for single character repetitions (e.g. 'aaaaaa', '11111')
-  const isSingleCharRepeated = length > 1 && /^(.)\1+$/.test(password);
+  const isSingleCharRepeated = length > 1 && /^(.)\1+$/u.test(password);
   if (isSingleCharRepeated) {
     warnings.push('Repeating a single character provides virtually no security.');
   }
 
   // 3. Check for consecutive repeated character clusters (e.g. 'aaa', '111')
-  const consecutiveRuns = password.match(/(.)\1{2,}/g) || [];
+  const consecutiveRuns = password.match(/(.)\1{2,}/gu) || [];
   if (consecutiveRuns.length > 0 && !isSingleCharRepeated) {
     warnings.push('Contains consecutive repeated characters, which reduces effective entropy.');
   }

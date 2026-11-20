@@ -184,6 +184,12 @@ describe('Password Analyzer Module', () => {
       const result = analyzePassword('e\u0301');
       assert.equal(result.length, 2);
     });
+
+    it('detects repeated supplementary characters as repeated code points', () => {
+      const repeatedEmoji = String.fromCodePoint(0x1f600).repeat(3);
+      const result = analyzePassword(repeatedEmoji);
+      assert.ok(result.warnings.some((warning) => warning.includes('Repeating a single character')));
+    });
   });
 
   describe('Edge Cases and Large Inputs', () => {
