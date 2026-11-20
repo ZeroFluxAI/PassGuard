@@ -44,9 +44,7 @@ auditPasswordPolicy(password, policy)
 
 ## Status
 
-All tasks initially pending.
-
-Agents must update this file with evidence and completion status.
+Initial task baseline; current progress and verification are recorded in the phase entries below.
 
 
 ## Codex corrective phase ? 2026-11-20
@@ -72,6 +70,24 @@ Agents must update this file with evidence and completion status.
 ## Final browser verification - 2026-11-20
 
 - Playwright 1.65.1 required Chromium revision 1255; its matching Chromium and headless-shell executables were found in the local Playwright cache. No additional browser download was performed.
-- **Result**: 4 Playwright tests passed, including all three tool sections and privacy instrumentation.
+- **Result at that phase**: 4 Playwright tests passed, including all three tool sections and privacy instrumentation.
 - **Final suite**: 43 Vitest tests passed; ESLint passed; production build passed.
 - No code changes were needed for the final verification phase.
+
+
+## Release preparation - 2026-11-20
+
+- [x] Added README setup/test instructions and security scope documentation.
+- [x] Reviewed mobile, tablet, and desktop layouts in Playwright at 390 px, 768 px, and 1440 px; no horizontal overflow or visible layout defect found.
+- [x] Final unit tests, browser tests, lint, and production build results recorded in the release handoff.
+- **Results**: Vitest 43 passed; Playwright 5 passed; ESLint passed; production build passed.
+- **Status**: Release candidate prepared for final review; not merged into `main`.
+
+
+## Release verification detail - 2026-11-20
+
+- **Vitest**: 4 files, 43 tests passed.
+- **Playwright**: 5 tests passed, including the 3 tool flows, browser privacy instrumentation, and responsive measurements at 390 px, 768 px, and 1440 px. No document-width overflow was observed.
+- **ESLint**: passed.
+- **Production build**: passed with Vite 8.3.8.
+- Screenshot review found no verified UI defect requiring an application functionality change.

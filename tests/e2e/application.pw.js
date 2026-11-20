@@ -108,3 +108,36 @@ test("all tool actions avoid network, storage, and console side effects", async 
   expect(externalRequests).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
+
+
+test("responsive layouts fit mobile, tablet, and desktop viewports", async ({ page }, testInfo) => {
+  const viewports = [
+    { name: "mobile", width: 390, height: 844, columns: 1 },
+    { name: "tablet", width: 768, height: 1024, columns: 2 },
+    { name: "desktop", width: 1440, height: 900, columns: 2 }
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto("/");
+    await page.getByLabel("Password to analyze").fill(analysisFixture);
+    await page.getByRole("button", { name: "Analyze password" }).click();
+    await page.getByLabel("Password to audit").fill(policyFixture);
+    await page.getByRole("button", { name: "Audit against policy" }).click();
+    await page.getByRole("button", { name: "Run diagnostics" }).click();
+
+    const measurements = await page.evaluate(() => ({
+      viewportWidth: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      toolColumns: getComputedStyle(document.querySelector(".tool-grid")).gridTemplateColumns.split(" ").length,
+      diagnosticColumns: getComputedStyle(document.querySelector(".diagnostic-list")).gridTemplateColumns.split(" ").length
+    }));
+    expect(measurements.documentWidth).toBeLessThanOrEqual(measurements.viewportWidth);
+    expect(measurements.toolColumns).toBe(viewport.columns);
+    expect(measurements.diagnosticColumns).toBe(viewport.columns);
+    await expect(page.locator("#analysis-result .result-heading")).toBeVisible();
+    await expect(page.locator("#policy-result .result-heading")).toBeVisible();
+    await expect(page.locator("#diagnostics-result .diagnostic-list")).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath(`layout-${viewport.name}.png`), fullPage: true });
+  }
+});

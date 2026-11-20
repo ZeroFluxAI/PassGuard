@@ -93,3 +93,33 @@ Application result rendering uses DOM node creation and `textContent`; passwords
 ### Scope note
 
 Browser privacy assertions apply to the tested interactions in the tested Chromium runtime. They do not cover browser extensions, password managers, other browsers, or every possible app state.
+
+
+## Log Entry: 2026-11-20 - Release preparation
+
+### Review and changes
+
+- Added `README.md` with requirements, setup, development, production preview, unit checks, and Playwright instructions.
+- Added `SECURITY.md` documenting tested evidence, diagnostic limits, score limitations, browser extensions/password managers, and unavailable product scope.
+- Made the Playwright preview server command select `npm.cmd` on Windows and `npm` on other platforms.
+- Added responsive Playwright checks and screenshots at 390 x 844 (mobile), 768 x 1024 (tablet), and 1440 x 900 (desktop).
+- Updated `TASKS.md` to report the release results and replace the stale initial-status note.
+- Visual screenshot review found no verified layout defect. No application functionality was changed.
+
+### Final verification
+
+- `npm.cmd test`: 4 files passed; 43 tests passed.
+- `npm.cmd run test:e2e`: 5 tests passed in 4.2 seconds. All three tool flows and the privacy instrumentation passed.
+- Responsive assertions passed at all three viewport sizes. The layouts had no horizontal overflow; tool and diagnostic card columns matched the expected mobile/tablet/desktop grid.
+- `npm.cmd run lint`: passed.
+- `npm.cmd run build`: passed with Vite 8.3.8 (8 modules transformed; 73 ms).
+- `git diff --check`: passed.
+- Source scan found no `innerHTML`/`outerHTML`, storage APIs, network APIs, or console calls in the application entry point, modules, or HTML.
+
+### Remaining limitations
+
+Browser evidence covers Playwright Chromium 159.0.8154.6 and the tested workflows/viewports only. It does not cover other browsers, extensions, password managers, all future code paths, or every device vulnerability. Password and passphrase generation are not yet part of the UI.
+
+### Commit hashes
+
+Release-preparation commits will be listed in the handoff after commit.
