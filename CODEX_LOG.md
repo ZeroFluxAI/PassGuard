@@ -72,3 +72,24 @@ Application result rendering uses DOM node creation and `textContent`; passwords
 
 - UI integration: `58420bcb491a527d7549142828353137f46810d2`.
 - Verification handoff: documented in the final handoff report.
+
+
+## Log Entry: 2026-11-20 - Final browser verification
+
+### Browser launch investigation
+
+- Playwright Test 1.65.1 expected Chromium revision 1255. The earlier launch error named the missing `chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe` path.
+- No system Edge, Chrome, or Firefox executable was found in the standard install paths or command search.
+- A later cache inspection found both Playwright Chromium 159.0.8154.6 and its matching headless shell installed under `%LOCALAPPDATA%\ms-playwright`, with both expected executables present. No additional download was performed.
+
+### Final verification results
+
+- `npm.cmd run test:e2e`: 4 passed in 31.9 seconds. The analysis, editable policy, and diagnostics interactions passed. The combined test observed zero intercepted network API calls, zero external requests, zero storage/cookie/IndexedDB accesses, zero console calls, and zero page errors during the tested interactions.
+- `npm.cmd test`: 4 files passed; 43 tests passed.
+- `npm.cmd run lint`: passed.
+- `npm.cmd run build`: passed.
+- No application code fixes were required in this final verification phase.
+
+### Scope note
+
+Browser privacy assertions apply to the tested interactions in the tested Chromium runtime. They do not cover browser extensions, password managers, other browsers, or every possible app state.

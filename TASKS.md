@@ -64,6 +64,14 @@ Agents must update this file with evidence and completion status.
 - [x] Added separate password analysis, editable policy audit, and browser diagnostics sections to the Vite application shell.
 - [x] Rendered user-derived results with DOM text nodes and `textContent`; no password result is echoed.
 - [x] Added Playwright coverage for all three sections and browser-level network, storage, and console counters.
-- **Verification**: Vitest 43 passed; lint passed; production build passed. Playwright cases are authored but could not launch because the Chromium executable was unavailable and the browser download stalled.
-- **Limitations**: Browser/extension password managers are outside the application's storage instrumentation. Browser-level privacy checks remain unverified until Playwright Chromium is available.
+- **Verification**: Vitest 43 passed; lint passed; production build passed; all 4 Playwright browser tests passed with the cached Playwright Chromium runtime.
+- **Limitations**: Browser/extension password managers and browsers other than the tested Chromium runtime are outside the completed storage instrumentation run.
 - **Status**: UI integration is committed on `codex/generator`; not merged into `main`.
+
+
+## Final browser verification - 2026-11-20
+
+- Playwright 1.65.1 required Chromium revision 1255; its matching Chromium and headless-shell executables were found in the local Playwright cache. No additional browser download was performed.
+- **Result**: 4 Playwright tests passed, including all three tool sections and privacy instrumentation.
+- **Final suite**: 43 Vitest tests passed; ESLint passed; production build passed.
+- No code changes were needed for the final verification phase.
