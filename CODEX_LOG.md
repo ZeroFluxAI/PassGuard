@@ -122,4 +122,4 @@ Browser evidence covers Playwright Chromium 159.0.8154.6 and the tested workflow
 
 ### Commit hashes
 
-Release-preparation commits will be listed in the handoff after commit.
+Release-preparation commit: `b3711784613a22fd9d5001746972ec6faffda5bf`. Verification-log follow-up: see the final handoff report.
