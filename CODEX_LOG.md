@@ -70,4 +70,5 @@ Application result rendering uses DOM node creation and `textContent`; passwords
 
 ### Commit hashes
 
-Integration commits will be recorded in the handoff after commit.
+- UI integration: `58420bcb491a527d7549142828353137f46810d2`.
+- Verification handoff: documented in the final handoff report.
