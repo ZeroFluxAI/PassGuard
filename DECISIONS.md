@@ -22,3 +22,11 @@ Every significant architecture change must include:
 - Security implications.
 - Affected modules.
 - Approval status.
+
+## Decision: Shared module interface contract
+
+Date: 2026-11-20
+
+The project will use the shared JavaScript interfaces documented in INTERFACES.md.
+Codex and Antigravity must follow those interfaces when implementing their assigned modules.
+Any interface changes require prior documentation and agreement from both agents.
