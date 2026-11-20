@@ -1,13 +1,42 @@
-﻿# Codex Development Log
+# Codex Development Log
 
-Branch: codex/generator
+Branch: `codex/generator`
 
-Record:
-- Date
-- Task
-- Files changed
-- Implementation details
-- Tests executed
-- Actual results
-- Commit hash
-- Remaining work
+## Log Entry: 2026-11-20 ? Auditor corrective phase
+
+### Scope
+
+Corrected the auditor-owned modules and tests on the Codex branch as authorized. No application UI integration was started, and the `antigravity/auditor` branch was not modified.
+
+### Files changed
+
+- `DECISIONS.md` ? recorded the code-point length standard and narrowed diagnostic claims.
+- `INTERFACES.md` ? amended to v1.1 with explicit Unicode code-point semantics and honest unsupported states; Antigravity ratification remains pending.
+- `TASKS.md` ? recorded corrective scope, verification, and pending review.
+- `src/modules/password-analyzer.js` ? reports length in Unicode code points.
+- `src/modules/policy-auditor.js` ? applies code-point length to min/max rules and messages.
+- `src/modules/security-diagnostics.js` ? tests `getRandomValues()` callability without asserting entropy quality; does not inspect storage; reports storage and application-wide data flow as unsupported.
+- `tests/modules/password-analyzer.test.js` ? Vitest registration, retained inherited scenarios, plus emoji and combining-mark length tests.
+- `tests/modules/policy-auditor.test.js` ? Vitest registration, retained inherited scenarios, plus emoji and combining-mark policy tests.
+- `tests/modules/security-diagnostics.test.js` ? Vitest registration and corrected capability/unverifiable-condition tests.
+- `tests/security/privacy-guarantees.test.js` ? Vitest tests for network APIs and storage APIs, using synthetic fixtures and checking module behavior only.
+
+### Verification
+
+- Initial Vitest run: 41 passed, 1 failed because a policy test still expected the old ?characters? wording. Updated the assertion to the documented ?code points? wording.
+- Final `npm.cmd test`: 4 test files passed; 42 tests passed. The 36 inherited scenarios were retained and 6 cases were added.
+- Final `npm.cmd run build`: passed (Vite 8.3.8).
+- `npm.cmd run lint`: passed.
+- `git diff --check`: passed.
+
+### Verification scope and limitations
+
+Privacy tests assert that the tested module calls do not invoke `fetch`, `XMLHttpRequest`, `WebSocket`, or `sendBeacon`, do not call console methods, and do not access Web Storage, cookies, or IndexedDB. They do not prove behavior of the not-yet-integrated application UI. The diagnostics module cannot verify storage persistence or application-wide data flow and reports those checks as unsupported. Random output quality is not assessed. Length uses Unicode code points; combining marks are counted separately from their base characters.
+
+### Commit hashes
+
+Implementation and documentation commits will be recorded in the handoff after commit.
+
+### Remaining work
+
+Obtain Antigravity ratification for the amended length contract and project-owner review before starting application UI integration.

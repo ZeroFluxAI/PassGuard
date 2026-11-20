@@ -47,3 +47,13 @@ auditPasswordPolicy(password, policy)
 All tasks initially pending.
 
 Agents must update this file with evidence and completion status.
+
+
+## Codex corrective phase ? 2026-11-20
+
+- [x] Corrected diagnostics to test API callability only and label storage/application data-flow conditions unsupported when they cannot be verified without inspecting user data.
+- [x] Converted the 36 inherited auditor test scenarios to Vitest and retained them; added 6 diagnostic and Unicode cases.
+- [x] Added module-scope privacy checks for `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, Web Storage, cookies, and IndexedDB. These tests do not claim application-wide behavior before UI integration.
+- [x] Standardized analyzer and policy length as Unicode code points; updated `INTERFACES.md` to v1.1.
+- **Verification**: 42 Vitest tests passed; production build passed; ESLint passed.
+- **Pending**: Antigravity ratification of the Unicode contract amendment and project-owner review before UI integration.

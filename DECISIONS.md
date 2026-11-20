@@ -1,4 +1,4 @@
-﻿# Technical Decisions
+# Technical Decisions
 
 ## Initial decisions
 
@@ -30,3 +30,26 @@ Date: 2026-11-20
 The project will use the shared JavaScript interfaces documented in INTERFACES.md.
 Codex and Antigravity must follow those interfaces when implementing their assigned modules.
 Any interface changes require prior documentation and agreement from both agents.
+
+
+## Decision: Password length is measured in Unicode code points
+
+Date: 2026-11-20
+
+- **Decision**: Analyzer output length and policy `minLength`/`maxLength` use Unicode code points, counted with ECMAScript string iteration. Combining marks count as separate code points; grapheme clusters are not counted.
+- **Reason**: This gives consistent counts across analysis and policy checks and avoids counting a supplementary-plane emoji as two UTF-16 code units.
+- **Alternatives considered**: UTF-16 code units (rejected because emoji count twice); grapheme clusters (rejected because segmentation behavior requires additional runtime assumptions).
+- **Security implications**: This changes displayed and audited lengths for some Unicode input. It does not change input bytes or normalize passwords.
+- **Affected modules**: `src/modules/password-analyzer.js`, `src/modules/policy-auditor.js`, `INTERFACES.md`.
+- **Approval status**: Approved by the task owner for corrective implementation; Antigravity ratification is pending before shared integration.
+
+## Decision: Diagnostics report capabilities, not application guarantees
+
+Date: 2026-11-20
+
+- **Decision**: Diagnostics may probe API availability/callability, but must not inspect existing storage or claim entropy quality or application-wide privacy. Storage behavior and local-only data flow are reported as `unsupported` because this module cannot verify them non-invasively.
+- **Reason**: Presence of a browser capability does not establish its security quality or the behavior of the full application.
+- **Alternatives considered**: Inspecting credential-like storage keys (rejected as unrelated user-data inspection and insufficient evidence); random-output sampling (rejected as an entropy quality test).
+- **Security implications**: Diagnostic results are narrower and avoid implying verification that did not occur.
+- **Affected modules**: `src/modules/security-diagnostics.js`, its tests, `INTERFACES.md`.
+- **Approval status**: Approved by the task owner in the corrective phase request.

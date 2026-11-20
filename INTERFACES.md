@@ -1,7 +1,7 @@
-﻿# PassGuard Shared JavaScript Interface Contract
+# PassGuard Shared JavaScript Interface Contract
 
-Version: 1.0
-Status: Proposed for both agents to adopt
+Version: 1.1
+Status: Owner-approved corrective amendment; Antigravity ratification pending
 
 ## 1. General rules
 
@@ -76,7 +76,7 @@ Output:
 {
   score: number,          // 0 to 100
   strength: string,       // "very-weak", "weak", "moderate", "strong", "very-strong"
-  length: number,
+  length: number,          // Unicode code points (ECMAScript string iteration)
   characterClasses: {
     lowercase: boolean,
     uppercase: boolean,
@@ -100,7 +100,7 @@ Module: src/modules/policy-auditor.js
 
 ### auditPasswordPolicy(password, policy)
 
-Input policy:
+Input policy (length values are Unicode code points):
 {
   minLength: number,
   requireUppercase: boolean,
@@ -123,6 +123,8 @@ Output:
   ],
   failures: string[]
 }
+
+Length measurement: `minLength`, `maxLength`, and the returned current length use Unicode code points (ECMAScript string iteration). Combining marks count separately; grapheme clusters are not measured.
 
 Requirements:
 - Validate policy configuration.
@@ -155,6 +157,7 @@ Requirements:
 - Do not transmit diagnostic results.
 - Do not claim to detect every browser or device vulnerability.
 - Clearly distinguish unsupported features from security failures.
+- Capability checks must not claim to assess random output entropy, inspect user storage, or prove application-wide privacy behavior. Use `unsupported` when a condition cannot be verified non-invasively.
 
 ## 7. Error handling
 
