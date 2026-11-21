@@ -4,13 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="PassGuard: local password strength analysis, policy auditing, and browser capability checks.">
+  <meta name="description" content="PassGuard: generate and review passwords locally, audit password policies, and inspect browser capabilities.">
   <title>PassGuard - Password Security Laboratory</title>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="PassGuard home">PassGuard</a>
     <nav class="site-nav" aria-label="Main navigation">
+      <a href="#password-generator">Password</a>
+      <a href="#passphrase-generator">Passphrase</a>
       <a href="#analysis">Analyze</a>
       <a href="#policy">Policy audit</a>
       <a href="#diagnostics">Diagnostics</a>
@@ -22,14 +24,75 @@
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">PASSWORD SECURITY LABORATORY</p>
       <h1 id="page-title">Understand the strength of a password.</h1>
-      <p class="intro">Analyze a password, check it against an editable policy, and inspect browser capabilities. Each tool runs in this page and displays results without echoing your password.</p>
+      <p class="intro">Generate a password or passphrase, review strength, audit a policy, and inspect browser capabilities. Generated values appear only in their result area; analysis and audit results do not repeat the entered value.</p>
       <p class="privacy-note">Password length is counted in Unicode code points. Combining marks count separately from their base characters.</p>
     </section>
 
     <div class="tool-grid">
-      <section class="tool-card" id="analysis" aria-labelledby="analysis-title">
+      <section class="tool-card" id="password-generator" aria-labelledby="password-generator-title">
         <div class="section-heading">
           <span class="step-number" aria-hidden="true">01</span>
+          <div>
+            <p class="eyebrow">SECURE GENERATION</p>
+            <h2 id="password-generator-title">Password generator</h2>
+          </div>
+        </div>
+        <p class="section-description">Choose a length and the character classes to include. Every selected class will be represented.</p>
+        <form id="password-generator-form" class="tool-form">
+          <label for="password-length">Password length (8-128 characters)</label>
+          <input id="password-length" name="length" type="number" min="8" max="128" step="1" value="20" inputmode="numeric">
+          <fieldset class="policy-fields">
+            <legend>Character classes</legend>
+            <div class="checkbox-grid">
+              <label class="checkbox-line"><input name="uppercase" type="checkbox" checked> Uppercase letters</label>
+              <label class="checkbox-line"><input name="lowercase" type="checkbox" checked> Lowercase letters</label>
+              <label class="checkbox-line"><input name="numbers" type="checkbox" checked> Numbers</label>
+              <label class="checkbox-line"><input name="symbols" type="checkbox" checked> Symbols</label>
+              <label class="checkbox-line"><input name="excludeAmbiguous" type="checkbox"> Exclude I, l, 1, O, 0, and |</label>
+            </div>
+          </fieldset>
+          <button class="button button-primary" type="submit">Generate password</button>
+        </form>
+        <div id="password-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true">
+          <p class="result-placeholder">A generated password will appear here.</p>
+        </div>
+      </section>
+
+      <section class="tool-card" id="passphrase-generator" aria-labelledby="passphrase-generator-title">
+        <div class="section-heading">
+          <span class="step-number" aria-hidden="true">02</span>
+          <div>
+            <p class="eyebrow">WORD-BASED GENERATION</p>
+            <h2 id="passphrase-generator-title">Passphrase generator</h2>
+          </div>
+        </div>
+        <p class="section-description">Choose how many bundled words to combine and how to format the phrase.</p>
+        <form id="passphrase-generator-form" class="tool-form">
+          <div class="number-fields">
+            <label for="passphrase-word-count">Word count (3-10)
+              <input id="passphrase-word-count" name="wordCount" type="number" min="3" max="10" step="1" value="8" inputmode="numeric">
+            </label>
+            <label for="passphrase-separator">Separator (1-8 code points)
+              <input id="passphrase-separator" name="separator" type="text" value="-" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+          <fieldset class="policy-fields">
+            <legend>Optional formatting</legend>
+            <div class="checkbox-grid">
+              <label class="checkbox-line"><input name="capitalize" type="checkbox"> Capitalize each word</label>
+              <label class="checkbox-line"><input name="includeNumber" type="checkbox"> Add a four-digit suffix</label>
+            </div>
+          </fieldset>
+          <button class="button button-primary" type="submit">Generate passphrase</button>
+        </form>
+        <div id="passphrase-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true">
+          <p class="result-placeholder">A generated passphrase will appear here.</p>
+        </div>
+      </section>
+
+      <section class="tool-card" id="analysis" aria-labelledby="analysis-title">
+        <div class="section-heading">
+          <span class="step-number" aria-hidden="true">03</span>
           <div>
             <p class="eyebrow">STRENGTH REVIEW</p>
             <h2 id="analysis-title">Password analysis</h2>
@@ -51,7 +114,7 @@
 
       <section class="tool-card" id="policy" aria-labelledby="policy-title">
         <div class="section-heading">
-          <span class="step-number" aria-hidden="true">02</span>
+          <span class="step-number" aria-hidden="true">04</span>
           <div>
             <p class="eyebrow">RULE CHECK</p>
             <h2 id="policy-title">Password policy audit</h2>
@@ -95,7 +158,7 @@
 
       <section class="tool-card diagnostics-card" id="diagnostics" aria-labelledby="diagnostics-title">
         <div class="section-heading">
-          <span class="step-number" aria-hidden="true">03</span>
+          <span class="step-number" aria-hidden="true">05</span>
           <div>
             <p class="eyebrow">BROWSER CAPABILITIES</p>
             <h2 id="diagnostics-title">Security diagnostics</h2>

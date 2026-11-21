@@ -3,6 +3,68 @@ import { test, expect } from "@playwright/test";
 const analysisFixture = "synthetic-analysis-fixture-42!";
 const policyFixture = "synthetic-policy-fixture-17!";
 
+
+test("password generator honors selected classes and renders a plain-text result", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Password generator" })).toBeVisible();
+  await page.locator("#password-length").fill("32");
+  await page.getByLabel("Lowercase letters").uncheck();
+  await page.getByLabel("Exclude I, l, 1, O, 0, and |").check();
+  await page.getByRole("button", { name: "Generate password" }).click();
+  const metadata = await page.locator("#password-generation-result .generated-value").evaluate((output) => {
+    const value = output.textContent;
+    return {
+      length: [...value].length,
+      uppercase: /[A-Z]/.test(value),
+      lowercase: /[a-z]/.test(value),
+      numbers: /[0-9]/.test(value),
+      symbols: /[^a-zA-Z0-9]/.test(value),
+      ambiguous: /[Il1O0|]/.test(value),
+      textOnly: output.children.length === 0
+    };
+  });
+  expect(metadata).toEqual({ length: 32, uppercase: true, lowercase: false, numbers: true, symbols: true, ambiguous: false, textOnly: true });
+});
+
+test("passphrase generator honors count, separator, capitalization, and number settings", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Passphrase generator" })).toBeVisible();
+  await page.locator("#passphrase-word-count").fill("5");
+  await page.locator("#passphrase-separator").fill(".");
+  await page.getByLabel("Capitalize each word").check();
+  await page.getByLabel("Add a four-digit suffix").check();
+  await page.getByRole("button", { name: "Generate passphrase" }).click();
+  const metadata = await page.locator("#passphrase-generation-result .generated-value").evaluate((output) => {
+    const parts = output.textContent.split(".");
+    const words = parts.slice(0, -1);
+    return {
+      wordCount: words.length,
+      capitalized: words.every((word) => /^[A-Z][a-z]+$/.test(word)),
+      numberSuffix: /^\d{4}$/.test(parts.at(-1)),
+      textOnly: output.children.length === 0
+    };
+  });
+  expect(metadata).toEqual({ wordCount: 5, capitalized: true, numberSuffix: true, textOnly: true });
+});
+
+
+test("both generators fail closed when Web Crypto throws", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__randomCalls = 0;
+    Object.defineProperty(window.crypto, "getRandomValues", {
+      configurable: true,
+      value() { window.__randomCalls += 1; throw new Error("synthetic provider failure"); }
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Generate password" }).click();
+  await page.getByRole("button", { name: "Generate passphrase" }).click();
+  await expect(page.locator("#password-generation-result")).toContainText("Secure randomness is unavailable or failed");
+  await expect(page.locator("#passphrase-generation-result")).toContainText("Secure randomness is unavailable or failed");
+  const result = await page.evaluate(() => ({ calls: window.__randomCalls, outputs: document.querySelectorAll(".generated-value").length }));
+  expect(result).toEqual({ calls: 2, outputs: 0 });
+});
+
 test("analysis section renders results without echoing the entered value", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Password analysis" })).toBeVisible();
@@ -97,6 +159,8 @@ test("all tool actions avoid network, storage, and console side effects", async 
   });
 
   await page.goto("/");
+  await page.getByRole("button", { name: "Generate password" }).click();
+  await page.getByRole("button", { name: "Generate passphrase" }).click();
   await page.getByLabel("Password to analyze").fill(analysisFixture);
   await page.getByRole("button", { name: "Analyze password" }).click();
   await page.getByLabel("Password to audit").fill(policyFixture);
@@ -120,6 +184,10 @@ test("responsive layouts fit mobile, tablet, and desktop viewports", async ({ pa
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto("/");
+    await page.getByRole("button", { name: "Generate password" }).click();
+    await page.getByRole("button", { name: "Generate passphrase" }).click();
+    await expect(page.locator("#password-generation-result .generated-value")).toBeVisible();
+    await expect(page.locator("#passphrase-generation-result .generated-value")).toBeVisible();
     await page.getByLabel("Password to analyze").fill(analysisFixture);
     await page.getByRole("button", { name: "Analyze password" }).click();
     await page.getByLabel("Password to audit").fill(policyFixture);
@@ -130,14 +198,19 @@ test("responsive layouts fit mobile, tablet, and desktop viewports", async ({ pa
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,
       toolColumns: getComputedStyle(document.querySelector(".tool-grid")).gridTemplateColumns.split(" ").length,
-      diagnosticColumns: getComputedStyle(document.querySelector(".diagnostic-list")).gridTemplateColumns.split(" ").length
+      diagnosticColumns: getComputedStyle(document.querySelector(".diagnostic-list")).gridTemplateColumns.split(" ").length,
+      navLabelsStayOnOneLine: [...document.querySelectorAll(".site-nav a")].every((link) => getComputedStyle(link).whiteSpace === "nowrap")
     }));
     expect(measurements.documentWidth).toBeLessThanOrEqual(measurements.viewportWidth);
     expect(measurements.toolColumns).toBe(viewport.columns);
     expect(measurements.diagnosticColumns).toBe(viewport.columns);
+    expect(measurements.navLabelsStayOnOneLine).toBe(true);
+    await expect(page.locator("#password-generation-result .generated-value")).toBeVisible();
+    await expect(page.locator("#passphrase-generation-result .generated-value")).toBeVisible();
     await expect(page.locator("#analysis-result .result-heading")).toBeVisible();
     await expect(page.locator("#policy-result .result-heading")).toBeVisible();
     await expect(page.locator("#diagnostics-result .diagnostic-list")).toBeVisible();
+    await page.reload();
     await page.screenshot({ path: testInfo.outputPath(`layout-${viewport.name}.png`), fullPage: true });
   }
 });

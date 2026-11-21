@@ -123,3 +123,32 @@ Browser evidence covers Playwright Chromium 159.0.8154.6 and the tested workflow
 ### Commit hashes
 
 Release-preparation commit: `b3711784613a22fd9d5001746972ec6faffda5bf`. Verification-log follow-up: see the final handoff report.
+
+
+## Log Entry: 2026-11-20 - Password and passphrase generation
+
+### Changes
+
+- Added password generation with configurable length, character classes, and ambiguous-character exclusion.
+- Added passphrase generation from the bundled 256-word list with configurable word count and separator, capitalization, and an optional four-digit suffix.
+- Added Web Crypto 32-bit rejection sampling and fail-closed handling for unavailable or failing randomness.
+- Integrated separate generator sections into the existing Vite UI. Rendered results as text nodes; generation does not add application storage, logging, or network calls.
+- Added unit and browser coverage for generator requirements, failures, privacy instrumentation, and responsive layouts; updated README and SECURITY.md.
+- Final screenshot review at mobile, tablet, and desktop sizes found no additional verified layout defect.
+
+### Verification
+
+- `npm.cmd test`: 7 files passed; 66 tests passed.
+- `npm.cmd run test:e2e`: 8 tests passed, including both generators, fail-closed behavior, analysis, editable policy auditing, diagnostics, privacy instrumentation, and responsive checks at 390 × 844, 768 × 1024, and 1440 × 900.
+- `npm.cmd run lint`: passed.
+- `npm.cmd run build`: passed with Vite 8.3.8; 12 modules transformed.
+- Source scan found no unsafe HTML sinks, persistence APIs, network API calls, console calls, or `Math.random()` in application entry/modules/HTML.
+- `git diff --check`: passed before final log append.
+
+### Limitations
+
+Privacy evidence applies to the instrumented flows and installed Playwright Chromium runtime; it does not establish guarantees for extensions, password managers, other browsers, all future code paths, or compromised devices. Passphrase words are chosen with replacement from 256 local entries. Combining marks count as separate Unicode code points.
+
+### Commit hashes
+
+Feature commit and verification-log follow-up are recorded in the final handoff report.

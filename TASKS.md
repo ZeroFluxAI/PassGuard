@@ -91,3 +91,14 @@ Initial task baseline; current progress and verification are recorded in the pha
 - **ESLint**: passed.
 - **Production build**: passed with Vite 8.3.8.
 - Screenshot review found no verified UI defect requiring an application functionality change.
+
+## Generator feature - 2026-11-20
+
+- [x] Added configurable password generation (8–128 characters, selected character classes, optional ambiguous-character exclusion) using Web Crypto and rejection sampling.
+- [x] Added configurable passphrase generation (3–10 words, local 256-word list, separator, capitalization, optional four-digit suffix).
+- [x] Both generators fail closed when secure randomness is unavailable; generation uses no `Math.random()` fallback and does not intentionally persist, log, or transmit values.
+- [x] Added generator unit tests, Playwright flow/failure/privacy coverage, and responsive checks at 390 px, 768 px, and 1440 px.
+- [x] Updated README and SECURITY.md with setup, evidence scope, and limitations.
+- **Verification**: Vitest 7 files / 66 tests passed; Playwright 8 passed; ESLint passed; production build passed with Vite 8.3.8 (12 modules transformed); `git diff --check` passed.
+- **Limitations**: Playwright evidence is limited to the installed Chromium runtime and tested workflows. The 256-word list samples with replacement; duplicate words can occur and short phrases have a smaller choice space. Unicode code points are counted; combining marks count separately.
+- **Status**: Implemented on `codex/generator`; not merged into `main`.

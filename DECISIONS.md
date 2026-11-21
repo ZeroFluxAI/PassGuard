@@ -53,3 +53,17 @@ Date: 2026-11-20
 - **Security implications**: Diagnostic results are narrower and avoid implying verification that did not occur.
 - **Affected modules**: `src/modules/security-diagnostics.js`, its tests, `INTERFACES.md`.
 - **Approval status**: Approved by the task owner in the corrective phase request.
+
+
+## Decision: Secure password and passphrase generation
+
+Date: 2026-11-20
+
+- **Decision**: Both generators use a shared internal 32-bit rejection-sampling helper over `crypto.getRandomValues()`. It rejects out-of-range samples, has a bounded retry count, and fails closed when secure randomness is unavailable or errors. There is no insecure fallback.
+- **Password generation**: Validate all options, choose one character from each enabled class, fill the requested length from the combined enabled pool, then Fisher-Yates shuffle with the same unbiased selection helper. The optional ambiguous-character filter removes `I`, `l`, `1`, `O`, `0`, and `|`.
+- **Passphrase generation**: Select independently with replacement from a bundled 256-entry local word list. Optional capitalization affects each selected word. Optional number appends a uniformly selected four-digit suffix. The default UI count is eight words; duplicates are possible.
+- **Reason**: Rejection sampling avoids modulo bias while keeping the implementation small, dependency-free, and testable. A bounded retry count prevents a broken randomness provider from hanging generation.
+- **Alternatives considered**: `Math.random()` (rejected as insecure); direct modulo of random values (rejected because it biases some outcomes); remote word list (rejected because generation must stay local).
+- **Security implications**: Generated values are displayed only in page memory and are not logged, persisted, or transmitted by application code. A 256-word list and variable word counts do not make every generated phrase equally strong; the app makes no unbreakable-password claim.
+- **Affected modules**: `src/modules/secure-random.js`, `src/modules/password-generator.js`, `src/modules/passphrase-generator.js`, `src/modules/passphrase-word-list.js`, application UI, tests, `README.md`, and `SECURITY.md`.
+- **Approval status**: Authorized by the project owner in the generator feature request; existing interface contract v1.1 is unchanged.

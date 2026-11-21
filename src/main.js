@@ -1,8 +1,17 @@
 import "./styles/main.css";
+import { generatePassword } from "./modules/password-generator.js";
+import { generatePassphrase } from "./modules/passphrase-generator.js";
 import { analyzePassword } from "./modules/password-analyzer.js";
 import { auditPasswordPolicy } from "./modules/policy-auditor.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
 
+const passwordGeneratorForm = document.querySelector("#password-generator-form");
+const passwordLengthInput = document.querySelector("#password-length");
+const passwordGenerationResult = document.querySelector("#password-generation-result");
+const passphraseGeneratorForm = document.querySelector("#passphrase-generator-form");
+const passphraseWordCountInput = document.querySelector("#passphrase-word-count");
+const passphraseSeparatorInput = document.querySelector("#passphrase-separator");
+const passphraseGenerationResult = document.querySelector("#passphrase-generation-result");
 const analysisForm = document.querySelector("#analysis-form");
 const analysisPassword = document.querySelector("#analysis-password");
 const analysisResult = document.querySelector("#analysis-result");
@@ -59,6 +68,52 @@ function showMessage(target, message, kind = "error") {
   resetResult(target, `result-panel result-${kind}`);
   target.append(element("p", "result-message", message));
 }
+
+function renderGeneratedValue(target, label, value) {
+  resetResult(target, "result-panel generated-result");
+  target.append(element("p", "generated-label", label));
+  const output = element("output", "generated-value", value);
+  output.setAttribute("aria-label", label);
+  target.append(output);
+  target.append(element("p", "result-caveat", "This page does not save or send generated values."));
+}
+
+function showGenerationFailure(target, error, fallback) {
+  const message = error instanceof TypeError ? error.message : fallback;
+  showMessage(target, message);
+}
+
+passwordGeneratorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const generated = generatePassword({
+      length: passwordLengthInput.valueAsNumber,
+      uppercase: passwordGeneratorForm.elements.uppercase.checked,
+      lowercase: passwordGeneratorForm.elements.lowercase.checked,
+      numbers: passwordGeneratorForm.elements.numbers.checked,
+      symbols: passwordGeneratorForm.elements.symbols.checked,
+      excludeAmbiguous: passwordGeneratorForm.elements.excludeAmbiguous.checked
+    });
+    renderGeneratedValue(passwordGenerationResult, "Generated password", generated);
+  } catch (error) {
+    showGenerationFailure(passwordGenerationResult, error, "Secure randomness is unavailable or failed. No password was generated.");
+  }
+});
+
+passphraseGeneratorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const generated = generatePassphrase({
+      wordCount: passphraseWordCountInput.valueAsNumber,
+      separator: passphraseSeparatorInput.value,
+      capitalize: passphraseGeneratorForm.elements.capitalize.checked,
+      includeNumber: passphraseGeneratorForm.elements.includeNumber.checked
+    });
+    renderGeneratedValue(passphraseGenerationResult, "Generated passphrase", generated);
+  } catch (error) {
+    showGenerationFailure(passphraseGenerationResult, error, "Secure randomness is unavailable or failed. No passphrase was generated.");
+  }
+});
 
 analysisForm.addEventListener("submit", (event) => {
   event.preventDefault();

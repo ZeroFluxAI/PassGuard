@@ -1,6 +1,12 @@
 # PassGuard
 
-PassGuard is a browser-based password security laboratory. The current interface provides local password strength analysis, configurable policy auditing, and browser capability diagnostics. Password and passphrase generation are not yet available in the interface.
+PassGuard is a browser-based password security laboratory. The interface provides:
+
+- Configurable password generation with length, character-class, and ambiguous-character controls.
+- Passphrase generation from a bundled local word list, with word count, separator, capitalization, and optional four-digit suffix controls.
+- Local password strength analysis, editable policy auditing, and browser capability diagnostics.
+
+Both generators require Web Crypto randomness and fail closed if it is unavailable. The app does not promise that every generated value is strong or unbreakable.
 
 ## Requirements
 
@@ -39,7 +45,7 @@ npm run build
 npm run test:e2e
 ```
 
-The E2E tests cover the three tool flows, tested network/storage/console behavior, and mobile/tablet/desktop layout constraints. They do not establish behavior in other browsers, extensions, or password managers.
+The E2E tests cover both generators, analysis, policy auditing, diagnostics, tested network/storage/console behavior, secure-randomness failure handling, and mobile/tablet/desktop layout constraints. They do not establish behavior in other browsers, extensions, or password managers.
 
 ## Security notes
 
