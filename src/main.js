@@ -1,0 +1,210 @@
+import "./styles/main.css";
+import { generatePassword } from "./modules/password-generator.js";
+import { generatePassphrase } from "./modules/passphrase-generator.js";
+import { analyzePassword } from "./modules/password-analyzer.js";
+import { auditPasswordPolicy } from "./modules/policy-auditor.js";
+import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
+
+const passwordGeneratorForm = document.querySelector("#password-generator-form");
+const passwordLengthInput = document.querySelector("#password-length");
+const passwordGenerationResult = document.querySelector("#password-generation-result");
+const passphraseGeneratorForm = document.querySelector("#passphrase-generator-form");
+const passphraseWordCountInput = document.querySelector("#passphrase-word-count");
+const passphraseSeparatorInput = document.querySelector("#passphrase-separator");
+const passphraseGenerationResult = document.querySelector("#passphrase-generation-result");
+const analysisForm = document.querySelector("#analysis-form");
+const analysisPassword = document.querySelector("#analysis-password");
+const analysisResult = document.querySelector("#analysis-result");
+const policyForm = document.querySelector("#policy-form");
+const policyPassword = document.querySelector("#policy-password");
+const policyResult = document.querySelector("#policy-result");
+const maxEnabled = document.querySelector("#max-enabled");
+const maxLengthInput = document.querySelector("#max-length");
+const diagnosticsButton = document.querySelector("#run-diagnostics");
+const diagnosticsResult = document.querySelector("#diagnostics-result");
+
+const CLASS_LABELS = [
+  ["lowercase", "Lowercase letters"],
+  ["uppercase", "Uppercase letters"],
+  ["numbers", "Numbers"],
+  ["symbols", "Symbols"]
+];
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function resetResult(target, className = "result-panel") {
+  target.replaceChildren();
+  target.className = className;
+}
+
+function appendList(target, title, items, className = "result-list") {
+  if (items.length === 0) return;
+  target.append(element("h4", "result-subtitle", title));
+  const list = element("ul", className);
+  for (const item of items) list.append(element("li", "", item));
+  target.append(list);
+}
+
+function renderAnalysis(result) {
+  resetResult(analysisResult, `result-panel strength-${result.strength}`);
+  const heading = element("h3", "result-heading", `${result.strength.replaceAll("-", " ")} strength`);
+  analysisResult.append(heading);
+  analysisResult.append(element("p", "score-line", `Heuristic score: ${result.score} out of 100`));
+  analysisResult.append(element("p", "result-detail", `Password length: ${result.length} Unicode code points`));
+
+  const classList = CLASS_LABELS.map(([key, label]) => `${label}: ${result.characterClasses[key] ? "found" : "not found"}`);
+  appendList(analysisResult, "Character types", classList);
+  appendList(analysisResult, "Warnings", result.warnings, "result-list warning-list");
+  appendList(analysisResult, "Suggestions", result.feedback, "result-list");
+  analysisResult.append(element("p", "result-caveat", "This score is a heuristic estimate and does not guarantee account security."));
+}
+
+function showMessage(target, message, kind = "error") {
+  resetResult(target, `result-panel result-${kind}`);
+  target.append(element("p", "result-message", message));
+}
+
+function renderGeneratedValue(target, label, value) {
+  resetResult(target, "result-panel generated-result");
+  target.append(element("p", "generated-label", label));
+  const output = element("output", "generated-value", value);
+  output.setAttribute("aria-label", label);
+  target.append(output);
+  target.append(element("p", "result-caveat", "This page does not save or send generated values."));
+}
+
+function showGenerationFailure(target, error, fallback) {
+  const message = error instanceof TypeError ? error.message : fallback;
+  showMessage(target, message);
+}
+
+passwordGeneratorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const generated = generatePassword({
+      length: passwordLengthInput.valueAsNumber,
+      uppercase: passwordGeneratorForm.elements.uppercase.checked,
+      lowercase: passwordGeneratorForm.elements.lowercase.checked,
+      numbers: passwordGeneratorForm.elements.numbers.checked,
+      symbols: passwordGeneratorForm.elements.symbols.checked,
+      excludeAmbiguous: passwordGeneratorForm.elements.excludeAmbiguous.checked
+    });
+    renderGeneratedValue(passwordGenerationResult, "Generated password", generated);
+  } catch (error) {
+    showGenerationFailure(passwordGenerationResult, error, "Secure randomness is unavailable or failed. No password was generated.");
+  }
+});
+
+passphraseGeneratorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const generated = generatePassphrase({
+      wordCount: passphraseWordCountInput.valueAsNumber,
+      separator: passphraseSeparatorInput.value,
+      capitalize: passphraseGeneratorForm.elements.capitalize.checked,
+      includeNumber: passphraseGeneratorForm.elements.includeNumber.checked
+    });
+    renderGeneratedValue(passphraseGenerationResult, "Generated passphrase", generated);
+  } catch (error) {
+    showGenerationFailure(passphraseGenerationResult, error, "Secure randomness is unavailable or failed. No passphrase was generated.");
+  }
+});
+
+analysisForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    renderAnalysis(analyzePassword(analysisPassword.value));
+  } catch {
+    showMessage(analysisResult, "Analysis could not be completed. Check the input and try again.");
+  }
+});
+
+maxEnabled.addEventListener("change", () => {
+  maxLengthInput.disabled = !maxEnabled.checked;
+});
+
+function readPolicy() {
+  const minLength = document.querySelector("#min-length").valueAsNumber;
+  const maxLength = maxLengthInput.valueAsNumber;
+  if (!Number.isInteger(minLength) || minLength < 0) {
+    throw new TypeError("Minimum length must be a non-negative whole number.");
+  }
+  if (maxEnabled.checked && (!Number.isInteger(maxLength) || maxLength < minLength)) {
+    throw new TypeError("Maximum length must be a whole number at least as large as the minimum.");
+  }
+  return {
+    minLength,
+    requireUppercase: policyForm.elements.requireUppercase.checked,
+    requireLowercase: policyForm.elements.requireLowercase.checked,
+    requireNumber: policyForm.elements.requireNumber.checked,
+    requireSymbol: policyForm.elements.requireSymbol.checked,
+    ...(maxEnabled.checked ? { maxLength } : {}),
+    disallowWhitespace: policyForm.elements.disallowWhitespace.checked
+  };
+}
+
+function renderPolicyAudit(result) {
+  resetResult(policyResult, `result-panel ${result.passed ? "result-success" : "result-attention"}`);
+  policyResult.append(element("h3", "result-heading", result.passed ? "Policy requirements met" : "Policy requirements not met"));
+  const list = element("ul", "result-list policy-checks");
+  for (const check of result.checks) {
+    const item = element("li", check.passed ? "check-pass" : "check-fail");
+    item.append(element("span", "check-marker", check.passed ? "Pass" : "Review"));
+    item.append(element("span", "", check.message));
+    list.append(item);
+  }
+  policyResult.append(list);
+  policyResult.append(element("p", "result-caveat", "Policy compliance is separate from overall password strength."));
+}
+
+policyForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  let policy;
+  try {
+    policy = readPolicy();
+  } catch (error) {
+    showMessage(policyResult, error.message);
+    return;
+  }
+  try {
+    renderPolicyAudit(auditPasswordPolicy(policyPassword.value, policy));
+  } catch {
+    showMessage(policyResult, "The policy audit could not be completed. Review the policy values and try again.");
+  }
+});
+
+const STATUS_LABELS = {
+  pass: "Available",
+  warning: "Needs attention",
+  unsupported: "Not verified"
+};
+
+function renderDiagnostics(checks) {
+  resetResult(diagnosticsResult, "result-panel diagnostics-results");
+  const list = element("ul", "diagnostic-list");
+  for (const check of checks) {
+    const row = element("li", "diagnostic-row");
+    const heading = element("div", "diagnostic-heading");
+    heading.append(element("h3", "diagnostic-title", check.title));
+    const status = STATUS_LABELS[check.status] ?? "Not verified";
+    heading.append(element("span", `status-badge status-${check.status}`, status));
+    row.append(heading);
+    row.append(element("p", "diagnostic-details", check.details));
+    list.append(row);
+  }
+  diagnosticsResult.append(list);
+  diagnosticsResult.append(element("p", "result-caveat", "These checks report selected capabilities. They do not prove that all application data flows are private or that a device has no vulnerabilities."));
+}
+
+diagnosticsButton.addEventListener("click", () => {
+  try {
+    renderDiagnostics(runSecurityDiagnostics().checks);
+  } catch {
+    showMessage(diagnosticsResult, "Diagnostics could not be completed in this browser.");
+  }
+});

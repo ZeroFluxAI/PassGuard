@@ -1,0 +1,58 @@
+import { PASSPHRASE_WORDS } from './passphrase-word-list.js';
+import { randomIndexBelow } from './secure-random.js';
+
+const MIN_WORDS = 3;
+const MAX_WORDS = 10;
+const MAX_SEPARATOR_CODE_POINTS = 8;
+
+function validateOptions(options) {
+  if (typeof options !== 'object' || options === null || Array.isArray(options)) {
+    throw new TypeError('Options must be a non-null object.');
+  }
+  if (!Number.isInteger(options.wordCount) || options.wordCount < MIN_WORDS || options.wordCount > MAX_WORDS) {
+    throw new TypeError('Word count must be an integer from 3 through 10.');
+  }
+  if (typeof options.separator !== 'string') {
+    throw new TypeError('Separator must be a string.');
+  }
+  const separatorCodePoints = [...options.separator];
+  const separatorLength = separatorCodePoints.length;
+  const containsControlCharacter = separatorCodePoints.some((character) => {
+    const codePoint = character.codePointAt(0);
+    return codePoint <= 0x1f || codePoint === 0x7f;
+  });
+  if (
+    separatorLength < 1 ||
+    separatorLength > MAX_SEPARATOR_CODE_POINTS ||
+    containsControlCharacter
+  ) {
+    throw new TypeError('Separator must contain 1 through 8 printable code points.');
+  }
+  for (const name of ['capitalize', 'includeNumber']) {
+    if (options[name] !== undefined && typeof options[name] !== 'boolean') {
+      throw new TypeError(`The ${name} option must be a boolean.`);
+    }
+  }
+}
+
+/**
+ * Generates a passphrase from a bundled local word list using Web Crypto.
+ * Words are selected independently with replacement; duplicates can occur.
+ * @param {{wordCount: number, separator: string, capitalize?: boolean, includeNumber?: boolean}} options
+ * @returns {string}
+ * @throws {TypeError} For invalid options.
+ * @throws {Error} If secure randomness is unavailable or fails.
+ */
+export function generatePassphrase(options) {
+  validateOptions(options);
+  const words = Array.from({ length: options.wordCount }, () => {
+    const word = PASSPHRASE_WORDS[randomIndexBelow(PASSPHRASE_WORDS.length)];
+    return options.capitalize ? word[0].toUpperCase() + word.slice(1) : word;
+  });
+
+  if (options.includeNumber) {
+    words.push(String(randomIndexBelow(10_000)).padStart(4, '0'));
+  }
+
+  return words.join(options.separator);
+}
