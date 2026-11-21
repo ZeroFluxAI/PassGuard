@@ -106,3 +106,14 @@ Initial task baseline; current progress and verification are recorded in the pha
 ## Future improvements
 
 - [ ] Revisit short passphrases: the bundled 256-word list samples with replacement, so duplicate words are possible and the 3-word minimum has a limited choice space. Consider a larger independently reviewed word list and clearly communicating phrase strength limitations.
+
+## Final integration verification - 2026-11-20
+
+- **Merge commit**: `8fba49a180017cc85162d88df2430b7f63729e51` (`merge: integrate reviewed PassGuard generator branch`); parents are main `75a18d73b534d686dc03b15a73157aa6e8a60717` and generator `393655c366df4247a455390fd6dd77d41bcbf209`.
+- **Vitest**: 7 files, 66 tests passed.
+- **Playwright**: all 8 tests passed, including generators, fail-closed behavior, privacy probes, and responsive layouts.
+- **ESLint**: passed.
+- **Production build**: passed with Vite 8.3.8; 12 modules transformed.
+- Initial test/lint invocation could not locate executables because dependencies were not installed in the main worktree. `npm ci` installed locked dependencies (118 packages audited; 0 vulnerabilities); all checks above then passed.
+- **Roadmap**: added an open improvement to review short-passphrase choice space and the 256-word replacement-sampling limitation.
+- **Integration status**: main contains the reviewed generator history through the no-fast-forward merge; no force-push or history rewrite was used. Auditor and generator branch refs were left unchanged.

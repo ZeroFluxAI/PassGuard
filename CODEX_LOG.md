@@ -152,3 +152,12 @@ Privacy evidence applies to the instrumented flows and installed Playwright Chro
 ### Commit hashes
 
 Feature commit and verification-log follow-up are recorded in the final handoff report.
+
+
+## Log Entry: 2026-11-20 - Final integration
+
+- Verified clean pre-merge worktrees: main `75a18d73b534d686dc03b15a73157aa6e8a60717`, antigravity/auditor `48a88a94a502a37fa067ac713f57b46ddff1bbb9`, codex/generator `393655c366df4247a455390fd6dd77d41bcbf209`.
+- Integrated codex/generator into main with no-fast-forward merge `8fba49a180017cc85162d88df2430b7f63729e51`; no conflicts, force-push, or history rewrite.
+- Post-merge: Vitest 66/66 passed; Playwright 8/8 passed; ESLint passed; production build passed (Vite 8.3.8, 12 modules).
+- Main-worktree dependencies were initially absent. `npm ci` installed locked dependencies before successful checks.
+- Added the short-passphrase choice-space concern as an open item in TASKS.md.
