@@ -8,6 +8,7 @@ import { generatePin } from "./modules/pin-generator.js";
 import { analyzePassword } from "./modules/password-analyzer.js";
 import { comparePasswordCandidates } from "./modules/password-candidate-comparison.js";
 import { auditPasswordPolicy } from "./modules/policy-auditor.js";
+import { simulatePasswordPolicy } from "./modules/policy-simulator.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
 
 const passwordGeneratorForm = document.querySelector("#password-generator-form");
@@ -32,6 +33,9 @@ const comparisonResult = document.querySelector("#comparison-result");
 const policyForm = document.querySelector("#policy-form");
 const policyPassword = document.querySelector("#policy-password");
 const policyResult = document.querySelector("#policy-result");
+const policySimulatorForm = document.querySelector("#policy-simulator-form");
+const policySimulatorCandidates = document.querySelector("#policy-simulator-candidates");
+const policySimulatorResult = document.querySelector("#policy-simulator-result");
 const maxEnabled = document.querySelector("#max-enabled");
 const maxLengthInput = document.querySelector("#max-length");
 const diagnosticsButton = document.querySelector("#run-diagnostics");
@@ -300,6 +304,36 @@ policyForm.addEventListener("submit", (event) => {
     renderPolicyAudit(auditPasswordPolicy(policyPassword.value, policy));
   } catch {
     showMessage(policyResult, "The policy audit could not be completed. Review the policy values and try again.");
+  }
+});
+
+policySimulatorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const candidates = policySimulatorCandidates.value.split(/\\r?\\n/).filter((candidate) => candidate.length > 0);
+    const result = simulatePasswordPolicy(candidates, readPolicy());
+    resetResult(policySimulatorResult, `result-panel ${result.nonCompliantCount === 0 ? "result-success" : "result-attention"}`);
+    policySimulatorResult.append(element("h3", "result-heading", `${result.compliantCount} of ${result.candidateCount} candidates meet this policy`));
+    const candidateList = element("ul", "result-list policy-checks");
+    for (const candidate of result.candidates) {
+      const item = element("li", candidate.passed ? "check-pass" : "check-fail");
+      const label = candidate.duplicateOf === null
+        ? `Candidate ${candidate.candidateNumber}`
+        : `Candidate ${candidate.candidateNumber} (duplicate of candidate ${candidate.duplicateOf})`;
+      const detail = candidate.failures.length ? ` — ${candidate.failures.join("; ")}` : "";
+      item.append(element("span", "check-marker", candidate.passed ? "Pass" : "Review"));
+      item.append(element("span", "", `${label}: ${candidate.passedChecks}/${candidate.totalChecks} rules passed${detail}`));
+      candidateList.append(item);
+    }
+    policySimulatorResult.append(candidateList);
+    const ruleList = element("ul", "result-list");
+    for (const rule of result.ruleStats) {
+      ruleList.append(element("li", "", `${rule.rule}: ${rule.passedCount} passed, ${rule.failedCount} failed`));
+    }
+    policySimulatorResult.append(element("h4", "result-subtitle", "Policy rule coverage"), ruleList);
+    policySimulatorResult.append(element("p", "result-caveat", "Only summary results are displayed; candidate values are not included. Compliance is not a strength or breach assessment."));
+  } catch (error) {
+    showMessage(policySimulatorResult, error instanceof TypeError ? error.message : "The policy simulation could not be completed.");
   }
 });
 
