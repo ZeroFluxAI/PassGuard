@@ -16,6 +16,9 @@ const DATE_LIKE_PATTERNS = Object.freeze([
 ]);
 
 function repeatedChunk(password) {
+  // A single repeated character is already handled by the core analyzer.
+  if (new Set(password).size < 2) return null;
+
   // Detect a short block repeated consecutively, e.g. "abcabc" or "7x7x7x".
   for (let size = 2; size <= Math.min(6, Math.floor(password.length / 2)); size += 1) {
     const chunk = password.slice(0, size);
