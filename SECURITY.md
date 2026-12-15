@@ -8,6 +8,10 @@ Generated values are shown in the current page and are not intentionally saved, 
 
 Browser extensions, password managers, operating-system input tools, clipboard managers, compromised browsers, and compromised devices are outside the application's control.
 
+## Security learning center
+
+Learning content and quiz grading are bundled in local JavaScript. The quiz does not submit answers to a server or persist them in browser storage. It is introductory awareness material and should not be treated as a certification, a full security curriculum, or a replacement for current organizational procedures.
+
 ## Audit report printing
 
 The personal audit report can be sent to the browser's native print dialog using a user-initiated action. A print stylesheet limits the printed page to the audit summary and hides the password input and report controls. The browser or operating system controls printing and PDF creation; PassGuard does not transmit the report to a PDF service.
