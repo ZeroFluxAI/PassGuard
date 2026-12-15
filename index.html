@@ -19,6 +19,7 @@
       <a href="#analysis">Analyze</a>
       <a href="#comparison">Compare</a>
       <a href="#policy">Policy audit</a>
+      <a href="#security-audit">Security audit</a>
       <a href="#breach-check">Breach check</a>
       <a href="#crypto-lab">Crypto lab</a>
       <a href="#diagnostics">Diagnostics</a>
@@ -160,6 +161,19 @@
           <button class="button button-secondary" type="submit">Simulate policy</button>
         </form>
         <div id="policy-simulator-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Simulation summaries will appear here.</p></div>
+      </section>
+
+
+      <section class="tool-card" id="security-audit" aria-labelledby="security-audit-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">07</span><div><p class="eyebrow">PERSONAL SECURITY REVIEW</p><h2 id="security-audit-title">Password security audit</h2></div></div>
+        <p class="section-description">Create one summary from local strength analysis and the policy settings above. This report does not perform an online breach lookup.</p>
+        <form id="security-audit-form" class="tool-form">
+          <label for="security-audit-password">Test password for local audit</label>
+          <input id="security-audit-password" name="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <p class="field-help">Use a synthetic test value, not a password protecting an account. The input is cleared after the report is generated.</p>
+          <button class="button button-primary" type="submit">Generate security audit</button>
+        </form>
+        <div id="security-audit-result" class="result-panel audit-report" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Your combined audit summary will appear here.</p></div>
       </section>
 
       <section class="tool-card" id="breach-check" aria-labelledby="breach-check-title">
