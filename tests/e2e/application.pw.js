@@ -84,7 +84,7 @@ test("all generators fail closed when Web Crypto throws", async ({ page }) => {
     });
   });
   await page.goto("/");
-  await page.getByLabel("Test password").fill("not-sent-without-consent");
+  await page.locator("#breach-password").fill("not-sent-without-consent");
   await page.getByRole("button", { name: "Check known breach data" }).click();
   await page.getByRole("button", { name: "Generate password", exact: true }).click();
   await page.getByRole("button", { name: "Generate passphrase" }).click();
@@ -162,7 +162,7 @@ test("breach lookup sends only a five-character SHA-1 prefix after consent", asy
     await route.fulfill({ status: 200, contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: suffix + ":42\n" });
   });
   await page.goto("/");
-  await page.getByLabel("Test password").fill("password");
+  await page.locator("#breach-password").fill("password");
   await page.getByRole("button", { name: "Check known breach data" }).click();
   await expect(page.locator("#breach-check-result")).toContainText("No online check has been performed");
   await page.getByLabel(/I understand that a five-character SHA-1 hash prefix/).check();
@@ -172,7 +172,7 @@ test("breach lookup sends only a five-character SHA-1 prefix after consent", asy
   expect(observedUrl).toBe("https://api.pwnedpasswords.com/range/5BAA6");
   expect(observedUrl).not.toContain(fullHash);
   expect(observedPadding).toBe("true");
-  await expect(page.getByLabel("Test password")).toHaveValue("");
+  await expect(page.locator("#breach-password")).toHaveValue("");
   await expect(page.getByLabel(/I understand that a five-character SHA-1 hash prefix/)).not.toBeChecked();
 });
 test("diagnostics section labels available and unverifiable checks", async ({ page }) => {
