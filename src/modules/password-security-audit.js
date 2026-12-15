@@ -34,6 +34,8 @@ const FIXED_FINDINGS = new Set([
   "This password hash was found in the selected breach corpus."
 ]);
 const FIXED_RECOMMENDATIONS = new Set([
+  "Enter a password to analyze its strength.",
+  "Use at least 12 to 16 code points for a strong password.",
   "Increase password length to at least 12 to 16 code points.",
   "Add uppercase letters to increase the character pool.",
   "Add lowercase letters.",
