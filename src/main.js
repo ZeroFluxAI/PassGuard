@@ -43,6 +43,7 @@ const securityAuditForm = document.querySelector("#security-audit-form");
 const securityAuditPassword = document.querySelector("#security-audit-password");
 const securityAuditResult = document.querySelector("#security-audit-result");
 const exportSecurityAuditButton = document.querySelector("#export-security-audit");
+const printSecurityAuditButton = document.querySelector("#print-security-audit");
 let latestSecurityAudit = null;
 const policySimulatorForm = document.querySelector("#policy-simulator-form");
 const policySimulatorCandidates = document.querySelector("#policy-simulator-candidates");
@@ -349,6 +350,10 @@ policyForm.addEventListener("submit", (event) => {
 });
 
 
+printSecurityAuditButton.addEventListener("click", () => {
+  if (latestSecurityAudit) window.print();
+});
+
 exportSecurityAuditButton.addEventListener("click", () => {
   if (!latestSecurityAudit) return;
   try {
@@ -367,12 +372,14 @@ exportSecurityAuditButton.addEventListener("click", () => {
 securityAuditForm.addEventListener("submit", (event) => {
   latestSecurityAudit = null;
   exportSecurityAuditButton.hidden = true;
+  printSecurityAuditButton.hidden = true;
   event.preventDefault();
   try {
     const result = buildPasswordSecurityAudit(securityAuditPassword.value, readPolicy());
     latestSecurityAudit = result;
     securityAuditPassword.value = "";
     exportSecurityAuditButton.hidden = false;
+    printSecurityAuditButton.hidden = false;
     resetResult(securityAuditResult, `result-panel audit-report ${result.assessment === "needs-attention" ? "result-attention" : result.assessment === "review" ? "" : "result-success"}`);
     const assessmentLabels = {
       "needs-attention": "Needs attention",
@@ -388,6 +395,7 @@ securityAuditForm.addEventListener("submit", (event) => {
   } catch (error) {
     latestSecurityAudit = null;
     exportSecurityAuditButton.hidden = true;
+    printSecurityAuditButton.hidden = true;
     securityAuditPassword.value = "";
     showMessage(securityAuditResult, error instanceof TypeError ? error.message : "The security audit could not be completed. Review the policy settings and try again.");
   }
