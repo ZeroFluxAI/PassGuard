@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import "./theme.js";
 import { generatePassword } from "./modules/password-generator.js";
 import { generatePassphrase } from "./modules/passphrase-generator.js";
 import { analyzePassword } from "./modules/password-analyzer.js";
@@ -61,7 +62,7 @@ function renderAnalysis(result) {
   appendList(analysisResult, "Character types", classList);
   appendList(analysisResult, "Warnings", result.warnings, "result-list warning-list");
   appendList(analysisResult, "Suggestions", result.feedback, "result-list");
-  analysisResult.append(element("p", "result-caveat", "This score is a heuristic estimate and does not guarantee account security."));
+  analysisResult.append(element("p", "result-caveat", "This score is a heuristic estimate, not an entropy measurement or a guarantee of account security."));
 }
 
 function showMessage(target, message, kind = "error") {
