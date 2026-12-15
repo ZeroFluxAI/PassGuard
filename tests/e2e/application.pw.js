@@ -449,3 +449,15 @@ test("security learning center grades the offline quiz and explains each answer"
   await expect(page.locator("#security-quiz-result")).toContainText("Answer all questions");
   await expect(page.locator('input[name="question-0"]:checked')).toHaveCount(0);
 });
+
+
+test("production document declares restrictive script and referrer policies", async ({ page }) => {
+  await page.goto("/");
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+  expect(csp).toContain("default-src 'self'");
+  expect(csp).toContain("script-src 'self'");
+  expect(csp).toContain("object-src 'none'");
+  expect(csp).toContain("https://api.pwnedpasswords.com");
+  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute("content", "no-referrer");
+  await expect(page.locator("#page-title")).toBeVisible();
+});
