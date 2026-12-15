@@ -22,7 +22,7 @@ PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaS
 - password-analyzer.js: local heuristic strength analysis, structural checks, and a transparent score-contribution breakdown.
 - password-candidate-comparison.js: ranks 2-5 candidate summaries without returning candidate values.
 - password-patterns.js: focused detection of keyboard-row runs, date-like sequences, and repeated multi-character blocks.
-- policy-auditor.js: password policy evaluation.
+- policy-auditor.js: password policy evaluation.\n- password-security-audit.js: combines local heuristic strength and policy summaries without returning password values.
 - policy-simulator.js: evaluates 2-5 candidates against one policy and returns summary-only compliance and rule-coverage results.
 - breach-checker.js: performs an explicit, opt-in Pwned Passwords range lookup; hashes locally and compares response suffixes locally.
 - secure-random.js: secure random selection utilities.
