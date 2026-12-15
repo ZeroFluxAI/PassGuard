@@ -44,3 +44,13 @@
 .policy-presets select { width: 100%; padding: .72rem .8rem; border: 1px solid #3a4a62; border-radius: .65rem; background: #0f1929; color: #f7f9fc; font: inherit; }
 :root[data-theme="light"] .policy-presets label { color: #1c2a3e; }
 :root[data-theme="light"] .policy-presets select { border-color: #c8d3e1; background: #fff; color: #172235; }
+
+:root[data-theme="light"] .dashboard-link { border-color: #d8e0eb; background: #fff; color: #172235; }
+:root[data-theme="light"] .dashboard-kicker { color: #14785d; }
+:root[data-theme="light"] .dashboard-link > span:last-child { color: #5e6d80; }
+:root[data-theme="light"] .lesson-card { border-color: #d8e0eb; background: #fff; }
+:root[data-theme="light"] .lesson-card p { color: #5e6d80; }
+:root[data-theme="light"] .quiz-question legend { color: #1c2a3e; }
+:root[data-theme="light"] .quiz-option { color: #34445b; }
+:root[data-theme="light"] .url-indicator strong { color: #9a4c00; }
+:root[data-theme="light"] .url-indicator-high strong { color: #a32222; }
