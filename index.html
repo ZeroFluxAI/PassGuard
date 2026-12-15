@@ -24,6 +24,7 @@
       <a href="#crypto-lab">Crypto lab</a>
       <a href="#guessing-lab">Guessing lab</a>
       <a href="#url-inspector">URL inspector</a>
+      <a href="#learning-center">Learning center</a>
       <a href="#diagnostics">Diagnostics</a>
     </nav>
     <div class="header-actions">
@@ -239,6 +240,35 @@
         </form>
         <div id="url-inspector-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No URL has been inspected.</p></div>
         <p class="result-caveat">This is an educational heuristic, not a reputation service or a verdict that a URL is safe or malicious. A clean result cannot detect every phishing technique, compromised website, redirect, or newly registered domain. Verify important links independently before entering credentials.</p>
+      </section>
+
+      <section class="tool-card diagnostics-card" id="learning-center" aria-labelledby="learning-center-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">11</span><div><p class="eyebrow">CYBERSECURITY AWARENESS</p><h2 id="learning-center-title">Security learning center</h2></div></div>
+        <p class="section-description">Short, practical lessons about safer authentication and phishing awareness. All lesson content and quiz grading run locally in this browser.</p>
+        <div class="lesson-grid">
+          <article class="lesson-card">
+            <h3>Use unique credentials</h3>
+            <p>Give every account a different password. A password manager can generate and maintain long, random credentials so one service's breach does not automatically expose another account.</p>
+          </article>
+          <article class="lesson-card">
+            <h3>Verify the destination</h3>
+            <p>Read the actual hostname carefully, not just a logo, display name, or link text. HTTPS encrypts a connection but does not certify that a website is honest.</p>
+          </article>
+          <article class="lesson-card">
+            <h3>Add phishing-resistant sign-in</h3>
+            <p>Use passkeys or hardware security keys where available. Keep recovery methods secure and never approve an unexpected sign-in prompt just to make it disappear.</p>
+          </article>
+        </div>
+        <div class="section-heading policy-simulator-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h3 id="security-quiz-title">Cybersecurity awareness quiz</h3></div></div>
+        <form id="security-quiz-form" class="tool-form" aria-labelledby="security-quiz-title">
+          <div id="security-quiz-questions"></div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Grade my answers</button>
+            <button class="button button-secondary" id="reset-security-quiz" type="reset">Reset quiz</button>
+          </div>
+        </form>
+        <div id="security-quiz-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Answer all questions to see your score and explanations.</p></div>
+        <p class="result-caveat">This is introductory awareness training, not a certification exam or a substitute for organization-specific security procedures.</p>
       </section>
 
       <section class="tool-card diagnostics-card" id="crypto-lab" aria-labelledby="crypto-lab-title">
