@@ -34,9 +34,9 @@ describe("passphrase generator", () => {
 
   it("appends exactly four cryptographically selected digits when requested", () => {
     useDeterministicCrypto();
-    const generated = generatePassphrase({ wordCount: 6, separator: "-", includeNumber: true });
-    const parts = generated.split("-");
-    const valid = parts.length === 7 && parts.slice(0, 6).every((word) => PASSPHRASE_WORDS.includes(word)) && /^\d{4}$/.test(parts[3]);
+    const generated = generatePassphrase({ wordCount: 6, separator: ".", includeNumber: true });
+    const parts = generated.split(".");
+    const valid = parts.length === 7 && parts.slice(0, 6).every((word) => PASSPHRASE_WORDS.includes(word)) && /^\d{4}$/.test(parts[6]);
     expect(valid).toBe(true);
   });
 
