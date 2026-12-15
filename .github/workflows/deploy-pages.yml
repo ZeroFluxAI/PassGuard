@@ -39,7 +39,13 @@ jobs:
       - name: Run browser tests
         run: npm run test:e2e
       - name: Build project-site assets
-        run: npm run build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log
+          if grep -q "Unable to parse HTML" build.log; then
+            echo "HTML parsing warnings must be fixed before deployment."
+            exit 1
+          fi
         env:
           GITHUB_PAGES: "true"
       - name: Upload Pages artifact
