@@ -46,11 +46,11 @@ Bulk generation reuses the password generator's Web Crypto selection for every c
 
 ## Passphrase choice space
 
-The bundled word list contains 256 words. Passphrase generation selects distinct words without replacement using a partial Fisher-Yates shuffle. For a list of 256 distinct words and an ordered phrase of (k) words, the word-sequence choice space is:
+The bundled EFF long wordlist contains 7,776 unique entries. Passphrase generation selects 6-10 distinct words without replacement using a partial Fisher-Yates shuffle and Web Crypto-backed unbiased selection. EFF recommends at least six words from its long list. For a list of 7,776 distinct words and an ordered phrase of (k) words, the word-sequence choice space is:
 
-`256 × 255 × ... × (256 - k + 1)`
+`7776 × 7775 × ... × (7776 - k + 1)`
 
-The corresponding idealized maximum is the base-2 logarithm of that number of equally likely sequences. This is a model of the selection procedure, not a measured entropy test or a guarantee of resistance to guessing. Capitalization, separators, and the optional four-digit suffix do not justify treating a phrase as more secure than the underlying word-selection assumptions warrant. The list is still relatively small; a larger independently reviewed word list remains future work.
+For six words, this gives approximately 77.55 bits under the idealized assumption that each ordered selection is equally likely. This is a model of the implemented selection procedure, not a measured entropy test or a guarantee of resistance to guessing. Capitalization, separators, and the optional four-digit suffix do not justify treating a phrase as more secure than the underlying word-selection assumptions warrant. The EFF wordlist attribution and license are recorded in THIRD_PARTY_NOTICES.md.
 
 ## Candidate comparison
 
