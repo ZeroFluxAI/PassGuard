@@ -95,6 +95,10 @@ The audit summary can be exported as a versioned JSON file. The export uses expl
 - Quiz content and grading run locally; answers are not persisted or transmitted.
 - Introductory education only, not a certification or substitute for organizational policy.
 
+### Dashboard and interface
+- Adds quick-access cards for credential generation, analysis, personal audit, and security learning.
+- Responsive shortcut layout complements the section navigation and preserves keyboard-accessible anchor links.
+
 ### Browser diagnostics and interface
 - Reports availability or callability of selected browser capabilities.
 - Clearly marks conditions that cannot be verified non-invasively.
