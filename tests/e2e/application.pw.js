@@ -56,6 +56,7 @@ test("PIN generator renders the requested numeric length and preserves leading z
 test("passphrase generator honors count, separator, capitalization, and number settings", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Passphrase generator" })).toBeVisible();
+  await expect(page.locator("#passphrase-word-count")).toHaveAttribute("min", "6");
   await page.locator("#passphrase-word-count").fill("6");
   await page.locator("#passphrase-separator").fill(".");
   await page.getByLabel("Capitalize each word").check();
