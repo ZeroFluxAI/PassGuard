@@ -14,6 +14,7 @@ import { checkPasswordExposure } from "./modules/breach-checker.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
 import { inspectUrl } from "./modules/url-inspector.js";
 import { estimateGuessingCost } from "./modules/guessing-cost-simulator.js";
+import { gradeSecurityQuiz, SECURITY_QUIZ_QUESTIONS } from "./modules/security-learning.js";
 import { decryptAesGcm, derivePbkdf2Key, encryptAesGcm, generateCryptoSalt, hashText } from "./modules/crypto-lab.js";
 
 const passwordGeneratorForm = document.querySelector("#password-generator-form");
@@ -63,6 +64,9 @@ const urlInspectorInput = document.querySelector("#url-inspector-input");
 const urlInspectorResult = document.querySelector("#url-inspector-result");
 const guessingLabForm = document.querySelector("#guessing-lab-form");
 const guessingLabResult = document.querySelector("#guessing-lab-result");
+const securityQuizForm = document.querySelector("#security-quiz-form");
+const securityQuizQuestions = document.querySelector("#security-quiz-questions");
+const securityQuizResult = document.querySelector("#security-quiz-result");
 
 const CLASS_LABELS = [
   ["lowercase", "Lowercase letters"],
@@ -602,6 +606,56 @@ urlInspectorForm.addEventListener("submit", (event) => {
   } catch (error) {
     showMessage(urlInspectorResult, error.message);
   }
+});
+
+function renderSecurityQuiz() {
+  securityQuizQuestions.replaceChildren();
+  SECURITY_QUIZ_QUESTIONS.forEach((question, questionIndex) => {
+    const fieldset = element("fieldset", "policy-fields quiz-question");
+    const legend = element("legend", "", `Question ${questionIndex + 1}: ${question.question}`);
+    fieldset.append(legend);
+    question.options.forEach((option, optionIndex) => {
+      const label = element("label", "quiz-option");
+      const input = element("input");
+      input.type = "radio";
+      input.name = `question-${questionIndex}`;
+      input.value = String(optionIndex);
+      input.required = true;
+      label.append(input, document.createTextNode(option));
+      fieldset.append(label);
+    });
+    securityQuizQuestions.append(fieldset);
+  });
+}
+
+renderSecurityQuiz();
+
+securityQuizForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const answers = SECURITY_QUIZ_QUESTIONS.map((question, index) => {
+      const selected = securityQuizForm.querySelector(`input[name="question-${index}"]:checked`);
+      return selected ? Number(selected.value) : null;
+    });
+    const result = gradeSecurityQuiz(answers);
+    resetResult(securityQuizResult, `result-panel ${result.percentage >= 80 ? "result-success" : "result-attention"}`);
+    securityQuizResult.append(element("h3", "result-heading", `Your score: ${result.score}/${result.total} (${result.percentage}%)`));
+    const list = element("ul", "result-list");
+    for (const item of result.results) {
+      const row = element("li", item.correct ? "check-pass" : "check-fail");
+      row.append(element("strong", "", `Question ${item.questionNumber}: ${item.correct ? "Correct" : "Review"}`));
+      row.append(element("p", "result-detail", item.explanation));
+      list.append(row);
+    }
+    securityQuizResult.append(list);
+  } catch (error) {
+    showMessage(securityQuizResult, error.message);
+  }
+});
+
+securityQuizForm.addEventListener("reset", () => {
+  resetResult(securityQuizResult);
+  securityQuizResult.append(element("p", "result-placeholder", "Answer all questions to see your score and explanations."));
 });
 
 const STATUS_LABELS = {
