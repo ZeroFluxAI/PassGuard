@@ -34,6 +34,10 @@ The corresponding idealized maximum is the base-2 logarithm of that number of eq
 
 Candidate comparison accepts 2-5 newline-separated strings and analyzes them in memory with the existing heuristic analyzer. Its returned summaries contain candidate numbers, ranks, scores, lengths, warnings, suggestions, and duplicate references; they do not contain the candidate strings. The input remains in the textarea until the user clears it or leaves the page. Users should compare test candidates rather than passwords currently protecting real accounts. The feature does not check breach status, reuse on external services, or account security.
 
+## Policy simulation
+
+The policy simulator evaluates 2-5 newline-separated candidate strings against the currently configured policy. It returns candidate numbers, compliance counts, rule coverage, failure explanations, and duplicate positions, but not candidate values. Candidate text remains in the input textarea until the user clears it or leaves the page. Use synthetic examples rather than passwords protecting real accounts. The simulator applies policy rules only; it does not estimate entropy, check breach status, or establish account security.
+
 ## Strength and policy results
 
 The password strength score is a heuristic based on length, character classes, common-password patterns, repetition, sequences, and selected structural patterns such as date-like strings and repeated multi-character blocks. It is not an entropy measurement and does not guarantee resistance to guessing, phishing, malware, reuse, or targeted attacks.
