@@ -5,6 +5,7 @@ All notable changes to PassGuard are documented here.
 ## [1.3.0] - Unreleased
 
 ### Added
+- Explainable password-score breakdown showing length and character-class contributions, penalties, subtotal, and hard caps.
 - Optional Have I Been Pwned Pwned Passwords lookup using local SHA-1 hashing, a five-character k-anonymity range request with padding, and local suffix comparison; requires explicit consent.
 - Policy simulator for comparing 2-5 test candidates against one configured policy, with per-candidate results and aggregate rule coverage that do not echo candidate values.
 - Local comparison and ranking for 2-5 password candidates, returning summary metadata without echoing candidate values.
