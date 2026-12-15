@@ -30,7 +30,7 @@ This document describes the intended security boundary of the browser-only PassG
 | Misleading strength claims | Heuristic score is explicitly labeled | Heuristics can miss patterns and cannot model every attack |
 | Weak passphrase choice space | Documented 256-word list and distinct-word selection | List size is limited and should be independently reviewed |
 | Policy compliance mistaken for strength | Separate policy audit and analyzer | Users may still misinterpret a pass result |
-| Supply-chain compromise | Lockfile, lint, tests, build, and CI | Dependency and CI provider compromise remain possible |
+| Cryptography demo misuse | Clear educational warnings; Web Crypto primitives; fresh AES-GCM IV/key per operation | Demo key is displayed and data is not protected storage; user can copy sensitive values from the page |\n| Supply-chain compromise | Lockfile, lint, tests, build, and CI | Dependency and CI provider compromise remain possible |
 
 ## Security invariants
 
