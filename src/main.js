@@ -607,6 +607,8 @@ urlInspectorForm.addEventListener("submit", (event) => {
     }
   } catch (error) {
     showMessage(urlInspectorResult, error.message);
+  } finally {
+    urlInspectorInput.value = "";
   }
 });
 
