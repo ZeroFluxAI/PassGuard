@@ -15,19 +15,44 @@
   <header class="site-header">
     <a class="brand" href="#top" aria-label="PassGuard home">PassGuard</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="#password-generator">Password</a>
-      <a href="#passphrase-generator">Passphrase</a>
-      <a href="#pin-generator">PIN</a>
-      <a href="#analysis">Analyze</a>
-      <a href="#comparison">Compare</a>
-      <a href="#policy">Policy audit</a>
-      <a href="#security-audit">Security audit</a>
-      <a href="#breach-check">Breach check</a>
-      <a href="#crypto-lab">Crypto lab</a>
-      <a href="#guessing-lab">Guessing lab</a>
-      <a href="#url-inspector">URL inspector</a>
-      <a href="#learning-center">Learning center</a>
-      <a href="#diagnostics">Diagnostics</a>
+      <details class="nav-group">
+        <summary>Credential Studio</summary>
+        <div class="nav-menu">
+          <a href="#password-generator">Password generator</a>
+          <a href="#passphrase-generator">Passphrase generator</a>
+          <a href="#pin-generator">PIN generator</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>Password Intelligence</summary>
+        <div class="nav-menu">
+          <a href="#analysis">Password analyzer</a>
+          <a href="#comparison">Candidate comparison</a>
+          <a href="#policy">Policy audit & simulator</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>Security Center</summary>
+        <div class="nav-menu">
+          <a href="#security-audit">Personal security audit</a>
+          <a href="#breach-check">Breach intelligence</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>Cybersecurity Lab</summary>
+        <div class="nav-menu">
+          <a href="#guessing-lab">Guessing-cost simulator</a>
+          <a href="#url-inspector">URL inspector</a>
+          <a href="#crypto-lab">Cryptography lab</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>Learning & System</summary>
+        <div class="nav-menu">
+          <a href="#learning-center">Learning center</a>
+          <a href="#diagnostics">Browser diagnostics</a>
+        </div>
+      </details>
     </nav>
     <div class="header-actions">
       <span class="privacy-indicator">In-browser tools</span>
@@ -43,14 +68,16 @@
       <p class="privacy-note">Password length is counted in Unicode code points. Combining marks count separately from their base characters. Strength results are heuristic guidance, not an entropy measurement.</p>
     </section>
 
-    <nav class="dashboard-shortcuts" aria-label="Quick access to PassGuard tools">
-      <a class="dashboard-link" href="#password-generator"><span class="dashboard-kicker">01 · GENERATE</span><strong>Create secure credentials</strong><span>Passwords, passphrases, PINs and batches.</span></a>
-      <a class="dashboard-link" href="#analysis"><span class="dashboard-kicker">02 · ANALYZE</span><strong>Review password patterns</strong><span>Heuristic feedback and policy checks.</span></a>
-      <a class="dashboard-link" href="#security-audit"><span class="dashboard-kicker">03 · AUDIT</span><strong>Build a security report</strong><span>Local findings and export controls.</span></a>
-      <a class="dashboard-link" href="#learning-center"><span class="dashboard-kicker">04 · LEARN</span><strong>Improve security awareness</strong><span>Practical lessons and a short quiz.</span></a>
+    <nav class="dashboard-shortcuts" aria-label="Quick access to PassGuard workspaces">
+      <a class="dashboard-link" href="#password-generator"><span class="dashboard-kicker">01 · CREATE</span><strong>Credential Studio</strong><span>Generate passwords, passphrases, PINs and batches.</span></a>
+      <a class="dashboard-link" href="#analysis"><span class="dashboard-kicker">02 · INTELLIGENCE</span><strong>Password Intelligence</strong><span>Analyze, compare and validate password policies.</span></a>
+      <a class="dashboard-link" href="#security-audit"><span class="dashboard-kicker">03 · PROTECT</span><strong>Security Center</strong><span>Run local audits and optional breach checks.</span></a>
+      <a class="dashboard-link" href="#guessing-lab"><span class="dashboard-kicker">04 · EXPLORE</span><strong>Cybersecurity Lab</strong><span>Cryptography, URL inspection and guessing models.</span></a>
+      <a class="dashboard-link" href="#learning-center"><span class="dashboard-kicker">05 · LEARN</span><strong>Learning & Diagnostics</strong><span>Security lessons, quizzes and browser checks.</span></a>
     </nav>
 
     <div class="tool-grid">
+      <div class="workspace-section-heading"><span>01</span><div><p class="eyebrow">CREATE & MANAGE</p><h2>Credential Studio</h2><p>Generate strong credentials for testing and safer authentication.</p></div></div>
       <section class="tool-card" id="password-generator" aria-labelledby="password-generator-title">
         <div class="section-heading">
           <span class="step-number" aria-hidden="true">01</span>
@@ -121,6 +148,7 @@
         <p class="field-help">A short numeric PIN has a smaller search space than a long password. Use it only where the service supports and protects PIN authentication.</p>
       </section>
 
+      <div class="workspace-section-heading"><span>02</span><div><p class="eyebrow">ASSESS & IMPROVE</p><h2>Password Intelligence</h2><p>Understand password patterns, compare candidates and test policy requirements.</p></div></div>
       <section class="tool-card" id="analysis" aria-labelledby="analysis-title">
         <div class="section-heading"><span class="step-number" aria-hidden="true">04</span><div><p class="eyebrow">STRENGTH REVIEW</p><h2 id="analysis-title">Password analysis</h2></div></div>
         <p class="section-description">Get a local heuristic review of length, character types, common patterns, and repetition.</p>
@@ -183,6 +211,7 @@
       </section>
 
 
+      <div class="workspace-section-heading"><span>03</span><div><p class="eyebrow">MONITOR & PROTECT</p><h2>Security Center</h2><p>Review local security findings and optionally check known breach exposure.</p></div></div>
       <section class="tool-card" id="security-audit" aria-labelledby="security-audit-title">
         <div class="section-heading"><span class="step-number" aria-hidden="true">07</span><div><p class="eyebrow">PERSONAL SECURITY REVIEW</p><h2 id="security-audit-title">Password security audit</h2></div></div>
         <p class="section-description">Create one summary from local strength analysis and the policy settings above. This report does not perform an online breach lookup.</p>
@@ -213,6 +242,7 @@
       </section>
 
 
+      <div class="workspace-section-heading"><span>04</span><div><p class="eyebrow">PRACTICAL CYBERSECURITY</p><h2>Cybersecurity Lab</h2><p>Explore cryptography, URL indicators and theoretical guessing costs.</p></div></div>
       <section class="tool-card" id="guessing-lab" aria-labelledby="guessing-lab-title">
         <div class="section-heading"><span class="step-number" aria-hidden="true">09</span><div><p class="eyebrow">ATTACK RESISTANCE EDUCATION</p><h2 id="guessing-lab-title">Guessing-cost simulator</h2></div></div>
         <p class="section-description">Explore how length, character-pool size, and an assumed guessing rate affect a theoretical exhaustive search. This tool calculates mathematics only; it never attempts password guesses.</p>
@@ -250,35 +280,6 @@
         </form>
         <div id="url-inspector-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No URL has been inspected.</p></div>
         <p class="result-caveat">This is an educational heuristic, not a reputation service or a verdict that a URL is safe or malicious. A clean result cannot detect every phishing technique, compromised website, redirect, or newly registered domain. Verify important links independently before entering credentials.</p>
-      </section>
-
-      <section class="tool-card diagnostics-card" id="learning-center" aria-labelledby="learning-center-title">
-        <div class="section-heading"><span class="step-number" aria-hidden="true">11</span><div><p class="eyebrow">CYBERSECURITY AWARENESS</p><h2 id="learning-center-title">Security learning center</h2></div></div>
-        <p class="section-description">Short, practical lessons about safer authentication and phishing awareness. All lesson content and quiz grading run locally in this browser.</p>
-        <div class="lesson-grid">
-          <article class="lesson-card">
-            <h3>Use unique credentials</h3>
-            <p>Give every account a different password. A password manager can generate and maintain long, random credentials so one service's breach does not automatically expose another account.</p>
-          </article>
-          <article class="lesson-card">
-            <h3>Verify the destination</h3>
-            <p>Read the actual hostname carefully, not just a logo, display name, or link text. HTTPS encrypts a connection but does not certify that a website is honest.</p>
-          </article>
-          <article class="lesson-card">
-            <h3>Add phishing-resistant sign-in</h3>
-            <p>Use passkeys or hardware security keys where available. Keep recovery methods secure and never approve an unexpected sign-in prompt just to make it disappear.</p>
-          </article>
-        </div>
-        <div class="section-heading policy-simulator-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h3 id="security-quiz-title">Cybersecurity awareness quiz</h3></div></div>
-        <form id="security-quiz-form" class="tool-form" aria-labelledby="security-quiz-title">
-          <div id="security-quiz-questions"></div>
-          <div class="form-actions">
-            <button class="button button-primary" type="submit">Grade my answers</button>
-            <button class="button button-secondary" id="reset-security-quiz" type="reset">Reset quiz</button>
-          </div>
-        </form>
-        <div id="security-quiz-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Answer all questions to see your score and explanations.</p></div>
-        <p class="result-caveat">This is introductory awareness training, not a certification exam or a substitute for organization-specific security procedures.</p>
       </section>
 
       <section class="tool-card diagnostics-card" id="crypto-lab" aria-labelledby="crypto-lab-title">
@@ -337,6 +338,38 @@
           <p class="result-caveat">Educational demonstration only. Do not paste real passwords, personal data, or confidential documents. The encryption key is intentionally exposed in this lab and must never be treated as protected storage.</p>
         </div>
       </section>
+
+      <div class="workspace-section-heading"><span>05</span><div><p class="eyebrow">BUILD SECURITY SKILLS</p><h2>Learning & Diagnostics</h2><p>Practice security awareness and review browser capabilities.</p></div></div>
+      <section class="tool-card diagnostics-card" id="learning-center" aria-labelledby="learning-center-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">11</span><div><p class="eyebrow">CYBERSECURITY AWARENESS</p><h2 id="learning-center-title">Security learning center</h2></div></div>
+        <p class="section-description">Short, practical lessons about safer authentication and phishing awareness. All lesson content and quiz grading run locally in this browser.</p>
+        <div class="lesson-grid">
+          <article class="lesson-card">
+            <h3>Use unique credentials</h3>
+            <p>Give every account a different password. A password manager can generate and maintain long, random credentials so one service's breach does not automatically expose another account.</p>
+          </article>
+          <article class="lesson-card">
+            <h3>Verify the destination</h3>
+            <p>Read the actual hostname carefully, not just a logo, display name, or link text. HTTPS encrypts a connection but does not certify that a website is honest.</p>
+          </article>
+          <article class="lesson-card">
+            <h3>Add phishing-resistant sign-in</h3>
+            <p>Use passkeys or hardware security keys where available. Keep recovery methods secure and never approve an unexpected sign-in prompt just to make it disappear.</p>
+          </article>
+        </div>
+        <div class="section-heading policy-simulator-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h3 id="security-quiz-title">Cybersecurity awareness quiz</h3></div></div>
+        <form id="security-quiz-form" class="tool-form" aria-labelledby="security-quiz-title">
+          <div id="security-quiz-questions"></div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Grade my answers</button>
+            <button class="button button-secondary" id="reset-security-quiz" type="reset">Reset quiz</button>
+          </div>
+        </form>
+        <div id="security-quiz-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Answer all questions to see your score and explanations.</p></div>
+        <p class="result-caveat">This is introductory awareness training, not a certification exam or a substitute for organization-specific security procedures.</p>
+      </section>
+
+      
 
       <section class="tool-card diagnostics-card" id="diagnostics" aria-labelledby="diagnostics-title">
         <div class="section-heading"><span class="step-number" aria-hidden="true">13</span><div><p class="eyebrow">BROWSER CAPABILITIES</p><h2 id="diagnostics-title">Security diagnostics</h2></div></div>
