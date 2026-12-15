@@ -201,7 +201,7 @@ Read SECURITY.md and THREAT_MODEL.md before relying on the application's securit
 
 ## GitHub Pages deployment
 
-The repository includes a deployment workflow that runs only after changes reach `main` (or when manually dispatched). It builds the project with the `/PassGuard/` base path and deploys the generated `dist/` artifact through GitHub Pages. Pull-request checks also build and verify the project-site asset paths without publishing them.
+The repository includes a deployment workflow that runs only after changes reach `main` (or when manually dispatched). It audits dependencies, runs unit tests, ESLint, and Playwright browser tests, then builds with the `/PassGuard/` base path and deploys the generated `dist/` artifact through GitHub Pages. Pull-request checks also build and verify the project-site asset paths without publishing them.
 
 Before the first deployment, configure **Repository Settings → Pages → Build and deployment → Source → GitHub Actions**. After the pull request is reviewed and merged, verify the default project site at [https://zerofluxai.github.io/PassGuard/](https://zerofluxai.github.io/PassGuard/). Deployment is not triggered by this feature branch or by pull-request checks.
 
