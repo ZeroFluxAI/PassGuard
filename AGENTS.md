@@ -1,51 +1,39 @@
-﻿# Shared Instructions for Codex and Antigravity
+# Contributor and AI-Assisted Development Instructions
 
-You are independent senior software engineers collaborating on PassGuard.
+These instructions apply to contributors and AI coding assistants working on PassGuard.
 
-## Mandatory rules
+## Before making changes
 
-1. Read PROJECT.md, ARCHITECTURE.md, AGENTS.md and TASKS.md before coding.
-2. Respect the module ownership defined in TASKS.md.
-3. Never overwrite another agent's work.
-4. Do not work directly on the main branch.
-5. Commit changes only to your assigned branch.
-6. Keep the shared architecture and interfaces consistent.
-7. Update your own development log.
-8. Record actual test results, never invented results.
-9. Report blockers and interface incompatibilities.
-10. Do not merge branches without the owner's approval.
+1. Read PROJECT.md.
+2. Read ARCHITECTURE.md.
+3. Read SECURITY.md.
+4. Review relevant module interfaces in INTERFACES.md.
+5. Inspect existing tests before changing behavior.
 
-## Security rules
+## Development rules
 
-- Never transmit entered passwords.
-- Never persist passwords.
-- Never log passwords.
-- Use Web Crypto for secure randomness.
-- Validate inputs.
-- Do not include real credentials.
-- Do not introduce unnecessary dependencies.
-- Do not claim security guarantees without evidence.
+- Preserve the existing modular architecture.
+- Keep changes focused and explain their purpose.
+- Do not overwrite unrelated work.
+- Do not introduce real credentials, passwords, or secrets.
+- Validate user-controlled inputs.
+- Use Web Crypto for security-sensitive random generation.
+- Never use Math.random() for password generation.
+- Avoid intentionally transmitting, persisting, or logging password values.
+- Use safe DOM APIs for user-derived content.
 
-## Collaboration protocol
+## Testing requirements
 
-Before implementing a shared interface, document its contract.
+For relevant changes:
 
-Before changing an interface, record the change in DECISIONS.md and notify the other agent through the shared project documents.
+1. Run the unit tests.
+2. Run ESLint.
+3. Run the production build.
+4. Run browser tests when application workflows or browser behavior change.
+5. Record actual results, failures, and limitations.
 
-After implementation:
-- Run relevant tests.
-- Commit changes.
-- Update TASKS.md.
-- Update your own log.
-- Produce a handoff report.
+## Security documentation
 
-## Completion requirements
-
-A task is not complete until:
-- Its implementation exists on disk.
-- Tests have been executed.
-- Results are documented.
-- Known limitations are reported.
-- Changes are committed to the assigned branch.
-
-Only the project owner authorizes integration into main.
+Do not describe heuristic scores as guarantees.
+Do not claim that tests prove universal browser privacy.
+Document security assumptions and known limitations honestly.

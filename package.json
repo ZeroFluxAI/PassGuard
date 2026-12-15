@@ -1,7 +1,7 @@
 {
   "name": "passguard",
   "version": "1.0.0",
-  "description": "",
+  "description": "Browser-based password security laboratory with secure password and passphrase generation, strength analysis, policy auditing, and browser diagnostics.",
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
@@ -12,8 +12,15 @@
     "lint": "eslint .",
     "test:e2e": "playwright test --config playwright.config.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "password-security",
+    "password-generator",
+    "passphrase-generator",
+    "web-crypto",
+    "cybersecurity",
+    "vite"
+  ],
+  "author": "ZeroFluxAI",
   "license": "ISC",
   "type": "module",
   "devDependencies": {

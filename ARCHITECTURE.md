@@ -1,56 +1,61 @@
-﻿# PassGuard Architecture
+# PassGuard Architecture
 
-## Application architecture
+## Overview
 
-Browser-only application using HTML, CSS and vanilla JavaScript ES modules.
+PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaScript ES modules.
 
-Vite provides local development and production builds.
+Vite provides local development and production builds. Application functionality runs in the browser without an application backend.
 
-## Module ownership
+## Application components
 
-Codex:
-- Password generation engine.
-- Passphrase generation engine.
-- Core application shell and integration.
-- Application build configuration.
+### Application entry point
+- `src/main.js`: application initialization and user-interface integration.
+- `index.html`: document structure.
+- `src/styles/main.css`: application presentation.
 
-Antigravity:
-- Password strength analysis engine.
-- Password policy auditing engine.
-- Security diagnostics.
-- Independent security and privacy test design.
+### Functional modules
+- `password-generator.js`: configurable password generation.
+- `passphrase-generator.js`: configurable passphrase generation.
+- `passphrase-word-list.js`: bundled local word list.
+- `password-analyzer.js`: local strength analysis.
+- `policy-auditor.js`: password policy evaluation.
+- `secure-random.js`: secure random selection utilities.
+- `security-diagnostics.js`: browser capability diagnostics.
 
-## Shared interfaces
+### Quality assurance
+- Vitest: unit and module tests.
+- Playwright: browser-level and end-to-end tests.
+- ESLint: static code analysis.
 
-Agree on these interfaces before implementation:
+## Security design
 
-generatePassword(options)
-generatePassphrase(options)
-analyzePassword(password)
-auditPasswordPolicy(password, policy)
+- Use `crypto.getRandomValues()` for security-sensitive random selection.
+- Use rejection sampling where unbiased bounded selection is required.
+- Fail closed if secure randomness is unavailable.
+- Do not use `Math.random()` for password generation.
+- Avoid intentionally transmitting, persisting, or logging password values.
+- Use safe DOM APIs and `textContent` for user-derived text.
 
-Each module must document its inputs, outputs, errors and security assumptions.
+## Build and verification
 
-## Security architecture
+Development:
 
-All password processing stays inside the browser.
+`npm run dev`
 
-Use crypto.getRandomValues() for security-sensitive random selection.
+Production build:
 
-Never use Math.random() for password generation.
+`npm run build`
 
-Never persist passwords in localStorage, sessionStorage, cookies or IndexedDB.
+Unit tests:
 
-Never log password values.
+`npm test`
 
-Do not send password values over network requests.
+Lint:
 
-Use safe DOM APIs and avoid unsafe HTML insertion.
+`npm run lint`
 
-## Integration
+Browser tests:
 
-Codex owns the application shell and final integration.
+`npm run test:e2e`
 
-Antigravity owns its assigned modules and independent audit.
-
-Integration occurs through Git branches and reviewed commits.
+See SECURITY.md for the boundaries of the application's security and privacy claims.
