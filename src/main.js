@@ -33,6 +33,7 @@ const analysisResult = document.querySelector("#analysis-result");
 const comparisonForm = document.querySelector("#comparison-form");
 const comparisonCandidates = document.querySelector("#comparison-candidates");
 const comparisonResult = document.querySelector("#comparison-result");
+const clearComparisonButton = document.querySelector("#clear-comparison");
 const policyForm = document.querySelector("#policy-form");
 const policyPassword = document.querySelector("#policy-password");
 const policyResult = document.querySelector("#policy-result");
@@ -42,6 +43,7 @@ const securityAuditResult = document.querySelector("#security-audit-result");
 const policySimulatorForm = document.querySelector("#policy-simulator-form");
 const policySimulatorCandidates = document.querySelector("#policy-simulator-candidates");
 const policySimulatorResult = document.querySelector("#policy-simulator-result");
+const clearPolicySimulatorButton = document.querySelector("#clear-policy-simulator");
 const breachCheckForm = document.querySelector("#breach-check-form");
 const breachPasswordInput = document.querySelector("#breach-password");
 const breachConsentInput = document.querySelector("#breach-consent");
@@ -254,6 +256,13 @@ analysisForm.addEventListener("submit", (event) => {
 });
 
 
+clearComparisonButton.addEventListener("click", () => {
+  comparisonCandidates.value = "";
+  resetResult(comparisonResult);
+  comparisonResult.append(element("p", "result-placeholder", "Comparison summaries will appear here."));
+  comparisonCandidates.focus();
+});
+
 comparisonForm.addEventListener("submit", (event) => {
   event.preventDefault();
   try {
@@ -352,6 +361,13 @@ securityAuditForm.addEventListener("submit", (event) => {
     securityAuditPassword.value = "";
     showMessage(securityAuditResult, error instanceof TypeError ? error.message : "The security audit could not be completed. Review the policy settings and try again.");
   }
+});
+
+clearPolicySimulatorButton.addEventListener("click", () => {
+  policySimulatorCandidates.value = "";
+  resetResult(policySimulatorResult);
+  policySimulatorResult.append(element("p", "result-placeholder", "Simulation summaries will appear here."));
+  policySimulatorCandidates.focus();
 });
 
 policySimulatorForm.addEventListener("submit", (event) => {
