@@ -28,7 +28,7 @@ This document describes the intended security boundary of the browser-only PassG
 | Accidental application persistence or disclosure | Password operations remain local except the explicit opt-in breach check; that check sends only a five-character SHA-1 prefix | k-anonymity is not zero disclosure; browser extensions and the external service remain outside the app boundary |
 | Breach lookup used without informed consent | Required consent checkbox, explicit submit, no incremental requests, input cleared after lookup | User still discloses a partial hash prefix to Have I Been Pwned; network availability and service corpus are external dependencies |
 | Misleading strength claims | Heuristic score is explicitly labeled | Heuristics can miss patterns and cannot model every attack |
-| Weak passphrase choice space | Documented 256-word list and distinct-word selection | List size is limited and should be independently reviewed |
+| Weak passphrase choice space | EFF 7,776-word long list, six-word minimum, and distinct-word selection | List size is limited and should be independently reviewed |
 | Policy compliance mistaken for strength | Separate policy audit and analyzer | Users may still misinterpret a pass result |
 | Cryptography demo misuse | Clear educational warnings; Web Crypto primitives; fresh AES-GCM IV/key per operation | Demo key is displayed and data is not protected storage; user can copy sensitive values from the page |
 | Phishing link misjudged as safe | Local URL parser reports selected explainable indicators and never visits the destination | Heuristics cannot establish reputation, inspect redirects, or detect every deceptive hostname |
