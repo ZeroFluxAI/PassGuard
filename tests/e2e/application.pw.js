@@ -104,6 +104,21 @@ test("analysis section renders results without echoing the entered value", async
   await expect(page.locator("#analysis-result")).not.toContainText(analysisFixture);
 });
 
+test("candidate comparison ranks summaries without echoing candidate values", async ({ page }) => {
+  const candidates = ["synthetic-weak-candidate-11", "kP9#mX2$vL8!qZ4@wR7*", "synthetic-weak-candidate-11"];
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Password candidate comparison" })).toBeVisible();
+  await page.locator("#comparison-candidates").fill(candidates.join("\n"));
+  await page.getByRole("button", { name: "Compare candidates" }).click();
+  const result = page.locator("#comparison-result");
+  await expect(result).toContainText("Rank 1: Candidate 2");
+  await expect(result).toContainText("exact duplicate of candidate 1");
+  for (const candidate of candidates) {
+    await expect(result).not.toContainText(candidate);
+  }
+  await expect(result.locator(".comparison-item")).toHaveCount(3);
+});
+
 test("editable policy section reports individual rules without echoing input", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Password policy audit" })).toBeVisible();
@@ -193,6 +208,8 @@ test("all tool actions avoid network, storage, and console side effects", async 
   await page.getByRole("button", { name: "Generate PIN" }).click();
   await page.getByLabel("Password to analyze").fill(analysisFixture);
   await page.getByRole("button", { name: "Analyze password" }).click();
+  await page.locator("#comparison-candidates").fill("synthetic-first-candidate-111\nsynthetic-second-candidate-222");
+  await page.getByRole("button", { name: "Compare candidates" }).click();
   await page.getByLabel("Password to audit").fill(policyFixture);
   await page.getByRole("button", { name: "Audit against policy" }).click();
   await page.getByRole("button", { name: "Run diagnostics" }).click();
