@@ -61,7 +61,7 @@ describe("password security audit composer", () => {
       }},
       policy: { ...result.policy, unexpected: "policy-extra" },
       breach: { ...result.breach, password: "breach-secret" },
-      findings: [{ category: "test", message: "synthetic finding", secret: "finding-secret" }]
+      findings: [{ category: "strength", message: "This is a commonly used password that is easily guessed by automated attacks.", secret: "finding-secret" }]
     };
     const nestedExport = serializePasswordSecurityAudit(nestedInjected);
     for (const secret of ["nested-secret", "nested-extra", "penalty-secret", "policy-extra", "breach-secret", "finding-secret"]) {
@@ -71,6 +71,23 @@ describe("password security audit composer", () => {
     assert.equal("password" in nestedParsed.strength, false);
     assert.equal("unexpected" in nestedParsed.strength.scoreBreakdown, false);
     assert.equal("secret" in nestedParsed.findings[0], false);
+  });
+
+
+  it("rejects arbitrary nested text that could smuggle a password into an export", () => {
+    const result = buildPasswordSecurityAudit("synthetic-Strong-Value-42!", policy);
+    assert.throws(() => serializePasswordSecurityAudit({
+      ...result,
+      findings: [{ category: "strength", message: "synthetic-Strong-Value-42!" }]
+    }), TypeError);
+    assert.throws(() => serializePasswordSecurityAudit({
+      ...result,
+      recommendations: ["synthetic-Strong-Value-42!"]
+    }), TypeError);
+    assert.throws(() => serializePasswordSecurityAudit({
+      ...result,
+      policy: { ...result.policy, failures: ["synthetic-Strong-Value-42!"] }
+    }), TypeError);
   });
 
   it("rejects incomplete reports and invalid timestamps", () => {
