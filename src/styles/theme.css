@@ -35,3 +35,6 @@
 @media (max-width: 520px) { .header-actions { width: 100%; justify-content: space-between; } }
 
 .header-actions .privacy-indicator { margin-left: 0; }
+
+.generated-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .7rem; }
+.generated-actions .field-help { margin: 0; }
