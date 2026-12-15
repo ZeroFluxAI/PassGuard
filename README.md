@@ -39,6 +39,7 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 ### Password analysis
 - Local heuristic review of length, character classes, common-password patterns, repetition, keyboard-row runs, sequences, date-like patterns, and repeated multi-character blocks.
 - Actionable warnings and suggestions.
+- Displays an explainable breakdown of heuristic points, penalties, and hard caps.
 - The score is not a mathematical entropy measurement or a security guarantee.
 
 ### Password candidate comparison
