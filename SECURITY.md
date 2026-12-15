@@ -18,6 +18,10 @@ The password generator ensures each selected character class is represented befo
 
 The password generator can remove ambiguous characters and up to 64 user-selected Unicode code points from its enabled character pools. It rejects configurations that leave any enabled class empty. Exclusions reduce the available character pool; they do not increase randomness or make a password stronger. The generator still guarantees at least one character from each enabled class before filling remaining positions from the combined pool and shuffling.
 
+## Bulk password generation
+
+Bulk generation reuses the password generator's Web Crypto selection for every candidate. It keeps candidates in page memory, discards duplicates, and stops after a bounded number of attempts rather than looping indefinitely. A batch is returned only when the requested number of distinct candidates has been generated; a failed attempt does not expose a partial batch. This does not make the individual passwords stronger than the selected length and character-pool settings. Individual or batch copying transfers values to the system clipboard, which is outside the page's control.
+
 ## Passphrase choice space
 
 The bundled word list contains 256 words. Passphrase generation selects distinct words without replacement using a partial Fisher-Yates shuffle. For a list of 256 distinct words and an ordered phrase of (k) words, the word-sequence choice space is:
