@@ -119,7 +119,8 @@ passwordGeneratorForm.addEventListener("submit", (event) => {
       lowercase: passwordGeneratorForm.elements.lowercase.checked,
       numbers: passwordGeneratorForm.elements.numbers.checked,
       symbols: passwordGeneratorForm.elements.symbols.checked,
-      excludeAmbiguous: passwordGeneratorForm.elements.excludeAmbiguous.checked
+      excludeAmbiguous: passwordGeneratorForm.elements.excludeAmbiguous.checked,
+      excludeCharacters: passwordGeneratorForm.elements.excludeCharacters.value
     });
     renderGeneratedValue(passwordGenerationResult, "Generated password", generated);
   } catch (error) {
