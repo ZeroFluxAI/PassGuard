@@ -2,7 +2,7 @@
 
 All notable changes to PassGuard are documented here.
 
-## [1.2.0] - Unreleased
+## [1.2.0] - 2026-12-14
 
 ### Added
 - Dark/light theme toggle with page-session-only state.
@@ -19,4 +19,4 @@ All notable changes to PassGuard are documented here.
 ### Security
 - No password breach lookup, remote password processing, or password storage has been introduced.
 - Theme preference is not written to browser storage.
-- Release remains subject to local and CI verification before publication.
+- GitHub Actions verification passed: unit tests, ESLint, production build, and Playwright browser tests.
