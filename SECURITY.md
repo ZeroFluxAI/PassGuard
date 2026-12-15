@@ -8,6 +8,10 @@ Generated values are shown in the current page and are not intentionally saved, 
 
 Browser extensions, password managers, operating-system input tools, clipboard managers, compromised browsers, and compromised devices are outside the application's control.
 
+## Audit report printing
+
+The personal audit report can be sent to the browser's native print dialog using a user-initiated action. A print stylesheet limits the printed page to the audit summary and hides the password input and report controls. The browser or operating system controls printing and PDF creation; PassGuard does not transmit the report to a PDF service.
+
 ## Guessing-cost simulator
 
 The guessing-cost simulator accepts only a length, character-pool size, and assumed guesses-per-second rate. It calculates a theoretical exhaustive-search space with integer arithmetic; it does not accept or process a password, execute guesses, contact another system, or test an account. Its estimates assume uniformly random strings and a simplified search order. Human-selected passwords, real password-hashing costs, service rate limits, lockouts, and attacker capabilities can differ substantially. The selectable rates are illustrative scenarios, not measured benchmarks.
