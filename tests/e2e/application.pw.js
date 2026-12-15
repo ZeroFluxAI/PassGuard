@@ -461,6 +461,8 @@ test("production document declares restrictive script and referrer policies", as
   expect(csp).toContain("script-src 'self'");
   expect(csp).toContain("object-src 'none'");
   expect(csp).toContain("https://api.pwnedpasswords.com");
+  expect(csp).toContain("ws://localhost:*");
+  expect(csp).not.toContain("ws: wss:");
   await expect(page.locator('meta[name="referrer"]')).toHaveAttribute("content", "no-referrer");
   await expect(page.locator("#page-title")).toBeVisible();
 });
