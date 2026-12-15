@@ -40,7 +40,7 @@ The policy simulator evaluates 2-5 newline-separated candidate strings against t
 
 ## Strength and policy results
 
-The password strength score is a heuristic based on length, character classes, common-password patterns, repetition, sequences, and selected structural patterns such as date-like strings and repeated multi-character blocks. It is not an entropy measurement and does not guarantee resistance to guessing, phishing, malware, reuse, or targeted attacks.
+The password strength score is a heuristic based on length, character classes, common-password patterns, repetition, sequences, and selected structural patterns such as date-like strings and repeated multi-character blocks. The interface exposes the score's length and character-class contributions, penalties, and any hard cap so users can inspect how the heuristic produced its result. It is not an entropy measurement and does not guarantee resistance to guessing, phishing, malware, reuse, or targeted attacks.
 
 Policy compliance reports whether configured rules were met. It is separate from password strength. Length is counted in Unicode code points; combining marks count separately from their base characters.
 
