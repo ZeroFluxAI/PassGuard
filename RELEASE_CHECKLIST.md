@@ -8,6 +8,7 @@ This checklist is for the final release review. Completing automated checks does
 - [x] Run `npm test`; 156 tests passed across 19 files (run #210).
 - [x] Run `npm run lint` (run #210).
 - [x] Run `npm run build` (run #210).
+- [x] Build and verify GitHub Pages project-site asset paths (run #215).
 - [x] Run `npm run test:e2e`; 27 browser tests passed (run #210).
 - [x] Run `npm audit --audit-level=high`; 0 vulnerabilities reported (run #210).
 - [x] Confirm GitHub Actions run #210 completed successfully for commit `999b51d92d40d99849cc691ba358683a9cfbeb79`.
