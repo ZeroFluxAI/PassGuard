@@ -206,6 +206,8 @@ Read SECURITY.md and THREAT_MODEL.md before relying on the application's securit
 
 A persistent password vault is intentionally not included in this release scope. Storing credentials safely requires a separate threat model, key-management and recovery design, and independent security review; a quick local-storage implementation would create misleading security expectations.
 
+See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the final v2.0 verification and approval gates.
+
 ## Contributing
 
 See CONTRIBUTING.md. Add or update tests for behavior changes, run all quality checks, and document security limitations accurately. Never commit real passwords, credentials, tokens, or other secrets.
