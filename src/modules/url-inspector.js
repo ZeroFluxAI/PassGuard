@@ -34,6 +34,7 @@ export function inspectUrl(input) {
   const candidate = input.trim();
   if (!candidate) throw new TypeError("Enter a URL to inspect.");
   if (candidate.length > MAX_URL_LENGTH) throw new RangeError("The URL must be 2,048 characters or fewer.");
+  if (!/^https?:\/\//iu.test(candidate)) throw new TypeError("Enter a complete URL beginning with http:// or https://.");
   if ([...candidate].some((character) => {
     const codePoint = character.codePointAt(0);
     return codePoint <= 0x1f || codePoint === 0x7f;
