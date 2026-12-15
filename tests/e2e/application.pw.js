@@ -461,3 +461,18 @@ test("production document declares restrictive script and referrer policies", as
   await expect(page.locator('meta[name="referrer"]')).toHaveAttribute("content", "no-referrer");
   await expect(page.locator("#page-title")).toBeVisible();
 });
+
+
+test("interactive controls have accessible names and form fields have labels", async ({ page }) => {
+  await page.goto("/");
+  const unnamedButtons = await page.locator("button").evaluateAll((buttons) => buttons
+    .filter((button) => !button.innerText.trim() && !button.getAttribute("aria-label") && !button.getAttribute("title"))
+    .map((button) => button.outerHTML));
+  expect(unnamedButtons).toEqual([]);
+  const unlabeledFields = await page.locator("input:not([type=hidden]), textarea, select").evaluateAll((fields) => fields
+    .filter((field) => !field.labels?.length && !field.getAttribute("aria-label") && !field.getAttribute("aria-labelledby"))
+    .map((field) => field.outerHTML));
+  expect(unlabeledFields).toEqual([]);
+  await expect(page.locator(".skip-link")).toHaveAttribute("href", "#main-content");
+  await expect(page.locator("main#main-content")).toBeVisible();
+});
