@@ -76,7 +76,28 @@ function renderGeneratedValue(target, label, value) {
   const output = element("output", "generated-value", value);
   output.setAttribute("aria-label", label);
   target.append(output);
-  target.append(element("p", "result-caveat", "This page does not save or send generated values."));
+
+  const actions = element("div", "generated-actions");
+  const copyButton = element("button", "button button-secondary", "Copy");
+  copyButton.type = "button";
+  const copyStatus = element("p", "field-help", "Copying places this value on your system clipboard.");
+  copyStatus.setAttribute("role", "status");
+  copyButton.addEventListener("click", async () => {
+    try {
+      const clipboard = globalThis.navigator?.clipboard;
+      if (!clipboard || typeof clipboard.writeText !== "function") {
+        copyStatus.textContent = "Clipboard access is unavailable. Select the value and copy it manually.";
+        return;
+      }
+      await clipboard.writeText(value);
+      copyStatus.textContent = "Copied. Clear your system clipboard when you no longer need this value.";
+    } catch {
+      copyStatus.textContent = "Copy was blocked by the browser. Select the value and copy it manually.";
+    }
+  });
+  actions.append(copyButton, copyStatus);
+  target.append(actions);
+  target.append(element("p", "result-caveat", "Generated values are not saved by this page. Copying transfers the value to your system clipboard."));
 }
 
 function showGenerationFailure(target, error, fallback) {
