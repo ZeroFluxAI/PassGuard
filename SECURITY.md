@@ -4,7 +4,7 @@
 
 Password and passphrase generation, password analysis, and policy auditing run in the page using JavaScript modules. Results are built with DOM nodes and `textContent`; the application does not intentionally copy entered values into result text. Both generators use `crypto.getRandomValues()` with 32-bit rejection sampling and fail closed if the API is missing or throws.
 
-Generated values are shown in the current page and are not intentionally saved, logged, or sent by application code. The application does not use `localStorage`, `sessionStorage`, cookies, IndexedDB, `fetch`, `XMLHttpRequest`, `WebSocket`, or `sendBeacon` for password processing. These are code-scope statements, not a guarantee about the full browser environment.
+Generated values are shown in the current page and are not intentionally saved, logged, or sent by application code. The application does not use `localStorage`, `sessionStorage`, cookies, IndexedDB, `XMLHttpRequest`, `WebSocket`, or `sendBeacon` for password processing. The separate optional breach checker uses `fetch` only after an explicit user consent checkbox and submit action. These are code-scope statements, not a guarantee about the full browser environment.
 
 Browser extensions, password managers, operating-system input tools, clipboard managers, compromised browsers, and compromised devices are outside the application's control.
 
@@ -44,7 +44,13 @@ The password strength score is a heuristic based on length, character classes, c
 
 Policy compliance reports whether configured rules were met. It is separate from password strength. Length is counted in Unicode code points; combining marks count separately from their base characters.
 
-No external password breach-checking service is used. Do not interpret a high score or a passing policy audit as proof that a password is safe to reuse or has never been exposed.
+## Optional Pwned Passwords lookup
+
+The optional breach checker uses the Have I Been Pwned Pwned Passwords range API. It computes a SHA-1 digest in the browser, sends only the first five hexadecimal characters over HTTPS, and compares the returned suffixes locally. Requests include the `Add-Padding: true` header; zero-count padding entries are ignored. The password itself and complete hash are not included in the request URL or request body. The form requires explicit consent and does not query while the user types. After the request, the password input and consent checkbox are cleared.
+
+This is k-anonymity, not zero disclosure: the five-character hash prefix is sent to an external service, and the browser must receive a range of hash suffixes. Users should use test values rather than passwords protecting important accounts. A match means the password hash appears in the service's corpus; a no-match means only that the hash was not found in the returned corpus at lookup time. It does not prove a password is secret, unique, or safe. Availability depends on the external service and network.
+
+Do not interpret a high score or a passing policy audit as proof that a password is safe to reuse or has never been exposed.
 
 ## Browser diagnostics
 
