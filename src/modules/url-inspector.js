@@ -9,7 +9,6 @@
 
 const MAX_URL_LENGTH = 2048;
 const SUSPICIOUS_PORTS = new Set(["81", "444", "591", "8080", "8443", "8888"]);
-const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/u;
 const IPV4_PATTERN = /^(?:\d{1,3}\.){3}\d{1,3}$/u;
 
 function isIpAddress(hostname) {
@@ -35,7 +34,10 @@ export function inspectUrl(input) {
   const candidate = input.trim();
   if (!candidate) throw new TypeError("Enter a URL to inspect.");
   if (candidate.length > MAX_URL_LENGTH) throw new RangeError("The URL must be 2,048 characters or fewer.");
-  if (CONTROL_CHARACTERS.test(candidate)) throw new TypeError("The URL contains control characters.");
+  if ([...candidate].some((character) => {
+    const codePoint = character.codePointAt(0);
+    return codePoint <= 0x1f || codePoint === 0x7f;
+  })) throw new TypeError("The URL contains control characters.");
 
   let parsed;
   try {
