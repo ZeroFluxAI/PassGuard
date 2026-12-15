@@ -70,7 +70,11 @@ The password strength score is a heuristic based on length, character classes, c
 
 Policy compliance reports whether configured rules were met. It is separate from password strength. Length is counted in Unicode code points; combining marks count separately from their base characters.
 
-## Combined personal security audit\n\nThe local audit composer combines the heuristic analyzer and configured policy auditor. Its result contains summary metadata, findings, and recommendations; it does not include the submitted password. The UI clears the audit input after report generation. Breach status is explicitly reported as not checked because the audit does not silently initiate a network request. Users must use the separate consent-based breach checker if they choose to query the external corpus. The combined assessment is guidance only and does not prove account security.\n\n## Optional Pwned Passwords lookup
+## Combined personal security audit
+
+The local audit composer combines the heuristic analyzer and configured policy auditor. Its result contains summary metadata, findings, and recommendations; it does not include the submitted password. The UI clears the audit input after report generation. Breach status is explicitly reported as not checked because the audit does not silently initiate a network request. Users must use the separate consent-based breach checker if they choose to query the external corpus. The combined assessment is guidance only and does not prove account security.
+
+## Optional Pwned Passwords lookup
 
 The optional breach checker uses the Have I Been Pwned Pwned Passwords range API. It computes a SHA-1 digest in the browser, sends only the first five hexadecimal characters over HTTPS, and compares the returned suffixes locally. Requests include the `Add-Padding: true` header; zero-count padding entries are ignored. The password itself and complete hash are not included in the request URL or request body. The form requires explicit consent and does not query while the user types. After the request, the password input and consent checkbox are cleared.
 
@@ -82,7 +86,13 @@ Do not interpret a high score or a passing policy audit as proof that a password
 
 Diagnostics report availability or callability of selected browser APIs. They do not assess random-output entropy, inspect existing user storage, prove application-wide data flow, or detect all browser or device vulnerabilities. Conditions the module cannot verify non-invasively are labeled **Not verified**.
 
-## Cryptography laboratory\n\nThe educational crypto lab uses Web Crypto for SHA-256/384/512 digests, PBKDF2 key derivation, and AES-256-GCM authenticated encryption. PBKDF2 uses a random salt of at least 16 bytes, SHA-256, a 256-bit derived key, and a bounded configurable iteration count (100,000–2,000,000; default 310,000). These parameters are a demonstration baseline, not a universal password-storage policy.\n\nAES-GCM uses a fresh 12-byte IV and a generated 256-bit key for each encryption operation. The UI displays the key so the user can perform the corresponding decryption exercise. Consequently, this is not a secure vault or protected file-encryption workflow. Do not enter real credentials or confidential data. Inputs and outputs exist in page memory until cleared or the page is closed; the application does not intentionally persist or transmit them.\n\n## Reporting a vulnerability
+## Cryptography laboratory
+
+The educational crypto lab uses Web Crypto for SHA-256/384/512 digests, PBKDF2 key derivation, and AES-256-GCM authenticated encryption. PBKDF2 uses a random salt of at least 16 bytes, SHA-256, a 256-bit derived key, and a bounded configurable iteration count (100,000–2,000,000; default 310,000). These parameters are a demonstration baseline, not a universal password-storage policy.
+
+AES-GCM uses a fresh 12-byte IV and a generated 256-bit key for each encryption operation. The UI displays the key so the user can perform the corresponding decryption exercise. Consequently, this is not a secure vault or protected file-encryption workflow. Do not enter real credentials or confidential data. Inputs and outputs exist in page memory until cleared or the page is closed; the application does not intentionally persist or transmit them.
+
+## Reporting a vulnerability
 
 Please do not publish exploitable details in a public issue. Use a private GitHub security advisory if enabled for the repository, or request a private contact route before sharing sensitive details.
 
