@@ -58,6 +58,12 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 - Reports per-candidate compliance, failed-rule explanations, duplicate positions, and aggregate rule coverage without echoing candidate values.
 - Blank lines are ignored. Candidate text remains in the textarea until cleared or the page is left; use synthetic examples, not real account passwords.
 
+### Known breach check
+- Optional Have I Been Pwned Pwned Passwords lookup using its SHA-1 k-anonymity range endpoint.
+- The password is hashed in the browser; only the first five SHA-1 hexadecimal characters are sent. The full hash suffix is compared locally.
+- Lookup requires an explicit consent checkbox and submit action; no incremental checks are performed. The input and consent are cleared after the request.
+- k-anonymity reduces disclosure but does not provide zero disclosure. A no-match result is not proof that a password is safe or unique.
+
 ### Browser diagnostics and interface
 - Reports availability or callability of selected browser capabilities.
 - Clearly marks conditions that cannot be verified non-invasively.
@@ -145,7 +151,7 @@ PassGuard/
 
 - Password and passphrase generation use crypto.getRandomValues(); generation fails closed if secure randomness is unavailable.
 - Password processing is implemented locally in browser modules.
-- No external breach lookup or account/password storage is provided.
+- The optional Pwned Passwords check contacts Have I Been Pwned only after explicit consent; other password tools remain local.
 - The theme toggle does not persist a preference to browser storage.
 - The strength score is heuristic; policy compliance is not a strength assessment.
 - Browser extensions, password managers, compromised devices, and browser-specific behavior remain outside the application's control.
