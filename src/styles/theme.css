@@ -38,3 +38,9 @@
 
 .generated-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .7rem; }
 .generated-actions .field-help { margin: 0; }
+
+.policy-presets { display: grid; gap: .4rem; margin: 0 0 .9rem; }
+.policy-presets label { color: #e1e8f2; font-size: .88rem; font-weight: 650; }
+.policy-presets select { width: 100%; padding: .72rem .8rem; border: 1px solid #3a4a62; border-radius: .65rem; background: #0f1929; color: #f7f9fc; font: inherit; }
+:root[data-theme="light"] .policy-presets label { color: #1c2a3e; }
+:root[data-theme="light"] .policy-presets select { border-color: #c8d3e1; background: #fff; color: #172235; }
