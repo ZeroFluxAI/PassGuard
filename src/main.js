@@ -2,6 +2,7 @@ import "./styles/main.css";
 import "./theme.js";
 import "./policy-presets.js";
 import { generatePassword } from "./modules/password-generator.js";
+import { generatePasswordBatch } from "./modules/password-batch-generator.js";
 import { generatePassphrase } from "./modules/passphrase-generator.js";
 import { generatePin } from "./modules/pin-generator.js";
 import { analyzePassword } from "./modules/password-analyzer.js";
@@ -11,6 +12,9 @@ import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
 const passwordGeneratorForm = document.querySelector("#password-generator-form");
 const passwordLengthInput = document.querySelector("#password-length");
 const passwordGenerationResult = document.querySelector("#password-generation-result");
+const passwordBatchForm = document.querySelector("#password-batch-form");
+const passwordBatchCountInput = document.querySelector("#password-batch-count");
+const passwordBatchResult = document.querySelector("#password-batch-result");
 const passphraseGeneratorForm = document.querySelector("#passphrase-generator-form");
 const passphraseWordCountInput = document.querySelector("#passphrase-word-count");
 const passphraseSeparatorInput = document.querySelector("#passphrase-separator");
@@ -125,6 +129,62 @@ passwordGeneratorForm.addEventListener("submit", (event) => {
     renderGeneratedValue(passwordGenerationResult, "Generated password", generated);
   } catch (error) {
     showGenerationFailure(passwordGenerationResult, error, "Secure randomness is unavailable or failed. No password was generated.");
+  }
+});
+
+passwordBatchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const options = {
+      length: passwordLengthInput.valueAsNumber,
+      uppercase: passwordGeneratorForm.elements.uppercase.checked,
+      lowercase: passwordGeneratorForm.elements.lowercase.checked,
+      numbers: passwordGeneratorForm.elements.numbers.checked,
+      symbols: passwordGeneratorForm.elements.symbols.checked,
+      excludeAmbiguous: passwordGeneratorForm.elements.excludeAmbiguous.checked,
+      excludeCharacters: passwordGeneratorForm.elements.excludeCharacters.value
+    };
+    const passwords = generatePasswordBatch(options, passwordBatchCountInput.valueAsNumber);
+    resetResult(passwordBatchResult, "result-panel generated-result");
+    passwordBatchResult.append(element("p", "generated-label", `Generated ${passwords.length} distinct passwords`));
+    const list = element("ol", "result-list batch-password-list");
+    passwords.forEach((password, index) => {
+      const item = element("li", "batch-password-item");
+      const output = element("output", "generated-value", password);
+      output.setAttribute("aria-label", `Generated password ${index + 1}`);
+      const copyButton = element("button", "button button-secondary", "Copy");
+      copyButton.type = "button";
+      const status = element("span", "field-help");
+      copyButton.addEventListener("click", async () => {
+        try {
+          if (!globalThis.navigator?.clipboard?.writeText) throw new Error("unavailable");
+          await navigator.clipboard.writeText(password);
+          status.textContent = "Copied. Clear your clipboard when finished.";
+        } catch {
+          status.textContent = "Copy unavailable; select the value to copy manually.";
+        }
+      });
+      item.append(output, copyButton, status);
+      list.append(item);
+    });
+    passwordBatchResult.append(list);
+    const copyAll = element("button", "button button-secondary", "Copy all");
+    copyAll.type = "button";
+    const copyAllStatus = element("p", "field-help");
+    copyAllStatus.setAttribute("role", "status");
+    copyAll.addEventListener("click", async () => {
+      try {
+        if (!globalThis.navigator?.clipboard?.writeText) throw new Error("unavailable");
+        await navigator.clipboard.writeText(passwords.join("\\n"));
+        copyAllStatus.textContent = "All values copied. Clear your clipboard when finished.";
+      } catch {
+        copyAllStatus.textContent = "Copy unavailable; select the values to copy manually.";
+      }
+    });
+    passwordBatchResult.append(copyAll, copyAllStatus);
+    passwordBatchResult.append(element("p", "result-caveat", "The batch is held only in this page's memory. Copying transfers values to your system clipboard."));
+  } catch (error) {
+    showGenerationFailure(passwordBatchResult, error, "Secure randomness failed. No batch was generated.");
   }
 });
 
