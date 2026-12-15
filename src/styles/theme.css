@@ -34,4 +34,4 @@
 @media (max-width: 900px) { .header-actions { margin-left: auto; } }
 @media (max-width: 520px) { .header-actions { width: 100%; justify-content: space-between; } }
 
-:root[data-theme="light"] .header-actions .privacy-indicator { margin-left: 0; }
+.header-actions .privacy-indicator { margin-left: 0; }
