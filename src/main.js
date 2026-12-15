@@ -175,7 +175,7 @@ passwordBatchForm.addEventListener("submit", (event) => {
     copyAll.addEventListener("click", async () => {
       try {
         if (!globalThis.navigator?.clipboard?.writeText) throw new Error("unavailable");
-        await navigator.clipboard.writeText(passwords.join("\\n"));
+        await navigator.clipboard.writeText(passwords.join("\n"));
         copyAllStatus.textContent = "All values copied. Clear your clipboard when finished.";
       } catch {
         copyAllStatus.textContent = "Copy unavailable; select the values to copy manually.";
