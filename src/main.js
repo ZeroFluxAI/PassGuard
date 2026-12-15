@@ -11,6 +11,7 @@ import { auditPasswordPolicy } from "./modules/policy-auditor.js";
 import { simulatePasswordPolicy } from "./modules/policy-simulator.js";
 import { checkPasswordExposure } from "./modules/breach-checker.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
+import { decryptAesGcm, derivePbkdf2Key, encryptAesGcm, generateCryptoSalt, hashText } from "./modules/crypto-lab.js";
 
 const passwordGeneratorForm = document.querySelector("#password-generator-form");
 const passwordLengthInput = document.querySelector("#password-length");
@@ -373,6 +374,96 @@ breachCheckForm.addEventListener("submit", async (event) => {
     breachPasswordInput.value = "";
     breachConsentInput.checked = false;
     breachCheckButton.disabled = false;
+  }
+});
+
+
+const hashForm = document.querySelector("#crypto-hash-form");
+const hashTextInput = document.querySelector("#crypto-hash-text");
+const hashAlgorithmInput = document.querySelector("#crypto-hash-algorithm");
+const hashResult = document.querySelector("#crypto-hash-result");
+const pbkdf2Form = document.querySelector("#pbkdf2-form");
+const pbkdf2PasswordInput = document.querySelector("#pbkdf2-password");
+const pbkdf2SaltInput = document.querySelector("#pbkdf2-salt");
+const pbkdf2IterationsInput = document.querySelector("#pbkdf2-iterations");
+const pbkdf2Result = document.querySelector("#pbkdf2-result");
+const aesEncryptForm = document.querySelector("#aes-encrypt-form");
+const aesPlaintextInput = document.querySelector("#aes-plaintext");
+const aesEncryptResult = document.querySelector("#aes-encrypt-result");
+const aesDecryptForm = document.querySelector("#aes-decrypt-form");
+const aesCiphertextInput = document.querySelector("#aes-ciphertext");
+const aesIvInput = document.querySelector("#aes-iv");
+const aesKeyInput = document.querySelector("#aes-key");
+const aesDecryptResult = document.querySelector("#aes-decrypt-result");
+
+function renderCryptoValue(target, label, value) {
+  resetResult(target, "result-panel generated-result");
+  target.append(element("p", "generated-label", label));
+  const output = element("output", "generated-value", value);
+  output.setAttribute("aria-label", label);
+  target.append(output);
+}
+
+hashForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const digest = await hashText(hashTextInput.value, { algorithm: hashAlgorithmInput.value });
+    renderCryptoValue(hashResult, `${hashAlgorithmInput.value} digest (hexadecimal)`, digest);
+  } catch (error) {
+    showMessage(hashResult, error.message);
+  }
+});
+
+document.querySelector("#generate-pbkdf2-salt").addEventListener("click", () => {
+  try {
+    pbkdf2SaltInput.value = generateCryptoSalt();
+  } catch (error) {
+    showMessage(pbkdf2Result, error.message);
+  }
+});
+
+pbkdf2Form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const derived = await derivePbkdf2Key(pbkdf2PasswordInput.value, {
+      saltHex: pbkdf2SaltInput.value,
+      iterations: pbkdf2IterationsInput.valueAsNumber
+    });
+    pbkdf2PasswordInput.value = "";
+    renderCryptoValue(pbkdf2Result, "PBKDF2 derived 256-bit key (hexadecimal)", derived);
+    pbkdf2Result.append(element("p", "result-caveat", "The password input was cleared. Keep the salt and parameters with any derived-key verification record; this demonstration does not store them."));
+  } catch (error) {
+    showMessage(pbkdf2Result, error.message);
+  }
+});
+
+aesEncryptForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const encrypted = await encryptAesGcm(aesPlaintextInput.value);
+    aesCiphertextInput.value = encrypted.ciphertextHex;
+    aesIvInput.value = encrypted.ivHex;
+    aesKeyInput.value = encrypted.keyHex;
+    aesPlaintextInput.value = "";
+    renderCryptoValue(aesEncryptResult, "AES-GCM ciphertext (hexadecimal)", encrypted.ciphertextHex);
+    aesEncryptResult.append(element("p", "result-detail", `IV: ${encrypted.ivHex}`));
+    aesEncryptResult.append(element("p", "result-detail", `AES-256 key: ${encrypted.keyHex}`));
+    aesEncryptResult.append(element("p", "result-caveat", "The plaintext input was cleared. The demo key is displayed so you can decrypt the sample; anyone who obtains both key and ciphertext can read the message. Do not use this demo to protect real secrets."));
+  } catch (error) {
+    showMessage(aesEncryptResult, error.message);
+  }
+});
+
+aesDecryptForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const plaintext = await decryptAesGcm(aesCiphertextInput.value.trim(), {
+      ivHex: aesIvInput.value.trim(),
+      keyHex: aesKeyInput.value.trim()
+    });
+    renderCryptoValue(aesDecryptResult, "Decrypted plaintext", plaintext);
+  } catch (error) {
+    showMessage(aesDecryptResult, error.message);
   }
 });
 
