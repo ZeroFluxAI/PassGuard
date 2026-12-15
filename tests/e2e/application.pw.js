@@ -503,3 +503,10 @@ test("dashboard and learning cards retain readable contrast in light theme", asy
   expect(colors.dashboard).toBe("rgb(23, 34, 53)");
   expect(colors.lesson).toBe("rgb(94, 109, 128)");
 });
+
+
+test("tool sections use a sequential numbered navigation order", async ({ page }) => {
+  await page.goto("/");
+  const numbers = await page.locator(".tool-card > .section-heading .step-number").allTextContents();
+  expect(numbers).toEqual(Array.from({ length: 13 }, (_, index) => String(index + 1).padStart(2, "0")));
+});
