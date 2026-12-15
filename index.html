@@ -57,6 +57,16 @@
           <button class="button button-primary" type="submit">Generate password</button>
         </form>
         <div id="password-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A generated password will appear here.</p></div>
+        <div class="batch-generator">
+          <h3>Bulk password generation</h3>
+          <p class="field-help">Generate up to 10 distinct passwords using the settings above. Duplicate candidates are discarded and regenerated.</p>
+          <form id="password-batch-form" class="tool-form">
+            <label for="password-batch-count">Number of passwords (1-10)</label>
+            <input id="password-batch-count" name="count" type="number" min="1" max="10" step="1" value="5" inputmode="numeric">
+            <button class="button button-secondary" type="submit">Generate password batch</button>
+          </form>
+          <div id="password-batch-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A password batch will appear here.</p></div>
+        </div>
       </section>
 
       <section class="tool-card" id="passphrase-generator" aria-labelledby="passphrase-generator-title">
