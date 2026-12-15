@@ -30,6 +30,10 @@ The bundled word list contains 256 words. Passphrase generation selects distinct
 
 The corresponding idealized maximum is the base-2 logarithm of that number of equally likely sequences. This is a model of the selection procedure, not a measured entropy test or a guarantee of resistance to guessing. Capitalization, separators, and the optional four-digit suffix do not justify treating a phrase as more secure than the underlying word-selection assumptions warrant. The list is still relatively small; a larger independently reviewed word list remains future work.
 
+## Candidate comparison
+
+Candidate comparison accepts 2-5 newline-separated strings and analyzes them in memory with the existing heuristic analyzer. Its returned summaries contain candidate numbers, ranks, scores, lengths, warnings, suggestions, and duplicate references; they do not contain the candidate strings. The input remains in the textarea until the user clears it or leaves the page. Users should compare test candidates rather than passwords currently protecting real accounts. The feature does not check breach status, reuse on external services, or account security.
+
 ## Strength and policy results
 
 The password strength score is a heuristic based on length, character classes, common-password patterns, repetition, sequences, and selected structural patterns such as date-like strings and repeated multi-character blocks. It is not an entropy measurement and does not guarantee resistance to guessing, phishing, malware, reuse, or targeted attacks.
