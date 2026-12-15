@@ -1,5 +1,6 @@
 import "./styles/main.css";
 import "./theme.js";
+import "./policy-presets.js";
 import { generatePassword } from "./modules/password-generator.js";
 import { generatePassphrase } from "./modules/passphrase-generator.js";
 import { analyzePassword } from "./modules/password-analyzer.js";
