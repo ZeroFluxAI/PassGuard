@@ -5,6 +5,7 @@ All notable changes to PassGuard are documented here.
 ## [1.3.0] - Unreleased
 
 ### Added
+- Responsive dashboard shortcuts for the main generation, analysis, audit, and learning workflows.
 - Offline cybersecurity learning center with practical awareness lessons and an explanatory six-question quiz.
 - Print-friendly personal audit report that can be saved as PDF using the browser's print dialog.
 - Educational guessing-cost simulator that calculates theoretical search-space size and illustrative exhaustive-search time without attempting guesses.
