@@ -31,7 +31,13 @@ jobs:
       - name: Run ESLint
         run: npm run lint
       - name: Build production assets
-        run: npm run build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log
+          if grep -q "Unable to parse HTML" build.log; then
+            echo "HTML parsing warnings must be fixed before release."
+            exit 1
+          fi
       - name: Inspect production artifact contents
         run: |
           find dist -type f -print
