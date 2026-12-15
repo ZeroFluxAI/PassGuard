@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   quality:
-    name: Tests, lint, and production build
+    name: Tests, lint, build, and browser checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -30,3 +30,7 @@ jobs:
         run: npm run lint
       - name: Build production assets
         run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser tests
+        run: npm run test:e2e
