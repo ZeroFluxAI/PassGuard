@@ -387,6 +387,7 @@ test("URL inspector reports local indicators without exposing URL secrets or mak
   expect(report).not.toContain("private-value");
   expect(report).not.toContain("/private");
   expect(requests).toHaveLength(before);
+  await expect(page.locator("#url-inspector-input")).toHaveValue("");
 });
 
 test("URL inspector distinguishes no obvious indicators from a safety guarantee", async ({ page }) => {
