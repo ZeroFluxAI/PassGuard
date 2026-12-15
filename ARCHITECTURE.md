@@ -16,6 +16,7 @@ PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaS
 
 ### Functional modules
 - password-generator.js: configurable password generation, including ambiguous-character and user-defined exclusions.
+- password-batch-generator.js: bounded distinct-password batch generation using the password generator.
 - passphrase-generator.js: configurable passphrase generation without repeated words.
 - passphrase-word-list.js: bundled local word list (256 entries).
 - password-analyzer.js: local heuristic strength analysis and integration of additional structural checks.
