@@ -43,3 +43,12 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser tests
         run: npm run test:e2e
+      - name: Verify GitHub Pages project-site build
+        run: |
+          GITHUB_PAGES=true npm run build -- --outDir dist-pages
+          grep -q 'src="/PassGuard/assets/' dist-pages/index.html
+          grep -q 'href="/PassGuard/assets/' dist-pages/index.html
+          if find dist-pages -type f \( -name '*.map' -o -name '.env*' \) | grep -q .; then
+            echo 'Unexpected source map or environment file found in Pages output.'
+            exit 1
+          fi
