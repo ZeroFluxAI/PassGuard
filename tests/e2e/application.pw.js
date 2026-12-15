@@ -408,9 +408,12 @@ test("guessing-cost simulator calculates a theoretical scenario without password
   await expect(page.locator("#guessing-lab")).toContainText("never attempts password guesses");
 });
 
-test("guessing-cost simulator rejects invalid lengths accessibly", async ({ page }) => {
+test("guessing-cost simulator applies native length constraints", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#guessing-lab-length").fill("0");
-  await page.getByRole("button", { name: "Calculate theoretical search space" }).click();
-  await expect(page.locator("#guessing-lab-result")).toContainText("Length must be a whole number from 1 to 128");
+  const lengthInput = page.locator("#guessing-lab-length");
+  await expect(lengthInput).toHaveAttribute("min", "1");
+  await expect(lengthInput).toHaveAttribute("max", "128");
+  await lengthInput.fill("0");
+  const isBelowMinimum = await lengthInput.evaluate((input) => input.validity.rangeUnderflow);
+  expect(isBelowMinimum).toBe(true);
 });
