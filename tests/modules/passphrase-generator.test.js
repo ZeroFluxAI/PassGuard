@@ -28,7 +28,7 @@ describe("passphrase generator", () => {
     useDeterministicCrypto();
     const generated = generatePassphrase({ wordCount: 6, separator: ".", capitalize: true });
     const parts = generated.split(".");
-    const valid = parts.length === 4 && parts.every((word) => /^[A-Z][a-z]+(?:-[a-z]+)*$/.test(word));
+    const valid = parts.length === 6 && parts.every((word) => /^[A-Z][a-z]+(?:-[a-z]+)*$/.test(word));
     expect(valid).toBe(true);
   });
 
