@@ -61,7 +61,7 @@ describe("password security audit composer", () => {
       }},
       policy: { ...result.policy, unexpected: "policy-extra" },
       breach: { ...result.breach, password: "breach-secret" },
-      findings: result.findings.map((item) => ({ ...item, secret: "finding-secret" }))
+      findings: [{ category: "test", message: "synthetic finding", secret: "finding-secret" }]
     };
     const nestedExport = serializePasswordSecurityAudit(nestedInjected);
     for (const secret of ["nested-secret", "nested-extra", "penalty-secret", "policy-extra", "breach-secret", "finding-secret"]) {
