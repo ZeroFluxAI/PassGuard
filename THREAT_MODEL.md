@@ -25,7 +25,8 @@ This document describes the intended security boundary of the browser-only PassG
 | Random API unavailable or throws | Fail-closed generation | Does not validate the browser's entropy source |
 | Biased bounded random selection | Rejection sampling | Implementation still requires review and testing |
 | Password reflected into UI output | DOM construction and textContent | Browser extensions and page instrumentation can observe input |
-| Accidental application persistence | No intentional password storage or network processing | Cannot guarantee behavior of the full browser environment |
+| Accidental application persistence or disclosure | Password operations remain local except the explicit opt-in breach check; that check sends only a five-character SHA-1 prefix | k-anonymity is not zero disclosure; browser extensions and the external service remain outside the app boundary |
+| Breach lookup used without informed consent | Required consent checkbox, explicit submit, no incremental requests, input cleared after lookup | User still discloses a partial hash prefix to Have I Been Pwned; network availability and service corpus are external dependencies |
 | Misleading strength claims | Heuristic score is explicitly labeled | Heuristics can miss patterns and cannot model every attack |
 | Weak passphrase choice space | Documented 256-word list and distinct-word selection | List size is limited and should be independently reviewed |
 | Policy compliance mistaken for strength | Separate policy audit and analyzer | Users may still misinterpret a pass result |
@@ -35,7 +36,7 @@ This document describes the intended security boundary of the browser-only PassG
 
 1. Do not replace Web Crypto with Math.random() for security-sensitive generation.
 2. Fail closed if secure randomness is unavailable or fails.
-3. Do not transmit, log, or persist password inputs through application code.
+3. Do not transmit, log, or persist password inputs through application code; the explicitly consented breach lookup may send only the first five SHA-1 hash characters.
 4. Do not insert user-controlled password content using unsafe HTML APIs.
 5. Keep policy compliance distinct from strength analysis.
 6. Label heuristic scores and diagnostic limitations accurately.
@@ -43,7 +44,7 @@ This document describes the intended security boundary of the browser-only PassG
 
 ## Out of scope
 
-PassGuard is not a password manager, vault, authentication service, breach-monitoring service, or enterprise identity product. It does not protect against phishing, malware, keyloggers, compromised endpoints, malicious extensions, shoulder surfing, or password reuse.
+PassGuard is not a password manager, vault, authentication service, breach-monitoring service, or enterprise identity product. It does not protect against phishing, malware, keyloggers, compromised endpoints, malicious extensions, shoulder surfing, or password reuse. The optional Pwned Passwords check is a point-in-time lookup against an external corpus, not continuous breach monitoring.
 
 ## Review checklist
 
