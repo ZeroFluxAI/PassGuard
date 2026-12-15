@@ -10,6 +10,7 @@ test("password generator honors selected classes and renders a plain-text result
   await page.locator("#password-length").fill("32");
   await page.getByLabel("Lowercase letters").uncheck();
   await page.getByLabel("Exclude I, l, 1, O, 0, and |").check();
+  await page.getByLabel("Additional characters to exclude (optional)").fill("abcXYZ");
   await page.getByRole("button", { name: "Generate password" }).click();
   const metadata = await page.locator("#password-generation-result .generated-value").evaluate((output) => {
     const value = output.textContent;
@@ -20,10 +21,24 @@ test("password generator honors selected classes and renders a plain-text result
       numbers: /[0-9]/.test(value),
       symbols: /[^a-zA-Z0-9]/.test(value),
       ambiguous: /[Il1O0|]/.test(value),
+      customExcluded: /[abcXYZ]/.test(value),
       textOnly: output.children.length === 0
     };
   });
-  expect(metadata).toEqual({ length: 32, uppercase: true, lowercase: false, numbers: true, symbols: true, ambiguous: false, textOnly: true });
+  expect(metadata).toEqual({ length: 32, uppercase: true, lowercase: false, numbers: true, symbols: true, ambiguous: false, customExcluded: false, textOnly: true });
+});
+
+test("PIN generator renders the requested numeric length and preserves leading zeroes", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window.crypto, "getRandomValues", {
+      configurable: true,
+      value(buffer) { buffer.fill(0); return buffer; }
+    });
+  });
+  await page.goto("/");
+  await page.locator("#pin-length").fill("6");
+  await page.getByRole("button", { name: "Generate PIN" }).click();
+  await expect(page.locator("#pin-generation-result .generated-value")).toHaveText("000000");
 });
 
 test("passphrase generator honors count, separator, capitalization, and number settings", async ({ page }) => {
@@ -59,10 +74,12 @@ test("both generators fail closed when Web Crypto throws", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Generate password" }).click();
   await page.getByRole("button", { name: "Generate passphrase" }).click();
+  await page.getByRole("button", { name: "Generate PIN" }).click();
   await expect(page.locator("#password-generation-result")).toContainText("Secure randomness is unavailable or failed");
   await expect(page.locator("#passphrase-generation-result")).toContainText("Secure randomness is unavailable or failed");
+  await expect(page.locator("#pin-generation-result")).toContainText("Secure randomness is unavailable or failed");
   const result = await page.evaluate(() => ({ calls: window.__randomCalls, outputs: document.querySelectorAll(".generated-value").length }));
-  expect(result).toEqual({ calls: 2, outputs: 0 });
+  expect(result).toEqual({ calls: 3, outputs: 0 });
 });
 
 test("analysis section renders results without echoing the entered value", async ({ page }) => {
