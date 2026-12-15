@@ -14,6 +14,10 @@ Security-sensitive selection uses `crypto.getRandomValues()` and rejection sampl
 
 The password generator ensures each selected character class is represented before filling remaining positions from the combined pool, then shuffles the result. Its output distribution follows that selection process; do not assume every possible string over the combined pool is equally likely.
 
+## Character exclusions
+
+The password generator can remove ambiguous characters and up to 64 user-selected Unicode code points from its enabled character pools. It rejects configurations that leave any enabled class empty. Exclusions reduce the available character pool; they do not increase randomness or make a password stronger. The generator still guarantees at least one character from each enabled class before filling remaining positions from the combined pool and shuffling.
+
 ## Passphrase choice space
 
 The bundled word list contains 256 words. Passphrase generation selects distinct words without replacement using a partial Fisher-Yates shuffle. For a list of 256 distinct words and an ordered phrase of (k) words, the word-sequence choice space is:
