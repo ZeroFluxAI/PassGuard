@@ -24,7 +24,7 @@ The corresponding idealized maximum is the base-2 logarithm of that number of eq
 
 ## Strength and policy results
 
-The password strength score is a heuristic based on length, character classes, common-password patterns, repetition, and sequences. It is not an entropy measurement and does not guarantee resistance to guessing, phishing, malware, reuse, or targeted attacks.
+The password strength score is a heuristic based on length, character classes, common-password patterns, repetition, sequences, and selected structural patterns such as date-like strings and repeated multi-character blocks. It is not an entropy measurement and does not guarantee resistance to guessing, phishing, malware, reuse, or targeted attacks.
 
 Policy compliance reports whether configured rules were met. It is separate from password strength. Length is counted in Unicode code points; combining marks count separately from their base characters.
 
