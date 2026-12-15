@@ -5,6 +5,7 @@ All notable changes to PassGuard are documented here.
 ## [1.3.0] - Unreleased
 
 ### Added
+- Bulk generation of 1-10 distinct passwords, with duplicate rejection, bounded retries, and individual/batch copy controls.
 - Custom password-generator character exclusions, with validation that preserves every selected character class.
 - Numeric PIN generator for 4-12 digits, using Web Crypto and preserving leading zeroes.
 - Additional local password-pattern checks for date-like sequences and repeated multi-character blocks, integrated into analyzer warnings.
