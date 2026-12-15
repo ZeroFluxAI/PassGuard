@@ -310,7 +310,7 @@ policyForm.addEventListener("submit", (event) => {
 policySimulatorForm.addEventListener("submit", (event) => {
   event.preventDefault();
   try {
-    const candidates = policySimulatorCandidates.value.split(/\\r?\\n/).filter((candidate) => candidate.length > 0);
+    const candidates = policySimulatorCandidates.value.split(/\r?\n/).filter((candidate) => candidate.length > 0);
     const result = simulatePasswordPolicy(candidates, readPolicy());
     resetResult(policySimulatorResult, `result-panel ${result.nonCompliantCount === 0 ? "result-success" : "result-attention"}`);
     policySimulatorResult.append(element("h3", "result-heading", `${result.compliantCount} of ${result.candidateCount} candidates meet this policy`));
