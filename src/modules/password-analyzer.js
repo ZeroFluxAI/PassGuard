@@ -284,20 +284,12 @@ export function analyzePassword(password) {
   }
 
   // Keep the score explainable: report every heuristic contribution separately.
-  let lengthPoints = 0;
-  if (length < 6) {
-    lengthPoints = 5;
-  } else if (length < 8) {
-    lengthPoints = 12;
-  } else if (length < 12) {
-    lengthPoints = 28;
-  } else if (length < 16) {
-    lengthPoints = 45;
-  } else if (length < 20) {
-    lengthPoints = 60;
-  } else {
-    lengthPoints = 72;
-  }
+  const lengthPoints = length < 6 ? 5
+    : length < 8 ? 12
+      : length < 12 ? 28
+        : length < 16 ? 45
+          : length < 20 ? 60
+            : 72;
 
   const characterClassPoints = [0, 5, 15, 25, 35][classCount];
   let lengthBonusPoints = 0;
@@ -333,7 +325,7 @@ export function analyzePassword(password) {
     cap = 55;
   }
 
-  score = Math.max(0, Math.min(100, Math.round(cap === null ? subtotal : Math.min(subtotal, cap))));
+  const score = Math.max(0, Math.min(100, Math.round(cap === null ? subtotal : Math.min(subtotal, cap))));
   const scoreBreakdown = {
     lengthPoints,
     characterClassPoints,
