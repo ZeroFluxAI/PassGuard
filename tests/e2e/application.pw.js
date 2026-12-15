@@ -57,6 +57,8 @@ test("passphrase generator honors count, separator, capitalization, and number s
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Passphrase generator" })).toBeVisible();
   await expect(page.locator("#passphrase-word-count")).toHaveAttribute("min", "6");
+  await expect(page.locator("#passphrase-generator a")).toHaveAttribute("href", "https://www.eff.org/dice");
+  await expect(page.locator("#passphrase-generator a")).toHaveAttribute("rel", "noopener noreferrer");
   await page.locator("#passphrase-word-count").fill("6");
   await page.locator("#passphrase-separator").fill(".");
   await page.getByLabel("Capitalize each word").check();
