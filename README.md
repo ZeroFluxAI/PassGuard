@@ -19,6 +19,11 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 - Uses Web Crypto random values and rejection sampling for bounded selection.
 - Fails closed when secure randomness is unavailable or fails.
 
+### Bulk password generation
+- Generates 1-10 distinct passwords using the active password-generator settings.
+- Discards duplicate candidates and retries within a bounded attempt budget.
+- Provides individual and batch clipboard controls; clipboard contents remain under operating-system control.
+
 ### Passphrase generator
 - Generates configurable phrases containing 3-10 words.
 - Uses a bundled local 256-word list.
