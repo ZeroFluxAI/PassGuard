@@ -15,6 +15,7 @@
     <nav class="site-nav" aria-label="Main navigation">
       <a href="#password-generator">Password</a>
       <a href="#passphrase-generator">Passphrase</a>
+      <a href="#pin-generator">PIN</a>
       <a href="#analysis">Analyze</a>
       <a href="#policy">Policy audit</a>
       <a href="#diagnostics">Diagnostics</a>
@@ -73,6 +74,21 @@
           <button class="button button-primary" type="submit">Generate passphrase</button>
         </form>
         <div id="passphrase-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A generated passphrase will appear here.</p></div>
+      </section>
+
+      <section class="tool-card" id="pin-generator" aria-labelledby="pin-generator-title">
+        <div class="section-heading">
+          <span class="step-number" aria-hidden="true">03</span>
+          <div><p class="eyebrow">NUMERIC GENERATION</p><h2 id="pin-generator-title">PIN generator</h2></div>
+        </div>
+        <p class="section-description">Generate a numeric PIN using browser cryptography. Leading zeroes are preserved.</p>
+        <form id="pin-generator-form" class="tool-form">
+          <label for="pin-length">PIN length (4-12 digits)</label>
+          <input id="pin-length" name="length" type="number" min="4" max="12" step="1" value="6" inputmode="numeric">
+          <button class="button button-primary" type="submit">Generate PIN</button>
+        </form>
+        <div id="pin-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A generated PIN will appear here.</p></div>
+        <p class="field-help">A short numeric PIN has a smaller search space than a long password. Use it only where the service supports and protects PIN authentication.</p>
       </section>
 
       <section class="tool-card" id="analysis" aria-labelledby="analysis-title">
