@@ -179,6 +179,8 @@ PassGuard/
 ├── SECURITY.md
 ├── THREAT_MODEL.md
 ├── CHANGELOG.md
+├── RELEASE_CHECKLIST.md
+├── THIRD_PARTY_NOTICES.md
 └── LICENSE
 ~~~
 
