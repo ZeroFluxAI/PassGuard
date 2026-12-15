@@ -181,7 +181,7 @@ describe('Password Analyzer Module', () => {
     });
 
     it('explains penalties and hard caps for a predictable password', () => {
-      const result = analyzePassword('Password123');
+      const result = analyzePassword('Password456');
       assert.equal(result.scoreBreakdown.cap, 15);
       assert.equal(result.scoreBreakdown.finalScore, result.score);
       assert.ok(result.scoreBreakdown.penalties.some((item) => item.reason.includes('trailing digits')));
