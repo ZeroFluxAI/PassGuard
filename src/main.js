@@ -13,6 +13,7 @@ import { simulatePasswordPolicy } from "./modules/policy-simulator.js";
 import { checkPasswordExposure } from "./modules/breach-checker.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
 import { inspectUrl } from "./modules/url-inspector.js";
+import { estimateGuessingCost } from "./modules/guessing-cost-simulator.js";
 import { decryptAesGcm, derivePbkdf2Key, encryptAesGcm, generateCryptoSalt, hashText } from "./modules/crypto-lab.js";
 
 const passwordGeneratorForm = document.querySelector("#password-generator-form");
@@ -59,6 +60,8 @@ const diagnosticsResult = document.querySelector("#diagnostics-result");
 const urlInspectorForm = document.querySelector("#url-inspector-form");
 const urlInspectorInput = document.querySelector("#url-inspector-input");
 const urlInspectorResult = document.querySelector("#url-inspector-result");
+const guessingLabForm = document.querySelector("#guessing-lab-form");
+const guessingLabResult = document.querySelector("#guessing-lab-result");
 
 const CLASS_LABELS = [
   ["lowercase", "Lowercase letters"],
@@ -535,6 +538,32 @@ aesDecryptForm.addEventListener("submit", async (event) => {
     renderCryptoValue(aesDecryptResult, "Decrypted plaintext", plaintext);
   } catch (error) {
     showMessage(aesDecryptResult, error.message);
+  }
+});
+
+guessingLabForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const result = estimateGuessingCost({
+      length: Number(document.querySelector("#guessing-lab-length").value),
+      characterPoolSize: Number(document.querySelector("#guessing-lab-pool").value),
+      guessesPerSecond: Number(document.querySelector("#guessing-lab-rate").value)
+    });
+    resetResult(guessingLabResult, "result-panel guessing-lab-result");
+    guessingLabResult.append(element("h3", "result-heading", "Theoretical exhaustive-search estimate"));
+    const details = [
+      `Possible combinations: ${BigInt(result.combinations).toLocaleString()}`,
+      `Search-space size: ${result.bits} bits (mathematical model)`,
+      `Average guesses in a uniformly ordered search: ${BigInt(result.averageGuesses.split(".")[0]).toLocaleString()}${result.averageGuesses.endsWith(".5") ? ".5" : ""}`,
+      `Assumed rate: ${result.guessesPerSecond.toLocaleString()} guesses per second`,
+      `Estimated average time: ${result.estimatedTime}`
+    ];
+    const list = element("ul", "result-list");
+    for (const detail of details) list.append(element("li", "", detail));
+    guessingLabResult.append(list);
+    guessingLabResult.append(element("p", "result-caveat", "This is a simplified theoretical estimate, not a real-world cracking benchmark or a guarantee about any particular password."));
+  } catch (error) {
+    showMessage(guessingLabResult, error.message);
   }
 });
 
