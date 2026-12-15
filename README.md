@@ -2,7 +2,7 @@
 
 **A browser-based password security laboratory built with JavaScript and the Web Crypto API.**
 
-PassGuard brings password generation, passphrase generation, heuristic password analysis, configurable policy auditing, and browser capability diagnostics together in one browser-based application. Password-related operations run locally in the page; the project has no application backend.
+PassGuard brings password generation, passphrase generation, numeric PIN generation, heuristic password analysis, configurable policy auditing, and browser capability diagnostics together in one browser-based application. Password-related operations run locally in the page; the project has no application backend.
 
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-yellow?logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Vite](https://img.shields.io/badge/Built_with-Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
@@ -24,6 +24,11 @@ PassGuard brings password generation, passphrase generation, heuristic password 
 - Selects distinct words without replacement using a partial Fisher-Yates shuffle.
 - Supports configurable separators, capitalization, and an optional four-digit suffix.
 - The list remains small; see the choice-space assumptions in SECURITY.md.
+
+### Numeric PIN generator
+- Generates 4-12 digit PINs using Web Crypto random selection.
+- Preserves leading zeroes by returning the PIN as a string.
+- PINs have a smaller search space than long passwords and should only be used where the service supports and protects PIN authentication.
 
 ### Password analysis
 - Local heuristic review of length, character classes, common-password patterns, repetition, keyboard-row runs, sequences, date-like patterns, and repeated multi-character blocks.
