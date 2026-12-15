@@ -44,6 +44,7 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 
 ### Password candidate comparison
 - Compares 2-5 newline-separated candidates using the existing local heuristic analyzer.
+- Provides a clear control that removes both candidate input and rendered summaries.
 - Ranks candidates by score while preserving input order for ties.
 - Reports only candidate numbers, scores, lengths, warnings, and suggestions; candidate values are not included in comparison results.
 - Exact duplicate candidates are identified. Scores remain heuristic and do not establish breach status or account safety.
@@ -57,7 +58,8 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 ### Password policy simulator
 - Compares 2-5 newline-separated test candidates against the currently configured policy.
 - Reports per-candidate compliance, failed-rule explanations, duplicate positions, and aggregate rule coverage without echoing candidate values.
-- Blank lines are ignored. Candidate text remains in the textarea until cleared or the page is left; use synthetic examples, not real account passwords.
+- Provides a clear control that removes both candidate input and rendered summaries.
+- Blank lines are ignored. Candidate text remains in the textarea until explicitly cleared or the page is left; use synthetic examples, not real account passwords.
 
 ### Personal password security audit
 - Combines the local heuristic strength analyzer and currently configured policy into one summary-only report.
