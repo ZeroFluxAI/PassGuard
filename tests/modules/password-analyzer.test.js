@@ -169,9 +169,10 @@ describe('Password Analyzer Module', () => {
       const result = analyzePassword('kP9#mX2$vL8!qZ4@wR7*');
       const breakdown = result.scoreBreakdown;
       assert.equal(breakdown.finalScore, result.score);
+      const deductions = breakdown.penalties.reduce((total, item) => total + item.points, 0);
       assert.equal(
-        breakdown.subtotal - breakdown.penalties.reduce((total, item) => total + item.points, 0) * 0,
-        breakdown.subtotal
+        breakdown.subtotal,
+        breakdown.lengthPoints + breakdown.characterClassPoints + breakdown.lengthBonusPoints - deductions
       );
       assert.equal(breakdown.cap, null);
       assert.ok(breakdown.lengthPoints > 0);
