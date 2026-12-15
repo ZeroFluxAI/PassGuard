@@ -2,7 +2,7 @@
 
 All notable changes to PassGuard are documented here.
 
-## [1.3.0] - Unreleased
+## [2.0.0] - Unreleased
 
 ### Added
 - Replaced the small passphrase vocabulary with the EFF long wordlist (7,776 unique entries), with attribution and a six-word minimum.
