@@ -174,6 +174,7 @@ PassGuard/
 ├── package.json
 ├── package-lock.json
 ├── playwright.config.js
+├── vite.config.js
 ├── eslint.config.js
 ├── ARCHITECTURE.md
 ├── SECURITY.md
