@@ -84,6 +84,8 @@ test("all generators fail closed when Web Crypto throws", async ({ page }) => {
     });
   });
   await page.goto("/");
+  await page.getByLabel("Test password").fill("not-sent-without-consent");
+  await page.getByRole("button", { name: "Check known breach data" }).click();
   await page.getByRole("button", { name: "Generate password", exact: true }).click();
   await page.getByRole("button", { name: "Generate passphrase" }).click();
   await page.getByRole("button", { name: "Generate PIN" }).click();
@@ -141,6 +143,30 @@ test("policy simulator compares compliance without echoing candidate values", as
   for (const candidate of candidates) await expect(result).not.toContainText(candidate);
 });
 
+test("breach lookup sends only a five-character SHA-1 prefix after consent", async ({ page }) => {
+  const fullHash = "5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8";
+  const suffix = fullHash.slice(5);
+  let observedUrl = "";
+  let observedPadding = "";
+  await page.route("https://api.pwnedpasswords.com/range/**", async (route) => {
+    observedUrl = route.request().url();
+    observedPadding = route.request().headers()["add-padding"];
+    await route.fulfill({ status: 200, contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: suffix + ":42\\n" });
+  });
+  await page.goto("/");
+  await page.getByLabel("Test password").fill("password");
+  await page.getByRole("button", { name: "Check known breach data" }).click();
+  await expect(page.locator("#breach-check-result")).toContainText("No online check has been performed");
+  await page.getByLabel(/I understand that a five-character SHA-1 hash prefix/).check();
+  await page.getByRole("button", { name: "Check known breach data" }).click();
+  await expect(page.locator("#breach-check-result")).toContainText("Password found in known breach data");
+  await expect(page.locator("#breach-check-result")).toContainText("42 times");
+  expect(observedUrl).toBe("https://api.pwnedpasswords.com/range/5BAA6");
+  expect(observedUrl).not.toContain(fullHash);
+  expect(observedPadding).toBe("true");
+  await expect(page.getByLabel("Test password")).toHaveValue("");
+  await expect(page.getByLabel(/I understand that a five-character SHA-1 hash prefix/)).not.toBeChecked();
+});
 test("diagnostics section labels available and unverifiable checks", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Security diagnostics" })).toBeVisible();
