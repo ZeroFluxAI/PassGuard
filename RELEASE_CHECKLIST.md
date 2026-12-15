@@ -41,7 +41,8 @@ This checklist is for the final release review. Completing automated checks does
 - [ ] Confirm PR #3 has been reviewed and approved.
 - [ ] Obtain explicit approval before merging the pull request.
 - [ ] Confirm package metadata and changelog match the approved release version.
-- [ ] Confirm GitHub Pages deployment and production smoke tests.
+- [ ] Configure Repository Settings → Pages → Build and deployment → Source as GitHub Actions.
+- [ ] Confirm the Pages deployment workflow runs after the reviewed merge to `main` and verify the published project URL with production smoke tests.
 - [ ] Obtain explicit approval before creating and publishing the v2.0.0 release/tag.
 
 ## Deliberately excluded
