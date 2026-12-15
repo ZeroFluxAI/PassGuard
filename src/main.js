@@ -12,6 +12,7 @@ import { buildPasswordSecurityAudit, serializePasswordSecurityAudit } from "./mo
 import { simulatePasswordPolicy } from "./modules/policy-simulator.js";
 import { checkPasswordExposure } from "./modules/breach-checker.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
+import { inspectUrl } from "./modules/url-inspector.js";
 import { decryptAesGcm, derivePbkdf2Key, encryptAesGcm, generateCryptoSalt, hashText } from "./modules/crypto-lab.js";
 
 const passwordGeneratorForm = document.querySelector("#password-generator-form");
@@ -55,6 +56,9 @@ const maxEnabled = document.querySelector("#max-enabled");
 const maxLengthInput = document.querySelector("#max-length");
 const diagnosticsButton = document.querySelector("#run-diagnostics");
 const diagnosticsResult = document.querySelector("#diagnostics-result");
+const urlInspectorForm = document.querySelector("#url-inspector-form");
+const urlInspectorInput = document.querySelector("#url-inspector-input");
+const urlInspectorResult = document.querySelector("#url-inspector-result");
 
 const CLASS_LABELS = [
   ["lowercase", "Lowercase letters"],
@@ -531,6 +535,35 @@ aesDecryptForm.addEventListener("submit", async (event) => {
     renderCryptoValue(aesDecryptResult, "Decrypted plaintext", plaintext);
   } catch (error) {
     showMessage(aesDecryptResult, error.message);
+  }
+});
+
+urlInspectorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const result = inspectUrl(urlInspectorInput.value);
+    const riskLabels = {
+      high: "Multiple or high-priority warning signs",
+      caution: "Review these warning signs",
+      "no-obvious-indicators": "No obvious indicators found"
+    };
+    resetResult(urlInspectorResult, `result-panel url-inspection-result ${result.risk === "high" ? "result-attention" : result.risk === "no-obvious-indicators" ? "result-success" : ""}`);
+    urlInspectorResult.append(element("h3", "result-heading", riskLabels[result.risk]));
+    urlInspectorResult.append(element("p", "result-detail", `Parsed destination: ${result.hostname} · Protocol: ${result.protocol.toUpperCase()}${result.port ? ` · Port: ${result.port}` : ""}`));
+    if (result.indicators.length) {
+      const list = element("ul", "result-list");
+      for (const indicator of result.indicators) {
+        const item = element("li", `url-indicator url-indicator-${indicator.severity}`);
+        item.append(element("strong", "", indicator.title));
+        item.append(element("p", "result-detail", indicator.detail));
+        list.append(item);
+      }
+      urlInspectorResult.append(list);
+    } else {
+      urlInspectorResult.append(element("p", "result-detail", "No indicators in this limited local checklist were detected."));
+    }
+  } catch (error) {
+    showMessage(urlInspectorResult, error.message);
   }
 });
 
