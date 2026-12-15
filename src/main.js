@@ -81,6 +81,19 @@ function renderAnalysis(result) {
   analysisResult.append(element("p", "score-line", `Heuristic score: ${result.score} out of 100`));
   analysisResult.append(element("p", "result-detail", `Password length: ${result.length} Unicode code points`));
 
+  const breakdown = result.scoreBreakdown;
+  const penaltyTotal = breakdown.penalties.reduce((total, penalty) => total + penalty.points, 0);
+  const breakdownLines = [
+    `Length contribution: +${breakdown.lengthPoints}`,
+    `Character-class contribution: +${breakdown.characterClassPoints}`,
+    `Length bonuses: +${breakdown.lengthBonusPoints}`,
+    ...breakdown.penalties.map((penalty) => `${penalty.reason}: -${penalty.points}`),
+    `Subtotal before caps: ${breakdown.subtotal}`,
+    ...(breakdown.cap === null ? [] : [`Maximum score cap applied: ${breakdown.cap}`]),
+    `Final heuristic score: ${breakdown.finalScore}`
+  ];
+  appendList(analysisResult, "Score breakdown (heuristic points)", breakdownLines);
+
   const classList = CLASS_LABELS.map(([key, label]) => `${label}: ${result.characterClasses[key] ? "found" : "not found"}`);
   appendList(analysisResult, "Character types", classList);
   appendList(analysisResult, "Warnings", result.warnings, "result-list warning-list");
