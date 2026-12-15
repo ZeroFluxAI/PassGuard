@@ -143,6 +143,21 @@ test("policy simulator compares compliance without echoing candidate values", as
   for (const candidate of candidates) await expect(result).not.toContainText(candidate);
 });
 
+
+test("personal security audit combines local findings without echoing input", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Password security audit" })).toBeVisible();
+  await page.getByLabel("Test password for local audit").fill(analysisFixture);
+  await page.getByRole("button", { name: "Generate security audit" }).click();
+  const report = page.locator("#security-audit-result");
+  await expect(report).toContainText("Heuristic strength:");
+  await expect(report).toContainText("Policy:");
+  await expect(report).toContainText("Breach status: not checked");
+  await expect(report).toContainText("Recommended next steps");
+  await expect(report).not.toContainText(analysisFixture);
+  await expect(page.locator("#security-audit-password")).toHaveValue("");
+});
+
 test("breach lookup sends only a five-character SHA-1 prefix after consent", async ({ page }) => {
   const fullHash = "5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8";
   const suffix = fullHash.slice(5);
@@ -257,6 +272,8 @@ test("all tool actions avoid network, storage, and console side effects", async 
   await page.getByRole("button", { name: "Compare candidates" }).click();
   await page.getByLabel("Password to audit").fill(policyFixture);
   await page.getByRole("button", { name: "Audit against policy" }).click();
+  await page.getByLabel("Test password for local audit").fill("SyntheticAuditCandidate-44!");
+  await page.getByRole("button", { name: "Generate security audit" }).click();
   await page.getByRole("button", { name: "Run diagnostics" }).click();
 
   const counts = await page.evaluate(() => window.__passGuardChecks);
