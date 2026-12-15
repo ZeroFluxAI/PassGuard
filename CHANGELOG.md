@@ -6,7 +6,9 @@ All notable changes to PassGuard are documented here.
 
 ### Added
 - Dark/light theme toggle with page-session-only state.
-- GitHub Actions quality workflow for unit tests, lint, and production builds.
+- Keyboard skip navigation and explicit clipboard copy controls for generated values.
+- Editable starter templates for long-passphrase and mixed-character policy checks.
+- GitHub Actions quality workflow for unit tests, lint, production builds, and Playwright browser tests.
 - Expanded release and security documentation.
 
 ### Changed
