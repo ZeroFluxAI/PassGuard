@@ -68,6 +68,7 @@ The audit summary can be exported as a versioned JSON file. The export uses expl
 - Shows strength score/category, Unicode code-point length, policy pass count, findings, and next-step recommendations.
 - Clears the audit password input after report generation and never returns the submitted value from the report module.
 - Clearly marks breach status as not checked; the separate online lookup remains an explicit, consent-based action.
+- Offers a print-friendly report layout through the browser's Print dialog, where the user can choose Save as PDF; PassGuard does not generate or upload a PDF file itself.
 - This report is guidance, not an entropy measurement or proof of account security.
 
 ### Known breach check
