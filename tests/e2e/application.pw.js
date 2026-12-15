@@ -489,3 +489,16 @@ test("dashboard shortcuts navigate to the primary PassGuard tools", async ({ pag
   await shortcuts.nth(2).click();
   await expect(page.locator("#security-audit-title")).toBeInViewport();
 });
+
+
+test("dashboard and learning cards retain readable contrast in light theme", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#theme-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const colors = await page.evaluate(() => ({
+    dashboard: getComputedStyle(document.querySelector(".dashboard-link")).color,
+    lesson: getComputedStyle(document.querySelector(".lesson-card p")).color
+  }));
+  expect(colors.dashboard).toBe("rgb(23, 34, 53)");
+  expect(colors.lesson).toBe("rgb(94, 109, 128)");
+});
