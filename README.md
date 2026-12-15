@@ -41,6 +41,12 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 - Actionable warnings and suggestions.
 - The score is not a mathematical entropy measurement or a security guarantee.
 
+### Password candidate comparison
+- Compares 2-5 newline-separated candidates using the existing local heuristic analyzer.
+- Ranks candidates by score while preserving input order for ties.
+- Reports only candidate numbers, scores, lengths, warnings, and suggestions; candidate values are not included in comparison results.
+- Exact duplicate candidates are identified. Scores remain heuristic and do not establish breach status or account safety.
+
 ### Password policy auditor
 - Audits passwords against editable length and character requirements.
 - Supports an optional maximum length and whitespace rule.
