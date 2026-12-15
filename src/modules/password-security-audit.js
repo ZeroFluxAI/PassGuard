@@ -11,6 +11,17 @@ import { auditPasswordPolicy } from "./policy-auditor.js";
 
 const BREACH_STATES = new Set(["not-checked", "found", "not-found"]);
 
+/** Serialize only approved password-free fields from an audit report. */
+export function serializePasswordSecurityAudit(audit, generatedAt = new Date().toISOString()) {
+  if (!audit || typeof audit !== "object" || Array.isArray(audit)) throw new TypeError("An audit report is required.");
+  if (typeof generatedAt !== "string" || Number.isNaN(Date.parse(generatedAt))) throw new TypeError("A valid report timestamp is required.");
+  const { assessment, strength, policy, breach, findings, recommendations } = audit;
+  if (!strength || !policy || !breach || !Array.isArray(findings) || !Array.isArray(recommendations)) {
+    throw new TypeError("The audit report is incomplete.");
+  }
+  return JSON.stringify({ schemaVersion: 1, generatedAt, assessment, strength, policy, breach, findings, recommendations }, null, 2);
+}
+
 /**
  * Build a summary-only audit for one password.
  * @param {string} password
