@@ -26,7 +26,7 @@ PassGuard brings password generation, passphrase generation, heuristic password 
 - The list remains small; see the choice-space assumptions in SECURITY.md.
 
 ### Password analysis
-- Local heuristic review of length, character classes, common-password patterns, repetition, and sequences.
+- Local heuristic review of length, character classes, common-password patterns, repetition, keyboard-row runs, sequences, date-like patterns, and repeated multi-character blocks.
 - Actionable warnings and suggestions.
 - The score is not a mathematical entropy measurement or a security guarantee.
 
