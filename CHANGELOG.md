@@ -22,7 +22,8 @@ All notable changes to PassGuard are documented here.
 - Unit coverage for the new pattern inspection module.
 
 ### Security
-- Added a restrictive document Content Security Policy and no-referrer metadata, while documenting static-hosting header limitations.
+- Added a restrictive document Content Security Policy and no-referrer metadata; production builds strip development-only loopback WebSocket allowances, while static-hosting header limitations are documented.
+- Expanded CI with an explicit high-severity dependency audit and production artifact checks for source maps and environment files.
 - Pattern findings are heuristic warnings; they do not constitute entropy measurements or guarantees.
 
 ## [1.2.0] - 2026-12-14
