@@ -22,6 +22,7 @@
       <a href="#security-audit">Security audit</a>
       <a href="#breach-check">Breach check</a>
       <a href="#crypto-lab">Crypto lab</a>
+      <a href="#guessing-lab">Guessing lab</a>
       <a href="#url-inspector">URL inspector</a>
       <a href="#diagnostics">Diagnostics</a>
     </nav>
@@ -199,6 +200,32 @@
         <div id="breach-check-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No online check has been performed.</p></div>
       </section>
 
+
+      <section class="tool-card" id="guessing-lab" aria-labelledby="guessing-lab-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">10</span><div><p class="eyebrow">ATTACK RESISTANCE EDUCATION</p><h2 id="guessing-lab-title">Guessing-cost simulator</h2></div></div>
+        <p class="section-description">Explore how length, character-pool size, and an assumed guessing rate affect a theoretical exhaustive search. This tool calculates mathematics only; it never attempts password guesses.</p>
+        <form id="guessing-lab-form" class="tool-form">
+          <label for="guessing-lab-length">Example password length (1-128)</label>
+          <input id="guessing-lab-length" name="length" type="number" min="1" max="128" step="1" value="16" required>
+          <label for="guessing-lab-pool">Character pool scenario</label>
+          <select id="guessing-lab-pool" name="characterPoolSize">
+            <option value="26">Lowercase letters (26)</option>
+            <option value="52">Uppercase and lowercase letters (52)</option>
+            <option value="62">Letters and numbers (62)</option>
+            <option value="94" selected>Letters, numbers, and common symbols (94)</option>
+          </select>
+          <label for="guessing-lab-rate">Assumed guesses per second</label>
+          <select id="guessing-lab-rate" name="guessesPerSecond">
+            <option value="1000">1,000 (illustrative slow scenario)</option>
+            <option value="1000000">1 million (illustrative scenario)</option>
+            <option value="1000000000" selected>1 billion (illustrative fast scenario)</option>
+            <option value="1000000000000">1 trillion (illustrative extreme scenario)</option>
+          </select>
+          <button class="button button-primary" type="submit">Calculate theoretical search space</button>
+        </form>
+        <div id="guessing-lab-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Choose a scenario to calculate its search space.</p></div>
+        <p class="result-caveat">This assumes uniformly random strings from the selected pool and exhaustive guessing in a simplified model. Real passwords are often patterned; real systems use rate limits, lockouts, and password hashing. The selected rates are hypothetical inputs, not measured attacker performance or a prediction.</p>
+      </section>
 
       <section class="tool-card" id="url-inspector" aria-labelledby="url-inspector-title">
         <div class="section-heading"><span class="step-number" aria-hidden="true">10</span><div><p class="eyebrow">PHISHING AWARENESS</p><h2 id="url-inspector-title">Suspicious URL inspector</h2></div></div>
