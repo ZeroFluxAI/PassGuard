@@ -230,7 +230,7 @@ analysisForm.addEventListener("submit", (event) => {
 comparisonForm.addEventListener("submit", (event) => {
   event.preventDefault();
   try {
-    const candidates = comparisonCandidates.value.split(/\\r?\\n/);
+    const candidates = comparisonCandidates.value.split(/\r?\n/);
     const results = comparePasswordCandidates(candidates);
     resetResult(comparisonResult, "result-panel comparison-results");
     const list = element("ol", "result-list comparison-list");
