@@ -75,14 +75,16 @@ describe("Pwned Passwords breach checker", () => {
     }), /unsuccessful response/);
   });
 
-  it("ignores malformed response lines", async () => {
+  it("rejects malformed response lines rather than reporting a false no-match", async () => {
     const fetchImpl = vi.fn().mockResolvedValue({
       ok: true,
       text: async () => `not-a-hash:999\n${suffix}:invalid`
     });
-    assert.deepEqual(await checkPasswordExposure("password", { cryptoApi, fetchImpl }), {
-      found: false,
-      occurrences: 0
-    });
+    await assert.rejects(checkPasswordExposure("password", { cryptoApi, fetchImpl }), /invalid response format/);
+  });
+
+  it("rejects an empty response rather than reporting a false no-match", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({ ok: true, text: async () => "" });
+    await assert.rejects(checkPasswordExposure("password", { cryptoApi, fetchImpl }), /empty or invalid response/);
   });
 });
