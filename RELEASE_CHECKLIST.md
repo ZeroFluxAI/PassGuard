@@ -4,14 +4,14 @@ This checklist is for the final release review. Completing automated checks does
 
 ## Automated verification
 
-- [ ] Run `npm ci` from a clean checkout.
-- [ ] Run `npm test`; record the exact passing test count.
-- [ ] Run `npm run lint`.
-- [ ] Run `npm run build`.
-- [ ] Run `npm run test:e2e`; record the exact passing browser-test count.
-- [ ] Run `npm audit --audit-level=high` and review any findings.
-- [ ] Confirm the matching GitHub Actions run is completed successfully for the exact release candidate commit.
-- [ ] Inspect the production `dist/` output and verify that no test fixtures, secrets, or development-only files are included.
+- [x] Run `npm ci` from a clean checkout (GitHub Actions run #210).
+- [x] Run `npm test`; 156 tests passed across 19 files (run #210).
+- [x] Run `npm run lint` (run #210).
+- [x] Run `npm run build` (run #210).
+- [x] Run `npm run test:e2e`; 27 browser tests passed (run #210).
+- [x] Run `npm audit --audit-level=high`; 0 vulnerabilities reported (run #210).
+- [x] Confirm GitHub Actions run #210 completed successfully for commit `999b51d92d40d99849cc691ba358683a9cfbeb79`.
+- [ ] Manually inspect the production `dist/` output for test fixtures, secrets, and development-only files (CI lists the output and rejects source maps and `.env*` files).
 
 ## Manual functional review
 
