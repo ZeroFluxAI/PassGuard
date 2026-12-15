@@ -354,10 +354,15 @@ test("responsive layouts fit mobile, tablet, and desktop viewports", async ({ pa
     const measurements = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
       documentWidth: document.documentElement.scrollWidth,
+      overflowElements: [...document.querySelectorAll("body *")].map((element) => {
+        const rect = element.getBoundingClientRect();
+        return { tag: element.tagName, id: element.id, className: typeof element.className === "string" ? element.className : "", left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) };
+      }).filter((element) => element.right > window.innerWidth + 1 || element.left < -1).slice(0, 12),
       toolColumns: getComputedStyle(document.querySelector(".tool-grid")).gridTemplateColumns.split(" ").length,
       diagnosticColumns: getComputedStyle(document.querySelector(".diagnostic-list")).gridTemplateColumns.split(" ").length,
       navLabelsStayOnOneLine: [...document.querySelectorAll(".site-nav a")].every((link) => getComputedStyle(link).whiteSpace === "nowrap")
     }));
+    if (measurements.documentWidth > measurements.viewportWidth) console.log("Horizontal overflow diagnostic:", JSON.stringify(measurements.overflowElements));
     expect(measurements.documentWidth).toBeLessThanOrEqual(measurements.viewportWidth);
     expect(measurements.toolColumns).toBe(viewport.columns);
     expect(measurements.diagnosticColumns).toBe(viewport.columns);
@@ -516,8 +521,19 @@ test("dashboard and learning cards retain readable contrast in light theme", asy
 });
 
 
-test("tool sections use a sequential numbered navigation order", async ({ page }) => {
+test("tool sections retain their assigned sequential numbers", async ({ page }) => {
   await page.goto("/");
-  const numbers = await page.locator(".tool-card > .section-heading .step-number").allTextContents();
-  expect(numbers).toEqual(Array.from({ length: 13 }, (_, index) => String(index + 1).padStart(2, "0")));
+  await expect(page.locator("#password-generator .step-number")).toHaveText("01");
+  await expect(page.locator("#passphrase-generator .step-number")).toHaveText("02");
+  await expect(page.locator("#pin-generator .step-number")).toHaveText("03");
+  await expect(page.locator("#analysis .step-number")).toHaveText("04");
+  await expect(page.locator("#comparison .step-number")).toHaveText("05");
+  await expect(page.locator("#policy .step-number")).toHaveText("06");
+  await expect(page.locator("#security-audit .step-number")).toHaveText("07");
+  await expect(page.locator("#breach-check .step-number")).toHaveText("08");
+  await expect(page.locator("#guessing-lab .step-number")).toHaveText("09");
+  await expect(page.locator("#url-inspector .step-number")).toHaveText("10");
+  await expect(page.locator("#crypto-lab .step-number")).toHaveText("11");
+  await expect(page.locator("#learning-center .step-number")).toHaveText("12");
+  await expect(page.locator("#diagnostics .step-number")).toHaveText("13");
 });
