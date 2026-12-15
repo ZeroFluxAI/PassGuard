@@ -35,7 +35,7 @@ describe("password batch generator", () => {
   it("supports the minimum and maximum batch sizes", () => {
     useChangingCrypto();
     expect(generatePasswordBatch(options, 1)).toHaveLength(1);
-    useChangingCrypto( );
+    useChangingCrypto();
     expect(generatePasswordBatch(options, 10)).toHaveLength(10);
   });
 
