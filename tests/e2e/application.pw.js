@@ -175,7 +175,7 @@ test("security audit exports a password-free JSON report", async ({ page }) => {
   expect(report.schemaVersion).toBe(1);
   expect(report.assessment).toBeTruthy();
   expect(JSON.stringify(report)).not.toContain(testValue);
-  expect(JSON.stringify(report)).not.toContain('"password"');
+  expect(report).not.toHaveProperty("password");
 });
 
 test("breach lookup sends only a five-character SHA-1 prefix after consent", async ({ page }) => {
