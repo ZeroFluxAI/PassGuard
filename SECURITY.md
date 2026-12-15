@@ -44,7 +44,7 @@ The password strength score is a heuristic based on length, character classes, c
 
 Policy compliance reports whether configured rules were met. It is separate from password strength. Length is counted in Unicode code points; combining marks count separately from their base characters.
 
-## Optional Pwned Passwords lookup
+## Combined personal security audit\n\nThe local audit composer combines the heuristic analyzer and configured policy auditor. Its result contains summary metadata, findings, and recommendations; it does not include the submitted password. The UI clears the audit input after report generation. Breach status is explicitly reported as not checked because the audit does not silently initiate a network request. Users must use the separate consent-based breach checker if they choose to query the external corpus. The combined assessment is guidance only and does not prove account security.\n\n## Optional Pwned Passwords lookup
 
 The optional breach checker uses the Have I Been Pwned Pwned Passwords range API. It computes a SHA-1 digest in the browser, sends only the first five hexadecimal characters over HTTPS, and compares the returned suffixes locally. Requests include the `Add-Padding: true` header; zero-count padding entries are ignored. The password itself and complete hash are not included in the request URL or request body. The form requires explicit consent and does not query while the user types. After the request, the password input and consent checkbox are cleared.
 
