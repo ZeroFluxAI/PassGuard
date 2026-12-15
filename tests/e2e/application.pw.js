@@ -28,6 +28,18 @@ test("password generator honors selected classes and renders a plain-text result
   expect(metadata).toEqual({ length: 32, uppercase: true, lowercase: false, numbers: true, symbols: true, ambiguous: false, customExcluded: false, textOnly: true });
 });
 
+test("bulk password generator returns distinct values with individual and batch copy controls", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#password-length").fill("24");
+  await page.locator("#password-batch-count").fill("4");
+  await page.getByRole("button", { name: "Generate password batch" }).click();
+  const values = await page.locator("#password-batch-result .generated-value").allTextContents();
+  expect(values).toHaveLength(4);
+  expect(new Set(values).size).toBe(4);
+  await expect(page.locator("#password-batch-result")).toContainText("Copy all");
+  await expect(page.locator("#password-batch-result .batch-password-item button")).toHaveCount(4);
+});
+
 test("PIN generator renders the requested numeric length and preserves leading zeroes", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window.crypto, "getRandomValues", {
