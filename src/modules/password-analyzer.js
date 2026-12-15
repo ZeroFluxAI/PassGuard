@@ -8,6 +8,8 @@
  * @module password-analyzer
  */
 
+import { inspectPasswordPatterns } from "./password-patterns.js";
+
 const passwordLength = (password) => [...password].length;
 
 const COMMON_PASSWORDS = new Set([
@@ -247,6 +249,14 @@ export function analyzePassword(password) {
   const sequentialCount = detectSequentialRuns(password);
   if (sequentialCount > 0) {
     warnings.push('Contains predictable sequential or keyboard patterns (e.g., "123", "abc", or "qwe").');
+  }
+
+  // Additional structural checks complement the existing sequence detector.
+  const advancedFindings = inspectPasswordPatterns(password).findings;
+  for (const finding of advancedFindings) {
+    if (finding.code !== "keyboard-run" && !warnings.includes(finding.message)) {
+      warnings.push(finding.message);
+    }
   }
 
   // 5. Check character diversity
