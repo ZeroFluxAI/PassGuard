@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 import assert from "node:assert/strict";
-import { buildPasswordSecurityAudit } from "../../src/modules/password-security-audit.js";
+import { buildPasswordSecurityAudit, serializePasswordSecurityAudit } from "../../src/modules/password-security-audit.js";
 
 const policy = {
   minLength: 12,
@@ -40,6 +40,27 @@ describe("password security audit composer", () => {
     const result = buildPasswordSecurityAudit("synthetic-Strong-Value-42!", policy, { breachStatus: "not-found" });
     assert.equal(result.breach.status, "not-found");
     assert.ok(result.recommendations.some((item) => item.includes("does not prove")));
+  });
+
+  it("exports a versioned JSON report without unexpected or secret fields", () => {
+    const result = buildPasswordSecurityAudit("synthetic-Strong-Value-42!", policy);
+    const exported = JSON.parse(serializePasswordSecurityAudit({
+      ...result, password: "must-never-be-exported", unexpected: "must-not-be-exported"
+    }, "2026-12-14T12:00:00.000Z"));
+    assert.equal(exported.schemaVersion, 1);
+    assert.equal(exported.generatedAt, "2026-12-14T12:00:00.000Z");
+    assert.equal("password" in exported, false);
+    assert.equal("unexpected" in exported, false);
+    assert.equal(JSON.stringify(exported).includes("must-never-be-exported"), false);
+    assert.equal(exported.assessment, result.assessment);
+  });
+
+  it("rejects incomplete reports and invalid timestamps", () => {
+    assert.throws(() => serializePasswordSecurityAudit(null), TypeError);
+    assert.throws(() => serializePasswordSecurityAudit({}), TypeError);
+    assert.throws(() => serializePasswordSecurityAudit({
+      strength: {}, policy: {}, breach: {}, findings: [], recommendations: []
+    }, "not-a-date"), TypeError);
   });
 
   it("validates input and breach status", () => {
