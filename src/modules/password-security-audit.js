@@ -78,7 +78,7 @@ function isSafeRecommendation(value) {
 /** Serialize a strict allowlist of password-free audit fields. */
 export function serializePasswordSecurityAudit(audit, generatedAt = new Date().toISOString()) {
   if (!audit || typeof audit !== "object" || Array.isArray(audit)) throw new TypeError("An audit report is required.");
-  if (typeof generatedAt !== "string" || Number.isNaN(Date.parse(generatedAt))) throw new TypeError("A valid report timestamp is required.");
+  if (typeof generatedAt !== "string" || Number.isNaN(Date.parse(generatedAt)) || new Date(generatedAt).toISOString() !== generatedAt) throw new TypeError("A valid ISO 8601 report timestamp is required.");
   const { assessment, strength, policy, breach, findings, recommendations } = audit;
   if (!["needs-attention", "review", "no-local-issues-found"].includes(assessment)
     || !strength || typeof strength !== "object"
