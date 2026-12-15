@@ -127,20 +127,20 @@ export function serializePasswordSecurityAudit(audit, generatedAt = new Date().t
     findings: findings.map((item) => ({ category: item.category, message: item.message })),
     recommendations: [...recommendations]
   };
-  if (!Number.isInteger(safeReport.strength.score) || safeReport.strength.score < 0 || safeReport.strength.score > 100
-    || !Number.isInteger(safeReport.strength.length) || safeReport.strength.length < 0 || safeReport.strength.length > 1_000_000
-    || !STRENGTH_CATEGORIES.has(safeReport.strength.category)
-    || typeof safeReport.policy.passed !== "boolean"
-    || !Number.isInteger(safeReport.policy.passedChecks) || !Number.isInteger(safeReport.policy.totalChecks)
+  const invalidFields = [];
+  if (!Number.isInteger(safeReport.strength.score) || safeReport.strength.score < 0 || safeReport.strength.score > 100) invalidFields.push("strength.score");
+  if (!Number.isInteger(safeReport.strength.length) || safeReport.strength.length < 0 || safeReport.strength.length > 1_000_000) invalidFields.push("strength.length");
+  if (!STRENGTH_CATEGORIES.has(safeReport.strength.category)) invalidFields.push("strength.category");
+  if (typeof safeReport.policy.passed !== "boolean") invalidFields.push("policy.passed");
+  if (!Number.isInteger(safeReport.policy.passedChecks) || !Number.isInteger(safeReport.policy.totalChecks)
     || safeReport.policy.totalChecks < 1 || safeReport.policy.totalChecks > 7
     || safeReport.policy.passedChecks < 0 || safeReport.policy.passedChecks > safeReport.policy.totalChecks
-    || safeReport.policy.failures.length !== safeReport.policy.totalChecks - safeReport.policy.passedChecks
-    || safeReport.policy.failures.some((item) => typeof item !== "string" || !isSafePolicyFailure(item))
-    || safeReport.findings.some((item) => typeof item.category !== "string" || typeof item.message !== "string" || !isSafeFinding(item))
-    || safeReport.recommendations.some((item) => typeof item !== "string" || !isSafeRecommendation(item))
-    || safeReport.strength.scoreBreakdown.penalties.some((item) => typeof item.reason !== "string" || !PENALTY_REASONS.has(item.reason) || !Number.isFinite(item.points))) {
-    throw new TypeError("The audit report contains invalid fields.");
-  }
+    || safeReport.policy.failures.length !== safeReport.policy.totalChecks - safeReport.policy.passedChecks) invalidFields.push("policy.counts");
+  if (safeReport.policy.failures.some((item) => typeof item !== "string" || !isSafePolicyFailure(item))) invalidFields.push("policy.failures");
+  if (safeReport.findings.some((item) => typeof item.category !== "string" || typeof item.message !== "string" || !isSafeFinding(item))) invalidFields.push("findings");
+  if (safeReport.recommendations.some((item) => typeof item !== "string" || !isSafeRecommendation(item))) invalidFields.push("recommendations");
+  if (safeReport.strength.scoreBreakdown.penalties.some((item) => typeof item.reason !== "string" || !PENALTY_REASONS.has(item.reason) || !Number.isFinite(item.points))) invalidFields.push("strength.scoreBreakdown.penalties");
+  if (invalidFields.length) throw new TypeError(`The audit report contains invalid fields: ${invalidFields.join(", ")}.`);
   return JSON.stringify(safeReport, null, 2);
 }
 
