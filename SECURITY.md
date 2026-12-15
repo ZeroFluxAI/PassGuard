@@ -16,6 +16,10 @@ Browser extensions, password managers, operating-system input tools, clipboard m
 
 Learning content and quiz grading are bundled in local JavaScript. The quiz does not submit answers to a server or persist them in browser storage. It is introductory awareness material and should not be treated as a certification, a full security curriculum, or a replacement for current organizational procedures.
 
+## Audit report JSON export
+
+The JSON serializer builds a versioned report from an explicit field allowlist. It validates the report's numeric summaries, policy counts, ISO timestamp, and generated finding/recommendation text against known safe templates. Arbitrary nested text is rejected rather than copied into the report, reducing the chance that a password is smuggled into a supposedly password-free export. The report contains derived strength, policy, and breach-status summaries only. The download is initiated locally by the browser; users remain responsible for protecting exported report files.
+
 ## Audit report printing
 
 The personal audit report can be sent to the browser's native print dialog using a user-initiated action. A print stylesheet limits the printed page to the audit summary and hides the password input and report controls. The browser or operating system controls printing and PDF creation; PassGuard does not transmit the report to a PDF service.
