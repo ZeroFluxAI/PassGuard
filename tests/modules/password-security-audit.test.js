@@ -53,6 +53,24 @@ describe("password security audit composer", () => {
     assert.equal("unexpected" in exported, false);
     assert.equal(JSON.stringify(exported).includes("must-never-be-exported"), false);
     assert.equal(exported.assessment, result.assessment);
+    const nestedInjected = {
+      ...result,
+      strength: { ...result.strength, password: "nested-secret", scoreBreakdown: {
+        ...result.strength.scoreBreakdown, unexpected: "nested-extra",
+        penalties: result.strength.scoreBreakdown.penalties.map((item) => ({ ...item, secret: "penalty-secret" }))
+      }},
+      policy: { ...result.policy, unexpected: "policy-extra" },
+      breach: { ...result.breach, password: "breach-secret" },
+      findings: result.findings.map((item) => ({ ...item, secret: "finding-secret" }))
+    };
+    const nestedExport = serializePasswordSecurityAudit(nestedInjected);
+    for (const secret of ["nested-secret", "nested-extra", "penalty-secret", "policy-extra", "breach-secret", "finding-secret"]) {
+      assert.equal(nestedExport.includes(secret), false);
+    }
+    const nestedParsed = JSON.parse(nestedExport);
+    assert.equal("password" in nestedParsed.strength, false);
+    assert.equal("unexpected" in nestedParsed.strength.scoreBreakdown, false);
+    assert.equal("secret" in nestedParsed.findings[0], false);
   });
 
   it("rejects incomplete reports and invalid timestamps", () => {
