@@ -35,7 +35,7 @@ jobs:
       - name: Inspect production artifact contents
         run: |
           find dist -type f -print
-          if find dist -type f \\( -name '*.map' -o -name '.env*' \\) | grep -q .; then
+          if find dist -type f \( -name '*.map' -o -name '.env*' \) | grep -q .; then
             echo 'Unexpected source map or environment file found in dist.'
             exit 1
           fi
