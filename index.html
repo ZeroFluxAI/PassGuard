@@ -20,6 +20,7 @@
       <a href="#comparison">Compare</a>
       <a href="#policy">Policy audit</a>
       <a href="#breach-check">Breach check</a>
+      <a href="#crypto-lab">Crypto lab</a>
       <a href="#diagnostics">Diagnostics</a>
     </nav>
     <div class="header-actions">
@@ -174,8 +175,66 @@
         <div id="breach-check-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No online check has been performed.</p></div>
       </section>
 
+
+      <section class="tool-card diagnostics-card" id="crypto-lab" aria-labelledby="crypto-lab-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">09</span><div><p class="eyebrow">BROWSER CRYPTOGRAPHY</p><h2 id="crypto-lab-title">Cryptography laboratory</h2></div></div>
+        <p class="section-description">Experiment with browser-native hashing, password-based key derivation, and authenticated encryption. Operations run locally with the Web Crypto API; values are not sent to a server.</p>
+
+        <div class="crypto-module">
+          <h3>SHA-2 hashing</h3>
+          <p class="field-help">A digest is a one-way fingerprint, not encryption. The same input and algorithm produce the same digest.</p>
+          <form id="crypto-hash-form" class="tool-form">
+            <label for="crypto-hash-text">Text to hash</label>
+            <textarea id="crypto-hash-text" rows="3" maxlength="1000000" autocomplete="off" spellcheck="false"></textarea>
+            <label for="crypto-hash-algorithm">Hash algorithm</label>
+            <select id="crypto-hash-algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select>
+            <button class="button button-secondary" type="submit">Calculate digest</button>
+          </form>
+          <div id="crypto-hash-result" class="result-panel" aria-live="polite"><p class="result-placeholder">Digest will appear here.</p></div>
+        </div>
+
+        <div class="crypto-module">
+          <h3>PBKDF2 password-based key derivation</h3>
+          <p class="field-help">PBKDF2 derives a fixed-length key using a salt and repeated work. This is a teaching demo, not a login system or password-storage recommendation.</p>
+          <form id="pbkdf2-form" class="tool-form">
+            <label for="pbkdf2-password">Test password or phrase</label>
+            <input id="pbkdf2-password" type="password" autocomplete="off" required>
+            <label for="pbkdf2-salt">Salt (hexadecimal, at least 16 bytes)</label>
+            <input id="pbkdf2-salt" type="text" autocomplete="off" spellcheck="false" required>
+            <button id="generate-pbkdf2-salt" class="button button-secondary" type="button">Generate random salt</button>
+            <label for="pbkdf2-iterations">Iterations (100,000–2,000,000)</label>
+            <input id="pbkdf2-iterations" type="number" min="100000" max="2000000" step="10000" value="310000" required>
+            <button class="button button-primary" type="submit">Derive 256-bit key</button>
+          </form>
+          <div id="pbkdf2-result" class="result-panel" aria-live="polite"><p class="result-placeholder">Derived key will appear here.</p></div>
+        </div>
+
+        <div class="crypto-module">
+          <h3>AES-256-GCM authenticated encryption</h3>
+          <p class="field-help">Encrypt a short sample message. The lab generates a fresh 256-bit key and 96-bit IV for each operation. It displays the key only to let you perform the learning exercise.</p>
+          <form id="aes-encrypt-form" class="tool-form">
+            <label for="aes-plaintext">Sample plaintext</label>
+            <textarea id="aes-plaintext" rows="3" maxlength="1000000" autocomplete="off" required></textarea>
+            <button class="button button-primary" type="submit">Encrypt sample</button>
+          </form>
+          <div id="aes-encrypt-result" class="result-panel" aria-live="polite"><p class="result-placeholder">Ciphertext, IV, and demo key will appear here.</p></div>
+          <form id="aes-decrypt-form" class="tool-form crypto-decrypt-form">
+            <h4>Decrypt sample</h4>
+            <label for="aes-ciphertext">Ciphertext (hexadecimal)</label>
+            <textarea id="aes-ciphertext" rows="3" autocomplete="off" spellcheck="false" required></textarea>
+            <label for="aes-iv">IV (hexadecimal)</label>
+            <input id="aes-iv" type="text" autocomplete="off" spellcheck="false" required>
+            <label for="aes-key">AES-256 key (hexadecimal)</label>
+            <textarea id="aes-key" rows="2" autocomplete="off" spellcheck="false" required></textarea>
+            <button class="button button-secondary" type="submit">Decrypt and verify</button>
+          </form>
+          <div id="aes-decrypt-result" class="result-panel" aria-live="polite"><p class="result-placeholder">Decrypted text will appear here.</p></div>
+          <p class="result-caveat">Educational demonstration only. Do not paste real passwords, personal data, or confidential documents. The encryption key is intentionally exposed in this lab and must never be treated as protected storage.</p>
+        </div>
+      </section>
+
       <section class="tool-card diagnostics-card" id="diagnostics" aria-labelledby="diagnostics-title">
-        <div class="section-heading"><span class="step-number" aria-hidden="true">09</span><div><p class="eyebrow">BROWSER CAPABILITIES</p><h2 id="diagnostics-title">Security diagnostics</h2></div></div>
+        <div class="section-heading"><span class="step-number" aria-hidden="true">10</span><div><p class="eyebrow">BROWSER CAPABILITIES</p><h2 id="diagnostics-title">Security diagnostics</h2></div></div>
         <p class="section-description">Check whether selected browser APIs are available. Some application-wide privacy conditions cannot be established by a capability check.</p>
         <button id="run-diagnostics" class="button button-secondary" type="button">Run diagnostics</button>
         <div id="diagnostics-result" class="result-panel diagnostics-results" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Run the checks to see which capabilities are available and which conditions cannot be verified here.</p></div>
