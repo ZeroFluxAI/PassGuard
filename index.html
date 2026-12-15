@@ -126,7 +126,10 @@
           <label for="comparison-candidates">Password candidates (one per line)</label>
           <textarea id="comparison-candidates" name="candidates" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="comparison-help"></textarea>
           <p id="comparison-help" class="field-help">Use only test candidates, not passwords currently protecting real accounts. The text stays in this page; clear it when finished.</p>
-          <button class="button button-primary" type="submit">Compare candidates</button>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Compare candidates</button>
+            <button class="button button-secondary" id="clear-comparison" type="button">Clear candidates</button>
+          </div>
         </form>
         <div id="comparison-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Comparison summaries will appear here.</p></div>
         <p class="result-caveat">Scores are heuristic estimates, not entropy measurements or guarantees. A higher score does not prove a password has never been exposed or is safe to reuse.</p>
@@ -158,7 +161,10 @@
         <form id="policy-simulator-form" class="tool-form" aria-labelledby="policy-simulator-title">
           <label for="policy-simulator-candidates">Test candidates (one per line)</label>
           <textarea id="policy-simulator-candidates" name="candidates" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ExampleCandidate1!&#10;another-example2#"></textarea>
-          <button class="button button-secondary" type="submit">Simulate policy</button>
+          <div class="form-actions">
+            <button class="button button-secondary" type="submit">Simulate policy</button>
+            <button class="button button-secondary" id="clear-policy-simulator" type="button">Clear candidates</button>
+          </div>
         </form>
         <div id="policy-simulator-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Simulation summaries will appear here.</p></div>
       </section>
