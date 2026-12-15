@@ -11,7 +11,7 @@ test("password generator honors selected classes and renders a plain-text result
   await page.getByLabel("Lowercase letters").uncheck();
   await page.getByLabel("Exclude I, l, 1, O, 0, and |").check();
   await page.getByLabel("Additional characters to exclude (optional)").fill("abcXYZ");
-  await page.getByRole("button", { name: "Generate password" }).click();
+  await page.getByRole("button", { name: "Generate password", exact: true }).click();
   const metadata = await page.locator("#password-generation-result .generated-value").evaluate((output) => {
     const value = output.textContent;
     return {
@@ -84,7 +84,7 @@ test("all generators fail closed when Web Crypto throws", async ({ page }) => {
     });
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "Generate password" }).click();
+  await page.getByRole("button", { name: "Generate password", exact: true }).click();
   await page.getByRole("button", { name: "Generate passphrase" }).click();
   await page.getByRole("button", { name: "Generate PIN" }).click();
   await expect(page.locator("#password-generation-result")).toContainText("Secure randomness is unavailable or failed");
@@ -188,7 +188,7 @@ test("all tool actions avoid network, storage, and console side effects", async 
   });
 
   await page.goto("/");
-  await page.getByRole("button", { name: "Generate password" }).click();
+  await page.getByRole("button", { name: "Generate password", exact: true }).click();
   await page.getByRole("button", { name: "Generate passphrase" }).click();
   await page.getByRole("button", { name: "Generate PIN" }).click();
   await page.getByLabel("Password to analyze").fill(analysisFixture);
@@ -214,7 +214,7 @@ test("responsive layouts fit mobile, tablet, and desktop viewports", async ({ pa
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto("/");
-    await page.getByRole("button", { name: "Generate password" }).click();
+    await page.getByRole("button", { name: "Generate password", exact: true }).click();
     await page.getByRole("button", { name: "Generate passphrase" }).click();
     await expect(page.locator("#password-generation-result .generated-value")).toBeVisible();
     await expect(page.locator("#passphrase-generation-result .generated-value")).toBeVisible();
