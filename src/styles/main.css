@@ -123,3 +123,10 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: #78cfae; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+.url-inspection-result .result-heading { margin-bottom: .65rem; }
+.url-indicator { margin: .65rem 0; padding-left: .25rem; }
+.url-indicator strong { display: block; color: #f0d49b; }
+.url-indicator-high strong { color: var(--danger); }
+.url-indicator-info strong { color: var(--blue); }
+.url-indicator p { margin: .25rem 0 0; }
