@@ -55,13 +55,18 @@ export async function checkPasswordExposure(password, {
     throw new Error("The breach lookup response could not be read.");
   }
 
+  const entries = body.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  if (entries.length === 0) {
+    throw new Error("The breach lookup returned an empty or invalid response.");
+  }
+
   let occurrences = 0;
-  for (const line of body.split(/\r?\n/)) {
-    const match = /^([A-F0-9]{35}):(\d+)$/i.exec(line.trim());
-    if (match && match[1].toUpperCase() === suffix) {
-      occurrences = Number(match[2]);
-      break;
-    }
+  for (const line of entries) {
+    const match = /^([A-F0-9]{35}):(\d+)$/i.exec(line);
+    if (!match) throw new Error("The breach lookup returned an invalid response format.");
+    const count = Number(match[2]);
+    if (!Number.isSafeInteger(count)) throw new Error("The breach lookup returned an invalid occurrence count.");
+    if (match[1].toUpperCase() === suffix) occurrences = count;
   }
 
   return {
