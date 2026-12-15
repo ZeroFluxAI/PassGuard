@@ -2,7 +2,7 @@
 
 **A browser-based password security laboratory built with JavaScript and the Web Crypto API.**
 
-PassGuard brings password generation, passphrase generation, numeric PIN generation, heuristic password analysis, configurable policy auditing, and browser capability diagnostics together in one browser-based application. Password-related operations run locally in the page; the project has no application backend.
+PassGuard brings password generation, passphrase generation, numeric PIN generation, heuristic password analysis, configurable policy auditing, and browser capability diagnostics together in one browser-based application. Password generation, analysis, and policy tools run locally in the page; an optional, explicitly consented breach lookup contacts Have I Been Pwned. The project has no application backend.
 
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-yellow?logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Vite](https://img.shields.io/badge/Built_with-Vite-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
