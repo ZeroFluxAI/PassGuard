@@ -1,7 +1,7 @@
 import { PASSPHRASE_WORDS } from './passphrase-word-list.js';
 import { randomIndexBelow } from './secure-random.js';
 
-const MIN_WORDS = 3;
+const MIN_WORDS = 6;
 const MAX_WORDS = 10;
 const MAX_SEPARATOR_CODE_POINTS = 8;
 
@@ -10,7 +10,7 @@ function validateOptions(options) {
     throw new TypeError('Options must be a non-null object.');
   }
   if (!Number.isInteger(options.wordCount) || options.wordCount < MIN_WORDS || options.wordCount > MAX_WORDS) {
-    throw new TypeError('Word count must be an integer from 3 through 10.');
+    throw new TypeError('Word count must be an integer from 6 through 10.');
   }
   if (typeof options.separator !== 'string') {
     throw new TypeError('Separator must be a string.');
