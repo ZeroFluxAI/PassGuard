@@ -53,6 +53,11 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 - Includes editable starter templates for long passphrases and mixed-character compatibility.
 - Reports policy compliance separately from password strength.
 
+### Password policy simulator
+- Compares 2-5 newline-separated test candidates against the currently configured policy.
+- Reports per-candidate compliance, failed-rule explanations, duplicate positions, and aggregate rule coverage without echoing candidate values.
+- Blank lines are ignored. Candidate text remains in the textarea until cleared or the page is left; use synthetic examples, not real account passwords.
+
 ### Browser diagnostics and interface
 - Reports availability or callability of selected browser capabilities.
 - Clearly marks conditions that cannot be verified non-invasively.
