@@ -133,3 +133,28 @@ input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: #78cfae; }
 
 .guessing-lab-result .result-list { margin-top: .75rem; }
 .guessing-lab-result .result-list li { overflow-wrap: anywhere; }
+
+@media print {
+  @page { margin: 16mm; }
+  body * { visibility: hidden !important; }
+  #security-audit, #security-audit * { visibility: visible !important; }
+  #security-audit {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    border: 0;
+    background: #fff;
+    color: #111;
+    box-shadow: none;
+  }
+  #security-audit .section-heading,
+  #security-audit .result-heading,
+  #security-audit h2,
+  #security-audit h3,
+  #security-audit h4,
+  #security-audit p,
+  #security-audit li,
+  #security-audit strong { color: #111 !important; }
+  #security-audit form, #security-audit .audit-export-actions { display: none !important; }
+  #security-audit .result-panel { border: 1px solid #bbb; background: #fff; color: #111; }
+}
