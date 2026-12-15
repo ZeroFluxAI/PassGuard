@@ -22,13 +22,16 @@ PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaS
 - password-analyzer.js: local heuristic strength analysis, structural checks, and a transparent score-contribution breakdown.
 - password-candidate-comparison.js: ranks 2-5 candidate summaries without returning candidate values.
 - password-patterns.js: focused detection of keyboard-row runs, date-like sequences, and repeated multi-character blocks.
-- policy-auditor.js: password policy evaluation.\n- password-security-audit.js: combines local heuristic strength and policy summaries without returning password values.
+- policy-auditor.js: password policy evaluation.
+- password-security-audit.js: combines local heuristic strength and policy summaries without returning password values.
 - policy-simulator.js: evaluates 2-5 candidates against one policy and returns summary-only compliance and rule-coverage results.
 - breach-checker.js: performs an explicit, opt-in Pwned Passwords range lookup; hashes locally and compares response suffixes locally.
 - secure-random.js: secure random selection utilities.
-- security-diagnostics.js: browser capability diagnostics.\n- crypto-lab.js: browser-native SHA-2 digests, PBKDF2 key derivation, and AES-256-GCM encryption/decryption for educational demonstrations.
+- security-diagnostics.js: browser capability diagnostics.
+- crypto-lab.js: browser-native SHA-2 digests, PBKDF2 key derivation, and AES-256-GCM encryption/decryption for educational demonstrations.
 
-- guessing-cost-simulator.js: computes theoretical exhaustive-search space and illustrative guess-time estimates without attempting guesses.\n- url-inspector.js: parses HTTP/HTTPS URLs locally and returns hostname-only summaries with heuristic phishing-awareness indicators; it performs no network requests.
+- guessing-cost-simulator.js: computes theoretical exhaustive-search space and illustrative guess-time estimates without attempting guesses.
+- url-inspector.js: parses HTTP/HTTPS URLs locally and returns hostname-only summaries with heuristic phishing-awareness indicators; it performs no network requests.
 
 ### Quality assurance
 - Vitest: unit and module tests.
