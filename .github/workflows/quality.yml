@@ -32,6 +32,13 @@ jobs:
         run: npm run lint
       - name: Build production assets
         run: npm run build
+      - name: Inspect production artifact contents
+        run: |
+          find dist -type f -print
+          if find dist -type f \\( -name '*.map' -o -name '.env*' \\) | grep -q .; then
+            echo 'Unexpected source map or environment file found in dist.'
+            exit 1
+          fi
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run browser tests
