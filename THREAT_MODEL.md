@@ -48,7 +48,7 @@ This document describes the intended security boundary of the browser-only PassG
 6. Label heuristic scores and diagnostic limitations accurately.
 7. Keep URL inspection local; do not fetch or open submitted destinations.
 8. Label guessing-cost results as theoretical and assumption-dependent.
-7. Never claim automated tests prove universal security.
+9. Never claim automated tests prove universal security.
 
 ## Out of scope
 
