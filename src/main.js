@@ -82,7 +82,6 @@ function renderAnalysis(result) {
   analysisResult.append(element("p", "result-detail", `Password length: ${result.length} Unicode code points`));
 
   const breakdown = result.scoreBreakdown;
-  const penaltyTotal = breakdown.penalties.reduce((total, penalty) => total + penalty.points, 0);
   const breakdownLines = [
     `Length contribution: +${breakdown.lengthPoints}`,
     `Character-class contribution: +${breakdown.characterClassPoints}`,
