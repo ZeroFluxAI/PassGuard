@@ -25,11 +25,11 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 - Provides individual and batch clipboard controls; clipboard contents remain under operating-system control.
 
 ### Passphrase generator
-- Generates configurable phrases containing 3-10 words.
-- Uses a bundled local 256-word list.
+- Generates configurable phrases containing 6-10 words.
+- Uses the EFF long wordlist with 7,776 unique entries, bundled locally under its attribution license.
 - Selects distinct words without replacement using a partial Fisher-Yates shuffle.
 - Supports configurable separators, capitalization, and an optional four-digit suffix.
-- The list remains small; see the choice-space assumptions in SECURITY.md.
+- EFF recommends at least six words from its long list; PassGuard enforces a six-word minimum. See the choice-space assumptions in SECURITY.md and attribution in THIRD_PARTY_NOTICES.md.
 
 ### Numeric PIN generator
 - Generates 4-12 digit PINs using Web Crypto random selection.
@@ -197,7 +197,7 @@ Read SECURITY.md and THREAT_MODEL.md before relying on the application's securit
 
 ## v2.0 release readiness
 
-- Evaluate a larger independently reviewed passphrase word list and document its provenance and license.
+- Re-review the EFF wordlist attribution, license, and selection assumptions when updating the bundled data.
 - Complete manual browser and assistive-technology checks in addition to automated accessibility smoke tests.
 - Review the analyzer, policy presets, URL indicators, and guessing-cost assumptions for false positives and misleading claims.
 - Configure hosting-layer security headers where the static hosting platform permits them.
