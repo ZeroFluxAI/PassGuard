@@ -63,7 +63,7 @@ test("passphrase generator honors count, separator, capitalization, and number s
 });
 
 
-test("both generators fail closed when Web Crypto throws", async ({ page }) => {
+test("all generators fail closed when Web Crypto throws", async ({ page }) => {
   await page.addInitScript(() => {
     window.__randomCalls = 0;
     Object.defineProperty(window.crypto, "getRandomValues", {
@@ -178,6 +178,7 @@ test("all tool actions avoid network, storage, and console side effects", async 
   await page.goto("/");
   await page.getByRole("button", { name: "Generate password" }).click();
   await page.getByRole("button", { name: "Generate passphrase" }).click();
+  await page.getByRole("button", { name: "Generate PIN" }).click();
   await page.getByLabel("Password to analyze").fill(analysisFixture);
   await page.getByRole("button", { name: "Analyze password" }).click();
   await page.getByLabel("Password to audit").fill(policyFixture);
@@ -205,6 +206,8 @@ test("responsive layouts fit mobile, tablet, and desktop viewports", async ({ pa
     await page.getByRole("button", { name: "Generate passphrase" }).click();
     await expect(page.locator("#password-generation-result .generated-value")).toBeVisible();
     await expect(page.locator("#passphrase-generation-result .generated-value")).toBeVisible();
+    await page.getByRole("button", { name: "Generate PIN" }).click();
+    await expect(page.locator("#pin-generation-result .generated-value")).toBeVisible();
     await page.getByLabel("Password to analyze").fill(analysisFixture);
     await page.getByRole("button", { name: "Analyze password" }).click();
     await page.getByLabel("Password to audit").fill(policyFixture);
@@ -224,6 +227,7 @@ test("responsive layouts fit mobile, tablet, and desktop viewports", async ({ pa
     expect(measurements.navLabelsStayOnOneLine).toBe(true);
     await expect(page.locator("#password-generation-result .generated-value")).toBeVisible();
     await expect(page.locator("#passphrase-generation-result .generated-value")).toBeVisible();
+    await expect(page.locator("#pin-generation-result .generated-value")).toBeVisible();
     await expect(page.locator("#analysis-result .result-heading")).toBeVisible();
     await expect(page.locator("#policy-result .result-heading")).toBeVisible();
     await expect(page.locator("#diagnostics-result .diagnostic-list")).toBeVisible();
