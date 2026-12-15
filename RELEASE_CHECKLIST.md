@@ -5,12 +5,12 @@ This checklist is for the final release review. Completing automated checks does
 ## Automated verification
 
 - [x] Run `npm ci` from a clean checkout (GitHub Actions run #223).
-- [x] Run `npm test`; 156 tests passed across 19 files (run #210).
-- [x] Run `npm run lint` (run #210).
-- [x] Run `npm run build` (run #210).
+- [x] Run `npm test`; 156 tests passed across 19 files (run #223).
+- [x] Run `npm run lint` (run #223).
+- [x] Run `npm run build` (run #223).
 - [x] Build and verify GitHub Pages project-site asset paths (run #223).
-- [x] Run `npm run test:e2e`; 27 browser tests passed (run #210).
-- [x] Run `npm audit --audit-level=high`; 0 vulnerabilities reported (run #210).
+- [x] Run `npm run test:e2e`; 27 browser tests passed (run #223).
+- [x] Run `npm audit --audit-level=high`; 0 vulnerabilities reported (run #223).
 - [x] Confirm GitHub Actions run #223 completed successfully for commit `bfa1d4fe97e41dc167b60cb2e8280b71df67c70f`.
 - [x] CI inspected the production artifact listing and rejected source maps and `.env*` files (run #223); manual review of the generated `dist/` output remains required.
 
