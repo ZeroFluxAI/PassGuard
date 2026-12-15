@@ -493,6 +493,7 @@ test("dashboard shortcuts navigate to the primary PassGuard tools", async ({ pag
 
 test("dashboard and learning cards retain readable contrast in light theme", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".theme-toggle")).toHaveCount(1);
   await page.locator("#theme-toggle").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   const colors = await page.evaluate(() => ({
