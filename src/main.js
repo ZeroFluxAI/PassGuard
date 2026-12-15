@@ -8,7 +8,7 @@ import { generatePin } from "./modules/pin-generator.js";
 import { analyzePassword } from "./modules/password-analyzer.js";
 import { comparePasswordCandidates } from "./modules/password-candidate-comparison.js";
 import { auditPasswordPolicy } from "./modules/policy-auditor.js";
-import { buildPasswordSecurityAudit } from "./modules/password-security-audit.js";
+import { buildPasswordSecurityAudit, serializePasswordSecurityAudit } from "./modules/password-security-audit.js";
 import { simulatePasswordPolicy } from "./modules/policy-simulator.js";
 import { checkPasswordExposure } from "./modules/breach-checker.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
@@ -40,6 +40,8 @@ const policyResult = document.querySelector("#policy-result");
 const securityAuditForm = document.querySelector("#security-audit-form");
 const securityAuditPassword = document.querySelector("#security-audit-password");
 const securityAuditResult = document.querySelector("#security-audit-result");
+const exportSecurityAuditButton = document.querySelector("#export-security-audit");
+let latestSecurityAudit = null;
 const policySimulatorForm = document.querySelector("#policy-simulator-form");
 const policySimulatorCandidates = document.querySelector("#policy-simulator-candidates");
 const policySimulatorResult = document.querySelector("#policy-simulator-result");
@@ -340,11 +342,30 @@ policyForm.addEventListener("submit", (event) => {
 });
 
 
+exportSecurityAuditButton.addEventListener("click", () => {
+  if (!latestSecurityAudit) return;
+  try {
+    const blob = new Blob([serializePasswordSecurityAudit(latestSecurityAudit)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = element("a");
+    link.href = url;
+    link.download = "passguard-security-audit.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch {
+    showMessage(securityAuditResult, "The audit report could not be exported.");
+  }
+});
+
 securityAuditForm.addEventListener("submit", (event) => {
+  latestSecurityAudit = null;
+  exportSecurityAuditButton.hidden = true;
   event.preventDefault();
   try {
     const result = buildPasswordSecurityAudit(securityAuditPassword.value, readPolicy());
+    latestSecurityAudit = result;
     securityAuditPassword.value = "";
+    exportSecurityAuditButton.hidden = false;
     resetResult(securityAuditResult, `result-panel audit-report ${result.assessment === "needs-attention" ? "result-attention" : result.assessment === "review" ? "" : "result-success"}`);
     const assessmentLabels = {
       "needs-attention": "Needs attention",
@@ -358,6 +379,8 @@ securityAuditForm.addEventListener("submit", (event) => {
     appendList(securityAuditResult, "Recommended next steps", result.recommendations);
     securityAuditResult.append(element("p", "result-caveat", "This report combines local heuristic and policy checks. Breach status is not checked here. It is not an entropy measurement, account-security assessment, or guarantee."));
   } catch (error) {
+    latestSecurityAudit = null;
+    exportSecurityAuditButton.hidden = true;
     securityAuditPassword.value = "";
     showMessage(securityAuditResult, error instanceof TypeError ? error.message : "The security audit could not be completed. Review the policy settings and try again.");
   }
