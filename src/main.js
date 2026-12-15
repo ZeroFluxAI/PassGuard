@@ -9,6 +9,7 @@ import { analyzePassword } from "./modules/password-analyzer.js";
 import { comparePasswordCandidates } from "./modules/password-candidate-comparison.js";
 import { auditPasswordPolicy } from "./modules/policy-auditor.js";
 import { simulatePasswordPolicy } from "./modules/policy-simulator.js";
+import { checkPasswordExposure } from "./modules/breach-checker.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
 
 const passwordGeneratorForm = document.querySelector("#password-generator-form");
@@ -36,6 +37,11 @@ const policyResult = document.querySelector("#policy-result");
 const policySimulatorForm = document.querySelector("#policy-simulator-form");
 const policySimulatorCandidates = document.querySelector("#policy-simulator-candidates");
 const policySimulatorResult = document.querySelector("#policy-simulator-result");
+const breachCheckForm = document.querySelector("#breach-check-form");
+const breachPasswordInput = document.querySelector("#breach-password");
+const breachConsentInput = document.querySelector("#breach-consent");
+const breachCheckResult = document.querySelector("#breach-check-result");
+const breachCheckButton = breachCheckForm.querySelector("button[type=submit]");
 const maxEnabled = document.querySelector("#max-enabled");
 const maxLengthInput = document.querySelector("#max-length");
 const diagnosticsButton = document.querySelector("#run-diagnostics");
@@ -334,6 +340,27 @@ policySimulatorForm.addEventListener("submit", (event) => {
     policySimulatorResult.append(element("p", "result-caveat", "Only summary results are displayed; candidate values are not included. Compliance is not a strength or breach assessment."));
   } catch (error) {
     showMessage(policySimulatorResult, error instanceof TypeError ? error.message : "The policy simulation could not be completed.");
+  }
+});
+
+breachCheckForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!breachConsentInput.checked) return;
+  breachCheckButton.disabled = true;
+  resetResult(breachCheckResult);
+  breachCheckResult.append(element("p", "result-message", "Hashing locally and checking the public breach corpus…"));
+  try {
+    const result = await checkPasswordExposure(breachPasswordInput.value);
+    resetResult(breachCheckResult, `result-panel ${result.found ? "result-attention" : "result-success"}`);
+    breachCheckResult.append(element("h3", "result-heading", result.found ? "Password found in known breach data" : "No match found in the checked corpus"));
+    breachCheckResult.append(element("p", "result-detail", result.found ? `This password hash appeared ${result.occurrences.toLocaleString()} times in the Pwned Passwords corpus.` : "The complete hash suffix was not present in the returned range."));
+    breachCheckResult.append(element("p", "result-caveat", "A match is a strong reason not to use the password. No match does not prove the password is secret, unique, or safe."));
+  } catch (error) {
+    showMessage(breachCheckResult, error.message);
+  } finally {
+    breachPasswordInput.value = "";
+    breachConsentInput.checked = false;
+    breachCheckButton.disabled = false;
   }
 });
 
