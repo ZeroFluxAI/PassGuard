@@ -417,3 +417,19 @@ test("guessing-cost simulator applies native length constraints", async ({ page 
   const isBelowMinimum = await lengthInput.evaluate((input) => input.validity.rangeUnderflow);
   expect(isBelowMinimum).toBe(true);
 });
+
+
+test("security audit exposes print-to-PDF only after generating a report", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__printCalled = false;
+    window.print = () => { window.__printCalled = true; };
+  });
+  await page.goto("/");
+  const printButton = page.locator("#print-security-audit");
+  await expect(printButton).toBeHidden();
+  await page.locator("#security-audit-password").fill("synthetic-print-report-42!");
+  await page.getByRole("button", { name: "Generate security audit" }).click();
+  await expect(printButton).toBeVisible();
+  await printButton.click();
+  expect(await page.evaluate(() => window.__printCalled)).toBe(true);
+});
