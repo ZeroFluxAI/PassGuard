@@ -22,7 +22,7 @@
       <a href="#security-audit">Security audit</a>
       <a href="#breach-check">Breach check</a>
       <a href="#crypto-lab">Crypto lab</a>
-      <a href="#diagnostics">Diagnostics</a>
+      <a href="#url-inspector">URL inspector</a>\n      <a href="#diagnostics">Diagnostics</a>
     </nav>
     <div class="header-actions">
       <span class="privacy-indicator">In-browser tools</span>
@@ -198,6 +198,19 @@
         <div id="breach-check-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No online check has been performed.</p></div>
       </section>
 
+
+      <section class="tool-card" id="url-inspector" aria-labelledby="url-inspector-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">10</span><div><p class="eyebrow">PHISHING AWARENESS</p><h2 id="url-inspector-title">Suspicious URL inspector</h2></div></div>
+        <p class="section-description">Review visible URL characteristics before opening a link. Inspection happens locally: PassGuard does not visit the URL, follow redirects, or contact the destination.</p>
+        <form id="url-inspector-form" class="tool-form">
+          <label for="url-inspector-input">URL to inspect</label>
+          <input id="url-inspector-input" name="url" type="text" maxlength="2048" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/path" required>
+          <p class="field-help">Do not paste private links containing access tokens or personal information. The report omits the path, query, fragment, and embedded credentials.</p>
+          <button class="button button-primary" type="submit">Inspect URL locally</button>
+        </form>
+        <div id="url-inspector-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No URL has been inspected.</p></div>
+        <p class="result-caveat">This is an educational heuristic, not a reputation service or a verdict that a URL is safe or malicious. A clean result cannot detect every phishing technique, compromised website, redirect, or newly registered domain. Verify important links independently before entering credentials.</p>
+      </section>
 
       <section class="tool-card diagnostics-card" id="crypto-lab" aria-labelledby="crypto-lab-title">
         <div class="section-heading"><span class="step-number" aria-hidden="true">09</span><div><p class="eyebrow">BROWSER CRYPTOGRAPHY</p><h2 id="crypto-lab-title">Cryptography laboratory</h2></div></div>
