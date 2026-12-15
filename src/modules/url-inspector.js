@@ -56,9 +56,6 @@ export function inspectUrl(input) {
   if (parsed.username || parsed.password) {
     addIndicator(indicators, "userinfo", "high", "Embedded sign-in information", "The URL contains user information before the hostname, a pattern that can disguise the actual destination.");
   }
-  if (candidate.includes("@") && !parsed.username && candidate.slice(0, candidate.indexOf("@")).includes("://")) {
-    addIndicator(indicators, "at-sign", "warning", "At-sign in URL", "An at-sign can make a URL harder to read; check the parsed hostname rather than text before it.");
-  }
   if (hostname.startsWith("xn--") || hostname.includes(".xn--")) {
     addIndicator(indicators, "punycode", "warning", "Internationalized hostname", "The hostname contains a punycode label. Inspect the spelling carefully for look-alike characters.");
   }
