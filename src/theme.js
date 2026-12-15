@@ -31,7 +31,7 @@ const main = document.querySelector("main");
 if (main && !document.querySelector(".skip-link")) {
   const skip = document.createElement("a");
   skip.className = "skip-link";
-  skip.href = "#main-content";
+  skip.href = `#${main.id || "main-content"}`;
   skip.textContent = "Skip to tools";
   main.id ||= "main-content";
   document.body.prepend(skip);
