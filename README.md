@@ -195,12 +195,16 @@ PassGuard/
 
 Read SECURITY.md and THREAT_MODEL.md before relying on the application's security claims.
 
-## Roadmap
+## v2.0 release readiness
 
-- Evaluate a larger independently reviewed passphrase word list.
-- Expand browser compatibility, accessibility, and security tests.
-- Add reviewed application screenshots.
-- Continue reviewing the heuristic analyzer and policy presets without presenting estimates as guarantees.
+- Evaluate a larger independently reviewed passphrase word list and document its provenance and license.
+- Complete manual browser and assistive-technology checks in addition to automated accessibility smoke tests.
+- Review the analyzer, policy presets, URL indicators, and guessing-cost assumptions for false positives and misleading claims.
+- Configure hosting-layer security headers where the static hosting platform permits them.
+- Complete dependency, build-artifact, and deployment reviews; record unresolved risks before release.
+- Add reviewed application screenshots and finalize release documentation.
+
+A persistent password vault is intentionally not included in this release scope. Storing credentials safely requires a separate threat model, key-management and recovery design, and independent security review; a quick local-storage implementation would create misleading security expectations.
 
 ## Contributing
 
