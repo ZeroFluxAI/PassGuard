@@ -112,7 +112,7 @@ The audit summary can be exported as a versioned JSON file. The export uses expl
 | HTML5 and CSS3 | Accessible interface and responsive styling |
 | JavaScript ES Modules | Application logic |
 | Web Crypto API | Secure random selection |
-| Vite | Development server and production build |
+| Vite | Development server, production build, and production CSP transformation |
 | Vitest | Unit and module testing |
 | Playwright | Browser-level testing |
 | ESLint | Static code analysis |
