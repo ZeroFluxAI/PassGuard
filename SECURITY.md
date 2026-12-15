@@ -56,7 +56,7 @@ Do not interpret a high score or a passing policy audit as proof that a password
 
 Diagnostics report availability or callability of selected browser APIs. They do not assess random-output entropy, inspect existing user storage, prove application-wide data flow, or detect all browser or device vulnerabilities. Conditions the module cannot verify non-invasively are labeled **Not verified**.
 
-## Reporting a vulnerability
+## Cryptography laboratory\n\nThe educational crypto lab uses Web Crypto for SHA-256/384/512 digests, PBKDF2 key derivation, and AES-256-GCM authenticated encryption. PBKDF2 uses a random salt of at least 16 bytes, SHA-256, a 256-bit derived key, and a bounded configurable iteration count (100,000–2,000,000; default 310,000). These parameters are a demonstration baseline, not a universal password-storage policy.\n\nAES-GCM uses a fresh 12-byte IV and a generated 256-bit key for each encryption operation. The UI displays the key so the user can perform the corresponding decryption exercise. Consequently, this is not a secure vault or protected file-encryption workflow. Do not enter real credentials or confidential data. Inputs and outputs exist in page memory until cleared or the page is closed; the application does not intentionally persist or transmit them.\n\n## Reporting a vulnerability
 
 Please do not publish exploitable details in a public issue. Use a private GitHub security advisory if enabled for the repository, or request a private contact route before sharing sensitive details.
 
