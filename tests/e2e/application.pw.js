@@ -190,6 +190,27 @@ test("breach lookup sends only a five-character SHA-1 prefix after consent", asy
   await expect(page.locator("#breach-password")).toHaveValue("");
   await expect(page.getByLabel(/I understand that a five-character SHA-1 hash prefix/)).not.toBeChecked();
 });
+test("comparison and policy simulator provide explicit input and result clearing", async ({ page }) => {
+  await page.goto("/");
+  const comparison = page.locator("#comparison-candidates");
+  await comparison.fill("synthetic-candidate-one-123!\nsynthetic-candidate-two-456!");
+  await page.getByRole("button", { name: "Compare candidates" }).click();
+  await expect(page.locator("#comparison-result .comparison-item")).toHaveCount(2);
+  await page.getByRole("button", { name: "Clear candidates" }).first().click();
+  await expect(comparison).toHaveValue("");
+  await expect(page.locator("#comparison-result")).toContainText("Comparison summaries will appear here.");
+  await expect(comparison).toBeFocused();
+
+  const simulator = page.locator("#policy-simulator-candidates");
+  await simulator.fill("synthetic-candidate-one-123!\nsynthetic-candidate-two-456!");
+  await page.getByRole("button", { name: "Simulate policy" }).click();
+  await expect(page.locator("#policy-simulator-result")).toContainText("candidates meet this policy");
+  await page.getByRole("button", { name: "Clear candidates" }).last().click();
+  await expect(simulator).toHaveValue("");
+  await expect(page.locator("#policy-simulator-result")).toContainText("Simulation summaries will appear here.");
+  await expect(simulator).toBeFocused();
+});
+
 test("diagnostics section labels available and unverifiable checks", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Security diagnostics" })).toBeVisible();
