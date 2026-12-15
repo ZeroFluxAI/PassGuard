@@ -23,7 +23,8 @@ All notable changes to PassGuard are documented here.
 
 ### Security
 - Added a restrictive document Content Security Policy and no-referrer metadata; production builds strip development-only loopback WebSocket allowances, while static-hosting header limitations are documented.
-- Expanded CI with an explicit high-severity dependency audit and production artifact checks for source maps and environment files.
+- Expanded CI with an explicit high-severity dependency audit, production artifact checks for source maps and environment files, and a verified GitHub Pages project-site build.
+- Added a gated GitHub Pages deployment workflow that runs unit, lint, dependency, and browser checks before publishing from `main`.
 - Pattern findings are heuristic warnings; they do not constitute entropy measurements or guarantees.
 
 ## [1.2.0] - 2026-12-14
