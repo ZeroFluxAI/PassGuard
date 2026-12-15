@@ -133,7 +133,7 @@ test("editable policy section reports individual rules without echoing input", a
 test("policy simulator compares compliance without echoing candidate values", async ({ page }) => {
   await page.goto("/");
   const candidates = ["SyntheticCandidate1!", "weak"];
-  await page.getByLabel("Test candidates (one per line)").fill(candidates.join("\\n"));
+  await page.getByLabel("Test candidates (one per line)").fill(candidates.join("\n"));
   await page.getByRole("button", { name: "Simulate policy" }).click();
   const result = page.locator("#policy-simulator-result");
   await expect(result).toContainText("1 of 2 candidates meet this policy");
