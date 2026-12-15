@@ -74,6 +74,22 @@ describe("password security audit composer", () => {
   });
 
 
+
+  it("serializes weak, non-compliant, and breached audit summaries safely", () => {
+    const result = buildPasswordSecurityAudit("password", policy, { breachStatus: "found" });
+    const exported = JSON.parse(serializePasswordSecurityAudit(result));
+    assert.equal(exported.breach.status, "found");
+    assert.ok(exported.policy.failures.length > 0);
+    assert.ok(exported.findings.some((item) => item.category === "breach"));
+  });
+
+  it("serializes an empty-input audit without exposing user input", () => {
+    const result = buildPasswordSecurityAudit("", policy);
+    const exported = JSON.parse(serializePasswordSecurityAudit(result));
+    assert.equal(exported.strength.length, 0);
+    assert.ok(exported.findings.some((item) => item.message === "Password cannot be empty."));
+  });
+
   it("rejects arbitrary nested text that could smuggle a password into an export", () => {
     const result = buildPasswordSecurityAudit("synthetic-Strong-Value-42!", policy);
     assert.throws(() => serializePasswordSecurityAudit({
