@@ -8,6 +8,12 @@ Generated values are shown in the current page and are not intentionally saved, 
 
 Browser extensions, password managers, operating-system input tools, clipboard managers, compromised browsers, and compromised devices are outside the application's control.
 
+## Local URL inspection
+
+The URL inspector parses only HTTP and HTTPS URLs with the browser URL parser. It does not fetch submitted URLs, follow redirects, resolve DNS, contact reputation services, or open links. Its result includes the parsed hostname and limited heuristic indicators, while omitting the path, query, fragment, and embedded credentials. URL input is processed in page memory and is not intentionally persisted or transmitted by this module.
+
+Indicators such as HTTP, punycode, IP-address hosts, many hostname labels, embedded user information, and selected non-standard ports are warning signals for user review, not proof of phishing. Attackers can use other techniques that this checklist does not detect. A result with no indicators is not a safety certification. Users should avoid pasting private URLs containing access tokens or personal information.
+
 ## Random generation
 
 Security-sensitive selection uses `crypto.getRandomValues()` and rejection sampling for bounded integers. Generation fails closed when secure randomness is unavailable or repeatedly fails.
