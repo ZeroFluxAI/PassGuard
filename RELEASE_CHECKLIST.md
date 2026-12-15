@@ -40,7 +40,7 @@ This checklist is for the final release review. Completing automated checks does
 
 - [ ] Confirm PR #3 has been reviewed and approved.
 - [ ] Obtain explicit approval before merging the pull request.
-- [ ] Update package metadata and changelog to the approved release version.
+- [ ] Confirm package metadata and changelog match the approved release version.
 - [ ] Confirm GitHub Pages deployment and production smoke tests.
 - [ ] Obtain explicit approval before creating and publishing the v2.0.0 release/tag.
 
