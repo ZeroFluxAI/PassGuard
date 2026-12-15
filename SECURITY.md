@@ -8,6 +8,10 @@ Generated values are shown in the current page and are not intentionally saved, 
 
 Browser extensions, password managers, operating-system input tools, clipboard managers, compromised browsers, and compromised devices are outside the application's control.
 
+## Guessing-cost simulator
+
+The guessing-cost simulator accepts only a length, character-pool size, and assumed guesses-per-second rate. It calculates a theoretical exhaustive-search space with integer arithmetic; it does not accept or process a password, execute guesses, contact another system, or test an account. Its estimates assume uniformly random strings and a simplified search order. Human-selected passwords, real password-hashing costs, service rate limits, lockouts, and attacker capabilities can differ substantially. The selectable rates are illustrative scenarios, not measured benchmarks.
+
 ## Local URL inspection
 
 The URL inspector parses only HTTP and HTTPS URLs with the browser URL parser. It does not fetch submitted URLs, follow redirects, resolve DNS, contact reputation services, or open links. Its result includes the parsed hostname and limited heuristic indicators, while omitting the path, query, fragment, and embedded credentials. URL input is processed in page memory and is not intentionally persisted or transmitted by this module.
