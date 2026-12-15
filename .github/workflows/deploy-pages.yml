@@ -33,6 +33,10 @@ jobs:
         run: npm test
       - name: Run ESLint
         run: npm run lint
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser tests
+        run: npm run test:e2e
       - name: Build project-site assets
         run: npm run build
         env:
