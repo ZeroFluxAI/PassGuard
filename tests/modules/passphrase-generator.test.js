@@ -19,6 +19,7 @@ describe("passphrase generator", () => {
     const parts = generated.split(options.separator);
     const valid = parts.length === 6 && parts.every((word) => PASSPHRASE_WORDS.includes(word));
     expect(PASSPHRASE_WORDS).toHaveLength(7776);
+    expect(PASSPHRASE_WORDS).toContain("felt-tip");
     expect(new Set(PASSPHRASE_WORDS).size).toBe(7776);
     expect(valid).toBe(true);
   });
@@ -51,6 +52,7 @@ describe("passphrase generator", () => {
     expect(() => generatePassphrase()).toThrow(TypeError);
     expect(() => generatePassphrase(null)).toThrow(TypeError);
     expect(() => generatePassphrase({ ...options, wordCount: 2 })).toThrow(TypeError);
+    expect(() => generatePassphrase({ ...options, wordCount: 5 })).toThrow(TypeError);
     expect(() => generatePassphrase({ ...options, wordCount: 11 })).toThrow(TypeError);
     expect(() => generatePassphrase({ ...options, wordCount: 3.5 })).toThrow(TypeError);
   });
