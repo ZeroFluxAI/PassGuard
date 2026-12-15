@@ -19,6 +19,7 @@ const PENALTY_REASONS = new Set([
   "Capitalized word followed by trailing digits"
 ]);
 const FIXED_FINDINGS = new Set([
+  "Password cannot be empty.",
   "This is a commonly used password that is easily guessed by automated attacks.",
   "This password uses predictable leetspeak substitutions of a common password.",
   "Repeating a single character provides virtually no security.",
