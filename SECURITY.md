@@ -2,7 +2,7 @@
 
 ## Document security policy
 
-The HTML document declares a Content Security Policy that restricts scripts to the same origin, disallows plugin objects, limits form actions and base URLs, and permits outbound connections only to the same origin, the Pwned Passwords endpoint, and WebSocket schemes used by development tooling. Inline styles are permitted for the current Vite/theme implementation. A no-referrer policy is also declared. Because this project is hosted as a static site, response headers that cannot be set through HTML metadata (including frame-ancestors and several defense-in-depth headers) must be configured at the hosting layer if the deployment platform supports them. Browser extensions and user-installed software remain outside the application's control.
+The HTML document declares a Content Security Policy that restricts scripts to the same origin, disallows plugin objects, limits form actions and base URLs, and permits outbound connections only to the same origin, the Pwned Passwords endpoint, and WebSocket connections to localhost/loopback hosts for development tooling. Inline styles are permitted for the current Vite/theme implementation. A no-referrer policy is also declared. Because this project is hosted as a static site, response headers that cannot be set through HTML metadata (including frame-ancestors and several defense-in-depth headers) must be configured at the hosting layer if the deployment platform supports them. Browser extensions and user-installed software remain outside the application's control.
 
 ## Processing scope
 
