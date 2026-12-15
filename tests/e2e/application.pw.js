@@ -394,3 +394,23 @@ test("URL inspector distinguishes no obvious indicators from a safety guarantee"
   await expect(page.locator("#url-inspector-result")).toContainText("No indicators in this limited local checklist");
   await expect(page.locator("#url-inspector")).toContainText("not a reputation service");
 });
+
+
+test("guessing-cost simulator calculates a theoretical scenario without password input", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#guessing-lab-length").fill("2");
+  await page.locator("#guessing-lab-pool").selectOption("26");
+  await page.locator("#guessing-lab-rate").selectOption("1000");
+  await page.getByRole("button", { name: "Calculate theoretical search space" }).click();
+  await expect(page.locator("#guessing-lab-result")).toContainText("676");
+  await expect(page.locator("#guessing-lab-result")).toContainText("9.4 bits");
+  await expect(page.locator("#guessing-lab-result")).toContainText("less than 1 second");
+  await expect(page.locator("#guessing-lab")).toContainText("never attempts password guesses");
+});
+
+test("guessing-cost simulator rejects invalid lengths accessibly", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#guessing-lab-length").fill("0");
+  await page.getByRole("button", { name: "Calculate theoretical search space" }).click();
+  await expect(page.locator("#guessing-lab-result")).toContainText("Length must be a whole number from 1 to 128");
+});
