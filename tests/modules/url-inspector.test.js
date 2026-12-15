@@ -40,7 +40,7 @@ describe("inspectUrl", () => {
     expect(result.indicators).toHaveLength(0);
   });
 
-  it.each(["", "   ", "example.com", "javascript:alert(1)", "ftp://example.com", "https://example.com/\u0000"])(
+  it.each(["", "   ", "example.com", "http:example.com", "javascript:alert(1)", "ftp://example.com", "https://example.com/\u0000"])(
     "rejects unsupported or malformed input: %s",
     (value) => expect(() => inspectUrl(value)).toThrow()
   );
