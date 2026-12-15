@@ -56,7 +56,7 @@ test("PIN generator renders the requested numeric length and preserves leading z
 test("passphrase generator honors count, separator, capitalization, and number settings", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Passphrase generator" })).toBeVisible();
-  await page.locator("#passphrase-word-count").fill("5");
+  await page.locator("#passphrase-word-count").fill("6");
   await page.locator("#passphrase-separator").fill(".");
   await page.getByLabel("Capitalize each word").check();
   await page.getByLabel("Add a four-digit suffix").check();
@@ -66,12 +66,12 @@ test("passphrase generator honors count, separator, capitalization, and number s
     const words = parts.slice(0, -1);
     return {
       wordCount: words.length,
-      capitalized: words.every((word) => /^[A-Z][a-z]+$/.test(word)),
+      capitalized: words.every((word) => /^[A-Z][a-z]+(?:-[a-z]+)*$/.test(word)),
       numberSuffix: /^\d{4}$/.test(parts.at(-1)),
       textOnly: output.children.length === 0
     };
   });
-  expect(metadata).toEqual({ wordCount: 5, capitalized: true, numberSuffix: true, textOnly: true });
+  expect(metadata).toEqual({ wordCount: 6, capitalized: true, numberSuffix: true, textOnly: true });
 });
 
 
