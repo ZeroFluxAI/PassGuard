@@ -62,6 +62,8 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 - Blank lines are ignored. Candidate text remains in the textarea until explicitly cleared or the page is left; use synthetic examples, not real account passwords.
 
 ### Personal password security audit
+
+The audit summary can be exported as a versioned JSON file. The export is built from an explicit allowlist of report fields and excludes the submitted password and unexpected properties.
 - Combines the local heuristic strength analyzer and currently configured policy into one summary-only report.
 - Shows strength score/category, Unicode code-point length, policy pass count, findings, and next-step recommendations.
 - Clears the audit password input after report generation and never returns the submitted value from the report module.
