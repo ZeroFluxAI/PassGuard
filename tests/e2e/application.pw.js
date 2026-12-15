@@ -159,7 +159,7 @@ test("breach lookup sends only a five-character SHA-1 prefix after consent", asy
     }
     observedUrl = route.request().url();
     observedPadding = route.request().headers()["add-padding"];
-    await route.fulfill({ status: 200, contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: suffix + ":42\\n" });
+    await route.fulfill({ status: 200, contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: suffix + ":42\n" });
   });
   await page.goto("/");
   await page.getByLabel("Test password").fill("password");
