@@ -20,6 +20,7 @@ All notable changes to PassGuard are documented here.
 - Unit coverage for the new pattern inspection module.
 
 ### Security
+- Added a restrictive document Content Security Policy and no-referrer metadata, while documenting static-hosting header limitations.
 - Pattern findings are heuristic warnings; they do not constitute entropy measurements or guarantees.
 
 ## [1.2.0] - 2026-12-14
