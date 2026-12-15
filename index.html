@@ -245,7 +245,7 @@
         <form id="url-inspector-form" class="tool-form">
           <label for="url-inspector-input">URL to inspect</label>
           <input id="url-inspector-input" name="url" type="text" maxlength="2048" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/path" required>
-          <p class="field-help">Do not paste private links containing access tokens or personal information. The report omits the path, query, fragment, and embedded credentials.</p>
+          <p class="field-help">Do not paste private links containing access tokens or personal information. The input is cleared after each attempt; the report omits the path, query, fragment, and embedded credentials.</p>
           <button class="button button-primary" type="submit">Inspect URL locally</button>
         </form>
         <div id="url-inspector-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No URL has been inspected.</p></div>
