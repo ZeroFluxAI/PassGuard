@@ -148,7 +148,7 @@ PassGuard/
 └── LICENSE
 ~~~
 
-## Security and privacy
+## Cryptography laboratory\n\n- SHA-256, SHA-384, and SHA-512 text digests run with the browser Web Crypto API.\n- PBKDF2 derives a 256-bit key using a random salt and a configurable iteration count bounded by the interface.\n- AES-256-GCM encrypts and decrypts educational sample text with a fresh random key and 96-bit IV.\n- The cryptography lab is educational only. Do not enter real secrets; AES demo keys are displayed in the page and are not protected storage.\n\n## Security and privacy
 
 - Password and passphrase generation use crypto.getRandomValues(); generation fails closed if secure randomness is unavailable.
 - Password processing is implemented locally in browser modules.
