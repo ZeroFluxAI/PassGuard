@@ -217,7 +217,16 @@ export function analyzePassword(password) {
         'Enter a password to analyze its strength.',
         'Use at least 12 to 16 code points for a strong password.'
       ],
-      warnings: ['Password cannot be empty.']
+      warnings: ['Password cannot be empty.'],
+      scoreBreakdown: {
+        lengthPoints: 0,
+        characterClassPoints: 0,
+        lengthBonusPoints: 0,
+        penalties: [],
+        subtotal: 0,
+        cap: null,
+        finalScore: 0
+      }
     };
   }
 
@@ -274,69 +283,66 @@ export function analyzePassword(password) {
     warnings.push('Password is under 8 code points, which is vulnerable to brute-force attacks.');
   }
 
-  // Calculate base score
-  let score = 0;
-
-  // Length points
+  // Keep the score explainable: report every heuristic contribution separately.
+  let lengthPoints = 0;
   if (length < 6) {
-    score += 5;
+    lengthPoints = 5;
   } else if (length < 8) {
-    score += 12;
+    lengthPoints = 12;
   } else if (length < 12) {
-    score += 28;
+    lengthPoints = 28;
   } else if (length < 16) {
-    score += 45;
+    lengthPoints = 45;
   } else if (length < 20) {
-    score += 60;
+    lengthPoints = 60;
   } else {
-    score += 72;
+    lengthPoints = 72;
   }
 
-  // Character diversity points
-  if (classCount === 1) {
-    score += 5;
-  } else if (classCount === 2) {
-    score += 15;
-  } else if (classCount === 3) {
-    score += 25;
-  } else if (classCount === 4) {
-    score += 35;
-  }
+  const characterClassPoints = [0, 5, 15, 25, 35][classCount];
+  let lengthBonusPoints = 0;
+  if (length >= 16) lengthBonusPoints += 5;
+  if (length >= 20) lengthBonusPoints += 5;
 
-  // Length bonuses for exceptional length
-  if (length >= 16) score += 5;
-  if (length >= 20) score += 5;
-
-  // Deductions and penalties
+  const penalties = [];
   if (consecutiveRuns.length > 0) {
-    score -= Math.min(30, consecutiveRuns.length * 15);
+    penalties.push({ reason: 'Repeated character clusters', points: Math.min(30, consecutiveRuns.length * 15) });
   }
   if (sequentialCount > 0) {
-    score -= Math.min(25, sequentialCount * 10);
+    penalties.push({ reason: 'Sequential or keyboard patterns', points: Math.min(25, sequentialCount * 10) });
   }
   if (isAllNumbers || (isAllLetters && length < 12)) {
-    score -= 15;
+    penalties.push({ reason: 'Only one basic character type', points: 15 });
   }
-
-  // Predictable template: Capitalized word + digits at end (e.g., 'Password12')
   if (/^[A-Z][a-z]+[0-9]+$/.test(password)) {
-    score -= 10;
+    penalties.push({ reason: 'Capitalized word followed by trailing digits', points: 10 });
     warnings.push('Follows a predictable pattern (capitalized word followed by trailing digits).');
   }
 
-  // Hard caps for severe vulnerabilities
+  const subtotal = lengthPoints + characterClassPoints + lengthBonusPoints
+    - penalties.reduce((total, penalty) => total + penalty.points, 0);
+
+  let cap = null;
   if (isExactCommon || isSingleCharRepeated) {
-    score = Math.min(score, 5);
+    cap = 5;
   } else if (isNormalizedCommon) {
-    score = Math.min(score, 15);
+    cap = 15;
   } else if (length < 8) {
-    score = Math.min(score, 25);
+    cap = 25;
   } else if (length < 12) {
-    score = Math.min(score, 55);
+    cap = 55;
   }
 
-  // Clamp score strictly between 0 and 100
-  score = Math.max(0, Math.min(100, Math.round(score)));
+  score = Math.max(0, Math.min(100, Math.round(cap === null ? subtotal : Math.min(subtotal, cap))));
+  const scoreBreakdown = {
+    lengthPoints,
+    characterClassPoints,
+    lengthBonusPoints,
+    penalties,
+    subtotal,
+    cap,
+    finalScore: score
+  };
   const strength = getStrengthCategory(score);
 
   // Construct actionable feedback
@@ -370,6 +376,7 @@ export function analyzePassword(password) {
     length,
     characterClasses,
     feedback,
-    warnings
+    warnings,
+    scoreBreakdown
   };
 }
