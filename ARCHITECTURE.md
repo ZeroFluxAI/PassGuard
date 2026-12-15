@@ -20,6 +20,7 @@ PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaS
 - passphrase-generator.js: configurable passphrase generation without repeated words.
 - passphrase-word-list.js: bundled local word list (256 entries).
 - password-analyzer.js: local heuristic strength analysis and integration of additional structural checks.
+- password-candidate-comparison.js: ranks 2-5 candidate summaries without returning candidate values.
 - password-patterns.js: focused detection of keyboard-row runs, date-like sequences, and repeated multi-character blocks.
 - policy-auditor.js: password policy evaluation.
 - secure-random.js: secure random selection utilities.
@@ -40,6 +41,7 @@ PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaS
 - Use safe DOM APIs and textContent for user-derived text.
 - Clipboard access is explicit and user initiated; copied values are then subject to operating-system clipboard behavior.
 - Keep heuristic strength analysis separate from policy compliance.
+- Candidate comparison returns summary metadata only; it does not include the submitted candidate strings.
 
 ## Build and verification
 
