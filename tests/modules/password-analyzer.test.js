@@ -165,6 +165,41 @@ describe('Password Analyzer Module', () => {
       assert.equal(result.warnings.length, 0);
     });
 
+    it('returns an explainable score breakdown whose final score matches the result', () => {
+      const result = analyzePassword('kP9#mX2$vL8!qZ4@wR7*');
+      const breakdown = result.scoreBreakdown;
+      assert.equal(breakdown.finalScore, result.score);
+      const deductions = breakdown.penalties.reduce((total, item) => total + item.points, 0);
+      assert.equal(
+        breakdown.subtotal,
+        breakdown.lengthPoints + breakdown.characterClassPoints + breakdown.lengthBonusPoints - deductions
+      );
+      assert.equal(breakdown.cap, null);
+      assert.ok(breakdown.lengthPoints > 0);
+      assert.ok(breakdown.characterClassPoints > 0);
+      assert.deepEqual(breakdown.penalties, []);
+    });
+
+    it('explains penalties and hard caps for a predictable password', () => {
+      const result = analyzePassword('Password456');
+      assert.equal(result.scoreBreakdown.cap, 15);
+      assert.equal(result.scoreBreakdown.finalScore, result.score);
+      assert.ok(result.scoreBreakdown.penalties.some((item) => item.reason.includes('trailing digits')));
+    });
+
+    it('returns a zeroed breakdown for an empty password', () => {
+      const result = analyzePassword('');
+      assert.deepEqual(result.scoreBreakdown, {
+        lengthPoints: 0,
+        characterClassPoints: 0,
+        lengthBonusPoints: 0,
+        penalties: [],
+        subtotal: 0,
+        cap: null,
+        finalScore: 0
+      });
+    });
+
     it('provides constructive feedback and advice', () => {
       const weak = analyzePassword('short');
       assert.ok(weak.feedback.length > 0);

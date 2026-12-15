@@ -1,7 +1,7 @@
 {
   "name": "passguard",
-  "version": "1.2.0",
-  "description": "Browser-based password security laboratory with secure password and passphrase generation, heuristic analysis, policy auditing, and browser diagnostics.",
+  "version": "2.0.0",
+  "description": "Browser-based cybersecurity laboratory for password generation and analysis, breach awareness, cryptography education, URL inspection, and security learning.",
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
@@ -19,7 +19,12 @@
     "web-crypto",
     "cybersecurity",
     "privacy",
-    "vite"
+    "vite",
+    "phishing-awareness",
+    "url-inspection",
+    "cryptography-lab",
+    "security-learning",
+    "password-audit"
   ],
   "author": "ZeroFluxAI",
   "license": "ISC",

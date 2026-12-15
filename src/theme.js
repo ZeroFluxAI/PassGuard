@@ -3,20 +3,30 @@ import "./styles/theme.css";
 const root = document.documentElement;
 const header = document.querySelector(".site-header");
 const privacyIndicator = document.querySelector(".privacy-indicator");
+let actions = header?.querySelector(".header-actions") ?? null;
 
-if (header && privacyIndicator) {
-  const actions = document.createElement("div");
+if (header && !actions) {
+  actions = document.createElement("div");
   actions.className = "header-actions";
-  privacyIndicator.parentNode.insertBefore(actions, privacyIndicator);
-  actions.append(privacyIndicator);
+  header.append(actions);
+}
+if (actions && privacyIndicator && !actions.contains(privacyIndicator)) {
+  actions.prepend(privacyIndicator);
+}
 
-  const toggle = document.createElement("button");
-  toggle.className = "button button-secondary theme-toggle";
+let toggle = document.querySelector("#theme-toggle");
+if (!toggle && actions) {
+  toggle = document.createElement("button");
+  toggle.id = "theme-toggle";
   toggle.type = "button";
-  toggle.textContent = "Use light theme";
+  actions.append(toggle);
+}
+if (toggle) {
+  toggle.classList.add("button", "button-secondary", "theme-toggle");
+  toggle.type = "button";
   toggle.setAttribute("aria-pressed", "false");
   toggle.setAttribute("aria-label", "Switch to light theme");
-  actions.append(toggle);
+  toggle.textContent = "Use light theme";
 
   toggle.addEventListener("click", () => {
     const light = root.dataset.theme !== "light";

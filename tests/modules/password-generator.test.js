@@ -46,6 +46,31 @@ describe("password generator", () => {
     expect(/[Il1O0|]/.test(generated)).toBe(false);
   });
 
+  it("excludes user-selected characters from every enabled class", () => {
+    useDeterministicCrypto();
+    const generated = generatePassword({ ...options, excludeCharacters: "aA0!" });
+    expect(/[aA0!]/.test(generated)).toBe(false);
+    expect([...generated]).toHaveLength(options.length);
+  });
+
+  it("combines ambiguous and custom exclusions", () => {
+    useDeterministicCrypto();
+    const generated = generatePassword({ ...options, excludeAmbiguous: true, excludeCharacters: "abcXYZ" });
+    expect(/[Il1O0|abcXYZ]/.test(generated)).toBe(false);
+  });
+
+  it("rejects exclusions that empty a selected character class", () => {
+    expect(() => generatePassword({
+      ...options, uppercase: false, lowercase: false, numbers: true, symbols: false,
+      excludeCharacters: "0123456789"
+    })).toThrow("Your exclusions remove every character from a selected class.");
+  });
+
+  it("rejects malformed or excessively long exclusion input", () => {
+    expect(() => generatePassword({ ...options, excludeCharacters: 123 })).toThrow(TypeError);
+    expect(() => generatePassword({ ...options, excludeCharacters: "x".repeat(65) })).toThrow(TypeError);
+  });
+
   it("uses crypto.getRandomValues and does not call Math.random", () => {
     const getRandomValues = useDeterministicCrypto();
     const mathRandom = vi.spyOn(Math, "random").mockImplementation(() => { throw new Error("forbidden"); });

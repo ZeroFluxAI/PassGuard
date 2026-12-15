@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { analyzePassword } from '../../src/modules/password-analyzer.js';
 import { auditPasswordPolicy } from '../../src/modules/policy-auditor.js';
 import { runSecurityDiagnostics } from '../../src/modules/security-diagnostics.js';
+import { inspectUrl } from '../../src/modules/url-inspector.js';
+import { estimateGuessingCost } from '../../src/modules/guessing-cost-simulator.js';
+import { gradeSecurityQuiz, SECURITY_QUIZ_QUESTIONS } from '../../src/modules/security-learning.js';
 
 const fixturePassword = 'fixture-only-input-42!';
 const fixturePolicy = {
@@ -17,6 +20,9 @@ function exerciseModules() {
   analyzePassword(fixturePassword);
   auditPasswordPolicy(fixturePassword, fixturePolicy);
   runSecurityDiagnostics();
+  inspectUrl('https://example.com/synthetic?token=not-a-secret');
+  estimateGuessingCost({ length: 12, characterPoolSize: 94, guessesPerSecond: 1000000 });
+  gradeSecurityQuiz(SECURITY_QUIZ_QUESTIONS.map((question) => question.correctIndex));
 }
 
 describe('PassGuard security and privacy module checks', () => {

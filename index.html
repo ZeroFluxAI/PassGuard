@@ -5,19 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="PassGuard is a browser-based password security laboratory for local password generation, passphrase generation, heuristic analysis, policy auditing, and browser diagnostics.">
-  <title>PassGuard - Password Security Laboratory</title>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com ws://localhost:* ws://127.0.0.1:* wss://localhost:* wss://127.0.0.1:*">
+  <meta name="description" content="PassGuard is a browser-based cybersecurity laboratory for password generation and analysis, breach awareness, cryptography education, local URL inspection, and security learning.">
+  <title>PassGuard - Cybersecurity Laboratory</title>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to tools</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="PassGuard home">PassGuard</a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a href="#password-generator">Password</a>
-      <a href="#passphrase-generator">Passphrase</a>
-      <a href="#analysis">Analyze</a>
-      <a href="#policy">Policy audit</a>
-      <a href="#diagnostics">Diagnostics</a>
+      <details class="nav-group">
+        <summary>Credential Studio</summary>
+        <div class="nav-menu">
+          <a href="#password-generator">Password generator</a>
+          <a href="#passphrase-generator">Passphrase generator</a>
+          <a href="#pin-generator">PIN generator</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>Password Intelligence</summary>
+        <div class="nav-menu">
+          <a href="#analysis">Password analyzer</a>
+          <a href="#comparison">Candidate comparison</a>
+          <a href="#policy">Policy audit & simulator</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>Security Center</summary>
+        <div class="nav-menu">
+          <a href="#security-audit">Personal security audit</a>
+          <a href="#breach-check">Breach intelligence</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>Cybersecurity Lab</summary>
+        <div class="nav-menu">
+          <a href="#guessing-lab">Guessing-cost simulator</a>
+          <a href="#url-inspector">URL inspector</a>
+          <a href="#crypto-lab">Cryptography lab</a>
+        </div>
+      </details>
+      <details class="nav-group">
+        <summary>Learning & System</summary>
+        <div class="nav-menu">
+          <a href="#learning-center">Learning center</a>
+          <a href="#diagnostics">Browser diagnostics</a>
+        </div>
+      </details>
     </nav>
     <div class="header-actions">
       <span class="privacy-indicator">In-browser tools</span>
@@ -27,13 +62,22 @@
 
   <main id="main-content" class="main-content">
     <section id="top" class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">PASSWORD SECURITY LABORATORY</p>
-      <h1 id="page-title">Understand the strength of a password.</h1>
-      <p class="intro">Generate a password or passphrase, review strength, audit a policy, and inspect browser capabilities. Generated values appear only in their result area; analysis and audit results do not repeat the entered value.</p>
+      <p class="eyebrow">BROWSER-BASED CYBERSECURITY LABORATORY</p>
+      <h1 id="page-title">Explore password security and safer authentication.</h1>
+      <p class="intro">Generate and analyze credentials, review breach exposure, explore cryptography, inspect suspicious links, and practice safer authentication. Most tools run locally; the optional breach lookup requires explicit consent.</p>
       <p class="privacy-note">Password length is counted in Unicode code points. Combining marks count separately from their base characters. Strength results are heuristic guidance, not an entropy measurement.</p>
     </section>
 
+    <nav class="dashboard-shortcuts" aria-label="Quick access to PassGuard workspaces">
+      <a class="dashboard-link" href="#password-generator"><span class="dashboard-kicker">01 · CREATE</span><strong>Credential Studio</strong><span>Generate passwords, passphrases, PINs and batches.</span></a>
+      <a class="dashboard-link" href="#analysis"><span class="dashboard-kicker">02 · INTELLIGENCE</span><strong>Password Intelligence</strong><span>Analyze, compare and validate password policies.</span></a>
+      <a class="dashboard-link" href="#security-audit"><span class="dashboard-kicker">03 · PROTECT</span><strong>Security Center</strong><span>Run local audits and optional breach checks.</span></a>
+      <a class="dashboard-link" href="#guessing-lab"><span class="dashboard-kicker">04 · EXPLORE</span><strong>Cybersecurity Lab</strong><span>Cryptography, URL inspection and guessing models.</span></a>
+      <a class="dashboard-link" href="#learning-center"><span class="dashboard-kicker">05 · LEARN</span><strong>Learning & Diagnostics</strong><span>Security lessons, quizzes and browser checks.</span></a>
+    </nav>
+
     <div class="tool-grid">
+      <div class="workspace-section-heading"><span>01</span><div><p class="eyebrow">CREATE & MANAGE</p><h2>Credential Studio</h2><p>Generate strong credentials for testing and safer authentication.</p></div></div>
       <section class="tool-card" id="password-generator" aria-labelledby="password-generator-title">
         <div class="section-heading">
           <span class="step-number" aria-hidden="true">01</span>
@@ -50,9 +94,22 @@
             <label class="checkbox-line"><input name="symbols" type="checkbox" checked> Symbols</label>
             <label class="checkbox-line"><input name="excludeAmbiguous" type="checkbox"> Exclude I, l, 1, O, 0, and |</label>
           </div></fieldset>
+          <label for="exclude-characters">Additional characters to exclude (optional)</label>
+          <input id="exclude-characters" name="excludeCharacters" type="text" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="exclude-characters-help">
+          <p id="exclude-characters-help" class="field-help">Enter up to 64 characters. Every matching character will be removed from the selected pools. If an entire selected class is excluded, generation is stopped.</p>
           <button class="button button-primary" type="submit">Generate password</button>
         </form>
         <div id="password-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A generated password will appear here.</p></div>
+        <div class="batch-generator">
+          <h3>Bulk password generation</h3>
+          <p class="field-help">Generate up to 10 distinct passwords using the settings above. Duplicate candidates are discarded and regenerated.</p>
+          <form id="password-batch-form" class="tool-form">
+            <label for="password-batch-count">Number of passwords (1-10)</label>
+            <input id="password-batch-count" name="count" type="number" min="1" max="10" step="1" value="5" inputmode="numeric">
+            <button class="button button-secondary" type="submit">Generate password batch</button>
+          </form>
+          <div id="password-batch-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A password batch will appear here.</p></div>
+        </div>
       </section>
 
       <section class="tool-card" id="passphrase-generator" aria-labelledby="passphrase-generator-title">
@@ -60,11 +117,12 @@
           <span class="step-number" aria-hidden="true">02</span>
           <div><p class="eyebrow">WORD-BASED GENERATION</p><h2 id="passphrase-generator-title">Passphrase generator</h2></div>
         </div>
-        <p class="section-description">Choose how many distinct bundled words to combine and how to format the phrase.</p>
+        <p class="section-description">Choose 6-10 distinct words from the EFF long wordlist. EFF recommends at least six words for this list.</p>
+        <p class="field-help">Wordlist attribution: Electronic Frontier Foundation and Joseph Bonneau, CC BY 3.0 US. <a href="https://www.eff.org/dice" target="_blank" rel="noopener noreferrer">View EFF source and guidance</a>.</p>
         <form id="passphrase-generator-form" class="tool-form">
           <div class="number-fields">
-            <label for="passphrase-word-count">Word count (3-10)<input id="passphrase-word-count" name="wordCount" type="number" min="3" max="10" step="1" value="8" inputmode="numeric"></label>
-            <label for="passphrase-separator">Separator (1-8 code points)<input id="passphrase-separator" name="separator" type="text" value="-" autocomplete="off" spellcheck="false"></label>
+            <label for="passphrase-word-count">Word count (6-10)<input id="passphrase-word-count" name="wordCount" type="number" min="6" max="10" step="1" value="8" inputmode="numeric"></label>
+            <label for="passphrase-separator">Separator (1-8 code points)<input id="passphrase-separator" name="separator" type="text" value="." autocomplete="off" spellcheck="false"></label>
           </div>
           <fieldset class="policy-fields"><legend>Optional formatting</legend><div class="checkbox-grid">
             <label class="checkbox-line"><input name="capitalize" type="checkbox"> Capitalize each word</label>
@@ -75,8 +133,24 @@
         <div id="passphrase-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A generated passphrase will appear here.</p></div>
       </section>
 
+      <section class="tool-card" id="pin-generator" aria-labelledby="pin-generator-title">
+        <div class="section-heading">
+          <span class="step-number" aria-hidden="true">03</span>
+          <div><p class="eyebrow">NUMERIC GENERATION</p><h2 id="pin-generator-title">PIN generator</h2></div>
+        </div>
+        <p class="section-description">Generate a numeric PIN using browser cryptography. Leading zeroes are preserved.</p>
+        <form id="pin-generator-form" class="tool-form">
+          <label for="pin-length">PIN length (4-12 digits)</label>
+          <input id="pin-length" name="length" type="number" min="4" max="12" step="1" value="6" inputmode="numeric">
+          <button class="button button-primary" type="submit">Generate PIN</button>
+        </form>
+        <div id="pin-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A generated PIN will appear here.</p></div>
+        <p class="field-help">A short numeric PIN has a smaller search space than a long password. Use it only where the service supports and protects PIN authentication.</p>
+      </section>
+
+      <div class="workspace-section-heading"><span>02</span><div><p class="eyebrow">ASSESS & IMPROVE</p><h2>Password Intelligence</h2><p>Understand password patterns, compare candidates and test policy requirements.</p></div></div>
       <section class="tool-card" id="analysis" aria-labelledby="analysis-title">
-        <div class="section-heading"><span class="step-number" aria-hidden="true">03</span><div><p class="eyebrow">STRENGTH REVIEW</p><h2 id="analysis-title">Password analysis</h2></div></div>
+        <div class="section-heading"><span class="step-number" aria-hidden="true">04</span><div><p class="eyebrow">STRENGTH REVIEW</p><h2 id="analysis-title">Password analysis</h2></div></div>
         <p class="section-description">Get a local heuristic review of length, character types, common patterns, and repetition.</p>
         <form id="analysis-form" class="tool-form">
           <label for="analysis-password">Password to analyze</label>
@@ -86,8 +160,24 @@
         <div id="analysis-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Analysis results will appear here.</p></div>
       </section>
 
+      <section class="tool-card" id="comparison" aria-labelledby="comparison-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">05</span><div><p class="eyebrow">SIDE-BY-SIDE REVIEW</p><h2 id="comparison-title">Password candidate comparison</h2></div></div>
+        <p class="section-description">Compare 2-5 candidate passwords locally. Enter one candidate per line. Results show labels and heuristic summaries only; they never repeat the values.</p>
+        <form id="comparison-form" class="tool-form">
+          <label for="comparison-candidates">Password candidates (one per line)</label>
+          <textarea id="comparison-candidates" name="candidates" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="comparison-help"></textarea>
+          <p id="comparison-help" class="field-help">Use only test candidates, not passwords currently protecting real accounts. The text stays in this page; clear it when finished.</p>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Compare candidates</button>
+            <button class="button button-secondary" id="clear-comparison" type="button">Clear candidates</button>
+          </div>
+        </form>
+        <div id="comparison-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Comparison summaries will appear here.</p></div>
+        <p class="result-caveat">Scores are heuristic estimates, not entropy measurements or guarantees. A higher score does not prove a password has never been exposed or is safe to reuse.</p>
+      </section>
+
       <section class="tool-card" id="policy" aria-labelledby="policy-title">
-        <div class="section-heading"><span class="step-number" aria-hidden="true">04</span><div><p class="eyebrow">RULE CHECK</p><h2 id="policy-title">Password policy audit</h2></div></div>
+        <div class="section-heading"><span class="step-number" aria-hidden="true">06</span><div><p class="eyebrow">RULE CHECK</p><h2 id="policy-title">Password policy audit</h2></div></div>
         <p class="section-description">Set the requirements you want to check. Policy compliance is separate from password strength.</p>
         <form id="policy-form" class="tool-form">
           <label for="policy-password">Password to audit</label>
@@ -107,10 +197,182 @@
           <button class="button button-primary" type="submit">Audit against policy</button>
         </form>
         <div id="policy-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Policy results will appear here.</p></div>
+        <div class="section-heading policy-simulator-heading"><div><p class="eyebrow">COMPARE POLICY FIT</p><h3 id="policy-simulator-title">Policy simulator</h3></div></div>
+        <p class="section-description">Compare 2-5 test candidates against the same rules above. Enter one candidate per line; blank lines are ignored. Use synthetic examples, not passwords protecting real accounts.</p>
+        <form id="policy-simulator-form" class="tool-form" aria-labelledby="policy-simulator-title">
+          <label for="policy-simulator-candidates">Test candidates (one per line)</label>
+          <textarea id="policy-simulator-candidates" name="candidates" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ExampleCandidate1!&#10;another-example2#"></textarea>
+          <div class="form-actions">
+            <button class="button button-secondary" type="submit">Simulate policy</button>
+            <button class="button button-secondary" id="clear-policy-simulator" type="button">Clear candidates</button>
+          </div>
+        </form>
+        <div id="policy-simulator-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Simulation summaries will appear here.</p></div>
       </section>
 
+
+      <div class="workspace-section-heading"><span>03</span><div><p class="eyebrow">MONITOR & PROTECT</p><h2>Security Center</h2><p>Review local security findings and optionally check known breach exposure.</p></div></div>
+      <section class="tool-card" id="security-audit" aria-labelledby="security-audit-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">07</span><div><p class="eyebrow">PERSONAL SECURITY REVIEW</p><h2 id="security-audit-title">Password security audit</h2></div></div>
+        <p class="section-description">Create one summary from local strength analysis and the policy settings above. This report does not perform an online breach lookup.</p>
+        <form id="security-audit-form" class="tool-form">
+          <label for="security-audit-password">Test password for local audit</label>
+          <input id="security-audit-password" name="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <p class="field-help">Use a synthetic test value, not a password protecting an account. The input is cleared after the report is generated.</p>
+          <button class="button button-primary" type="submit">Generate security audit</button>
+        </form>
+        <div class="form-actions audit-export-actions">
+          <button class="button button-secondary" id="export-security-audit" type="button" hidden>Export password-free JSON report</button>
+          <button class="button button-secondary" id="print-security-audit" type="button" hidden>Print / save as PDF</button>
+        </div>
+        <div id="security-audit-result" class="result-panel audit-report" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Your combined audit summary will appear here.</p></div>
+      </section>
+
+      <section class="tool-card" id="breach-check" aria-labelledby="breach-check-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">08</span><div><p class="eyebrow">OPTIONAL ONLINE LOOKUP</p><h2 id="breach-check-title">Known breach check</h2></div></div>
+        <p class="section-description">Optionally check a test password against the Have I Been Pwned Pwned Passwords corpus. Your browser hashes it locally with SHA-1 and sends only the first five hexadecimal hash characters; the full-hash comparison happens locally.</p>
+        <p class="field-help">This is an external request to Have I Been Pwned. The five-character hash prefix still leaves some information exposed, so this is k-anonymity protection, not zero disclosure. The lookup runs only after you explicitly consent and submit; it is never performed while typing.</p>
+        <form id="breach-check-form" class="tool-form">
+          <label for="breach-password">Test password</label>
+          <input id="breach-password" name="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <label class="checkbox-line"><input id="breach-consent" name="consent" type="checkbox" required> I understand that a five-character SHA-1 hash prefix will be sent to Have I Been Pwned for this lookup.</label>
+          <button class="button button-secondary" type="submit">Check known breach data</button>
+        </form>
+        <div id="breach-check-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No online check has been performed.</p></div>
+      </section>
+
+
+      <div class="workspace-section-heading"><span>04</span><div><p class="eyebrow">PRACTICAL CYBERSECURITY</p><h2>Cybersecurity Lab</h2><p>Explore cryptography, URL indicators and theoretical guessing costs.</p></div></div>
+      <section class="tool-card" id="guessing-lab" aria-labelledby="guessing-lab-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">09</span><div><p class="eyebrow">ATTACK RESISTANCE EDUCATION</p><h2 id="guessing-lab-title">Guessing-cost simulator</h2></div></div>
+        <p class="section-description">Explore how length, character-pool size, and an assumed guessing rate affect a theoretical exhaustive search. This tool calculates mathematics only; it never attempts password guesses.</p>
+        <form id="guessing-lab-form" class="tool-form">
+          <label for="guessing-lab-length">Example password length (1-128)</label>
+          <input id="guessing-lab-length" name="length" type="number" min="1" max="128" step="1" value="16" required>
+          <label for="guessing-lab-pool">Character pool scenario</label>
+          <select id="guessing-lab-pool" name="characterPoolSize">
+            <option value="26">Lowercase letters (26)</option>
+            <option value="52">Uppercase and lowercase letters (52)</option>
+            <option value="62">Letters and numbers (62)</option>
+            <option value="94" selected>Letters, numbers, and common symbols (94)</option>
+          </select>
+          <label for="guessing-lab-rate">Assumed guesses per second</label>
+          <select id="guessing-lab-rate" name="guessesPerSecond">
+            <option value="1000">1,000 (illustrative slow scenario)</option>
+            <option value="1000000">1 million (illustrative scenario)</option>
+            <option value="1000000000" selected>1 billion (illustrative fast scenario)</option>
+            <option value="1000000000000">1 trillion (illustrative extreme scenario)</option>
+          </select>
+          <button class="button button-primary" type="submit">Calculate theoretical search space</button>
+        </form>
+        <div id="guessing-lab-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Choose a scenario to calculate its search space.</p></div>
+        <p class="result-caveat">This assumes uniformly random strings from the selected pool and exhaustive guessing in a simplified model. Real passwords are often patterned; real systems use rate limits, lockouts, and password hashing. The selected rates are hypothetical inputs, not measured attacker performance or a prediction.</p>
+      </section>
+
+      <section class="tool-card" id="url-inspector" aria-labelledby="url-inspector-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">10</span><div><p class="eyebrow">PHISHING AWARENESS</p><h2 id="url-inspector-title">Suspicious URL inspector</h2></div></div>
+        <p class="section-description">Review visible URL characteristics before opening a link. Inspection happens locally: PassGuard does not visit the URL, follow redirects, or contact the destination.</p>
+        <form id="url-inspector-form" class="tool-form">
+          <label for="url-inspector-input">URL to inspect</label>
+          <input id="url-inspector-input" name="url" type="text" maxlength="2048" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/path" required>
+          <p class="field-help">Do not paste private links containing access tokens or personal information. The input is cleared after each attempt; the report omits the path, query, fragment, and embedded credentials.</p>
+          <button class="button button-primary" type="submit">Inspect URL locally</button>
+        </form>
+        <div id="url-inspector-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">No URL has been inspected.</p></div>
+        <p class="result-caveat">This is an educational heuristic, not a reputation service or a verdict that a URL is safe or malicious. A clean result cannot detect every phishing technique, compromised website, redirect, or newly registered domain. Verify important links independently before entering credentials.</p>
+      </section>
+
+      <section class="tool-card diagnostics-card" id="crypto-lab" aria-labelledby="crypto-lab-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">11</span><div><p class="eyebrow">BROWSER CRYPTOGRAPHY</p><h2 id="crypto-lab-title">Cryptography laboratory</h2></div></div>
+        <p class="section-description">Experiment with browser-native hashing, password-based key derivation, and authenticated encryption. Operations run locally with the Web Crypto API; values are not sent to a server.</p>
+
+        <div class="crypto-module">
+          <h3>SHA-2 hashing</h3>
+          <p class="field-help">A digest is a one-way fingerprint, not encryption. The same input and algorithm produce the same digest.</p>
+          <form id="crypto-hash-form" class="tool-form">
+            <label for="crypto-hash-text">Text to hash</label>
+            <textarea id="crypto-hash-text" rows="3" maxlength="1000000" autocomplete="off" spellcheck="false"></textarea>
+            <label for="crypto-hash-algorithm">Hash algorithm</label>
+            <select id="crypto-hash-algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select>
+            <button class="button button-secondary" type="submit">Calculate digest</button>
+          </form>
+          <div id="crypto-hash-result" class="result-panel" aria-live="polite"><p class="result-placeholder">Digest will appear here.</p></div>
+        </div>
+
+        <div class="crypto-module">
+          <h3>PBKDF2 password-based key derivation</h3>
+          <p class="field-help">PBKDF2 derives a fixed-length key using a salt and repeated work. This is a teaching demo, not a login system or password-storage recommendation.</p>
+          <form id="pbkdf2-form" class="tool-form">
+            <label for="pbkdf2-password">Test password or phrase</label>
+            <input id="pbkdf2-password" type="password" autocomplete="off" required>
+            <label for="pbkdf2-salt">Salt (hexadecimal, at least 16 bytes)</label>
+            <input id="pbkdf2-salt" type="text" autocomplete="off" spellcheck="false" required>
+            <button id="generate-pbkdf2-salt" class="button button-secondary" type="button">Generate random salt</button>
+            <label for="pbkdf2-iterations">Iterations (100,000–2,000,000)</label>
+            <input id="pbkdf2-iterations" type="number" min="100000" max="2000000" step="10000" value="310000" required>
+            <button class="button button-primary" type="submit">Derive 256-bit key</button>
+          </form>
+          <div id="pbkdf2-result" class="result-panel" aria-live="polite"><p class="result-placeholder">Derived key will appear here.</p></div>
+        </div>
+
+        <div class="crypto-module">
+          <h3>AES-256-GCM authenticated encryption</h3>
+          <p class="field-help">Encrypt a short sample message. The lab generates a fresh 256-bit key and 96-bit IV for each operation. It displays the key only to let you perform the learning exercise.</p>
+          <form id="aes-encrypt-form" class="tool-form">
+            <label for="aes-plaintext">Sample plaintext</label>
+            <textarea id="aes-plaintext" rows="3" maxlength="1000000" autocomplete="off" required></textarea>
+            <button class="button button-primary" type="submit">Encrypt sample</button>
+          </form>
+          <div id="aes-encrypt-result" class="result-panel" aria-live="polite"><p class="result-placeholder">Ciphertext, IV, and demo key will appear here.</p></div>
+          <form id="aes-decrypt-form" class="tool-form crypto-decrypt-form">
+            <h4>Decrypt sample</h4>
+            <label for="aes-ciphertext">Ciphertext (hexadecimal)</label>
+            <textarea id="aes-ciphertext" rows="3" autocomplete="off" spellcheck="false" required></textarea>
+            <label for="aes-iv">IV (hexadecimal)</label>
+            <input id="aes-iv" type="text" autocomplete="off" spellcheck="false" required>
+            <label for="aes-key">AES-256 key (hexadecimal)</label>
+            <textarea id="aes-key" rows="2" autocomplete="off" spellcheck="false" required></textarea>
+            <button class="button button-secondary" type="submit">Decrypt and verify</button>
+          </form>
+          <div id="aes-decrypt-result" class="result-panel" aria-live="polite"><p class="result-placeholder">Decrypted text will appear here.</p></div>
+          <p class="result-caveat">Educational demonstration only. Do not paste real passwords, personal data, or confidential documents. The encryption key is intentionally exposed in this lab and must never be treated as protected storage.</p>
+        </div>
+      </section>
+
+      <div class="workspace-section-heading"><span>05</span><div><p class="eyebrow">BUILD SECURITY SKILLS</p><h2>Learning & Diagnostics</h2><p>Practice security awareness and review browser capabilities.</p></div></div>
+      <section class="tool-card diagnostics-card" id="learning-center" aria-labelledby="learning-center-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">12</span><div><p class="eyebrow">CYBERSECURITY AWARENESS</p><h2 id="learning-center-title">Security learning center</h2></div></div>
+        <p class="section-description">Short, practical lessons about safer authentication and phishing awareness. All lesson content and quiz grading run locally in this browser.</p>
+        <div class="lesson-grid">
+          <article class="lesson-card">
+            <h3>Use unique credentials</h3>
+            <p>Give every account a different password. A password manager can generate and maintain long, random credentials so one service's breach does not automatically expose another account.</p>
+          </article>
+          <article class="lesson-card">
+            <h3>Verify the destination</h3>
+            <p>Read the actual hostname carefully, not just a logo, display name, or link text. HTTPS encrypts a connection but does not certify that a website is honest.</p>
+          </article>
+          <article class="lesson-card">
+            <h3>Add phishing-resistant sign-in</h3>
+            <p>Use passkeys or hardware security keys where available. Keep recovery methods secure and never approve an unexpected sign-in prompt just to make it disappear.</p>
+          </article>
+        </div>
+        <div class="section-heading policy-simulator-heading"><div><p class="eyebrow">CHECK YOUR UNDERSTANDING</p><h3 id="security-quiz-title">Cybersecurity awareness quiz</h3></div></div>
+        <form id="security-quiz-form" class="tool-form" aria-labelledby="security-quiz-title">
+          <div id="security-quiz-questions"></div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Grade my answers</button>
+            <button class="button button-secondary" id="reset-security-quiz" type="reset">Reset quiz</button>
+          </div>
+        </form>
+        <div id="security-quiz-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Answer all questions to see your score and explanations.</p></div>
+        <p class="result-caveat">This is introductory awareness training, not a certification exam or a substitute for organization-specific security procedures.</p>
+      </section>
+
+      
+
       <section class="tool-card diagnostics-card" id="diagnostics" aria-labelledby="diagnostics-title">
-        <div class="section-heading"><span class="step-number" aria-hidden="true">05</span><div><p class="eyebrow">BROWSER CAPABILITIES</p><h2 id="diagnostics-title">Security diagnostics</h2></div></div>
+        <div class="section-heading"><span class="step-number" aria-hidden="true">13</span><div><p class="eyebrow">BROWSER CAPABILITIES</p><h2 id="diagnostics-title">Security diagnostics</h2></div></div>
         <p class="section-description">Check whether selected browser APIs are available. Some application-wide privacy conditions cannot be established by a capability check.</p>
         <button id="run-diagnostics" class="button button-secondary" type="button">Run diagnostics</button>
         <div id="diagnostics-result" class="result-panel diagnostics-results" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Run the checks to see which capabilities are available and which conditions cannot be verified here.</p></div>

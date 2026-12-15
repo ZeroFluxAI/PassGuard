@@ -24,13 +24,37 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
       - name: Run unit tests
         run: npm test
       - name: Run ESLint
         run: npm run lint
       - name: Build production assets
-        run: npm run build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log
+          if grep -q "Unable to parse HTML" build.log; then
+            echo "HTML parsing warnings must be fixed before release."
+            exit 1
+          fi
+      - name: Inspect production artifact contents
+        run: |
+          find dist -type f -print
+          if find dist -type f \( -name '*.map' -o -name '.env*' \) | grep -q .; then
+            echo 'Unexpected source map or environment file found in dist.'
+            exit 1
+          fi
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run browser tests
         run: npm run test:e2e
+      - name: Verify GitHub Pages project-site build
+        run: |
+          GITHUB_PAGES=true npm run build -- --outDir dist-pages
+          grep -q 'src="/PassGuard/assets/' dist-pages/index.html
+          grep -q 'href="/PassGuard/assets/' dist-pages/index.html
+          if find dist-pages -type f \( -name '*.map' -o -name '.env*' \) | grep -q .; then
+            echo 'Unexpected source map or environment file found in Pages output.'
+            exit 1
+          fi
