@@ -14,7 +14,8 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 ### Password generator
 - Configurable length from 8 to 128 characters.
 - Selectable uppercase, lowercase, numeric, and symbol classes.
-- Optional exclusion of ambiguous characters.
+- Optional exclusion of ambiguous characters and up to 64 user-selected characters.
+- Stops safely if exclusions empty any selected character class.
 - Uses Web Crypto random values and rejection sampling for bounded selection.
 - Fails closed when secure randomness is unavailable or fails.
 
