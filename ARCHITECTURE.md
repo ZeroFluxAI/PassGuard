@@ -30,7 +30,7 @@ PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaS
 - security-diagnostics.js: browser capability diagnostics.
 - crypto-lab.js: browser-native SHA-2 digests, PBKDF2 key derivation, and AES-256-GCM encryption/decryption for educational demonstrations.
 
-- guessing-cost-simulator.js: computes theoretical exhaustive-search space and illustrative guess-time estimates without attempting guesses.
+- security-learning.js: bundles introductory cybersecurity lessons' quiz questions and grades local answers without persistence.\n- guessing-cost-simulator.js: computes theoretical exhaustive-search space and illustrative guess-time estimates without attempting guesses.
 - url-inspector.js: parses HTTP/HTTPS URLs locally and returns hostname-only summaries with heuristic phishing-awareness indicators; it performs no network requests.
 
 ### Quality assurance
