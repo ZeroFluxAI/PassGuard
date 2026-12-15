@@ -33,12 +33,14 @@ PassGuard brings password generation, passphrase generation, heuristic password 
 ### Password policy auditor
 - Audits passwords against editable length and character requirements.
 - Supports an optional maximum length and whitespace rule.
+- Includes editable starter templates for long passphrases and mixed-character compatibility.
 - Reports policy compliance separately from password strength.
 
 ### Browser diagnostics and interface
 - Reports availability or callability of selected browser capabilities.
 - Clearly marks conditions that cannot be verified non-invasively.
 - Responsive layout, keyboard skip navigation, reduced-motion support, and a session-only dark/light theme toggle.
+- Explicit clipboard copy controls for generated values; copying is user-initiated and transfers the value to the system clipboard.
 
 ## Technology
 
