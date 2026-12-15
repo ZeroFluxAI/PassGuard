@@ -433,3 +433,19 @@ test("security audit exposes print-to-PDF only after generating a report", async
   await printButton.click();
   expect(await page.evaluate(() => window.__printCalled)).toBe(true);
 });
+
+
+test("security learning center grades the offline quiz and explains each answer", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#security-quiz-questions fieldset")).toHaveCount(6);
+  for (let index = 0; index < 6; index += 1) {
+    await page.locator(`input[name="question-${index}"]`).first().check();
+  }
+  await page.getByRole("button", { name: "Grade my answers" }).click();
+  await expect(page.locator("#security-quiz-result")).toContainText("Your score:");
+  await expect(page.locator("#security-quiz-result .result-list li")).toHaveCount(6);
+  await expect(page.locator("#security-quiz-result")).toContainText("HTTPS protects data in transit");
+  await page.getByRole("button", { name: "Reset quiz" }).click();
+  await expect(page.locator("#security-quiz-result")).toContainText("Answer all questions");
+  await expect(page.locator('input[name="question-0"]:checked')).toHaveCount(0);
+});
