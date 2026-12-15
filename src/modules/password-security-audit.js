@@ -56,14 +56,14 @@ const FIXED_POLICY_FAILURES = new Set([
 
 function isSafePolicyFailure(value) {
   return FIXED_POLICY_FAILURES.has(value)
-    || /^Must be at least \\d+ code points \\(currently \\d+\\)$/u.test(value)
-    || /^Exceeds maximum length of \\d+ code points \\(currently \\d+\\)$/u.test(value);
+    || /^Must be at least \d+ code points \(currently \d+\)$/u.test(value)
+    || /^Exceeds maximum length of \d+ code points \(currently \d+\)$/u.test(value);
 }
 
 function isSafeFinding(item) {
   if (item.category === "strength") {
     return FIXED_FINDINGS.has(item.message)
-      || /^Repeats a \\d+-character block \\d+ times\\.$/u.test(item.message);
+      || /^Repeats a \d+-character block \d+ times\.$/u.test(item.message);
   }
   if (item.category === "policy") return isSafePolicyFailure(item.message);
   return item.category === "breach" && item.message === "This password hash was found in the selected breach corpus.";
