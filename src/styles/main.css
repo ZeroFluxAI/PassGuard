@@ -408,3 +408,13 @@ input:focus, textarea:focus, select:focus { border-color: #55e2c2; box-shadow: 0
   .site-nav { column-gap: .25rem; }
   .nav-group summary { padding-inline: .55rem; font-size: .76rem; }
 }
+
+
+/* Keep header and content children within the tablet viewport */
+@media (min-width: 761px) and (max-width: 900px) {
+  .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .site-header > .site-nav { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .site-header > .header-actions { grid-column: 2; grid-row: 1; min-width: 0; }
+  .site-nav .nav-group { max-width: 100%; }
+  .main-content, .tool-grid, .tool-card, .hero { min-width: 0; }
+}
