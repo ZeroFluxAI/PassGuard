@@ -367,3 +367,30 @@ test("responsive layouts fit mobile, tablet, and desktop viewports", async ({ pa
     await page.screenshot({ path: testInfo.outputPath(`layout-${viewport.name}.png`), fullPage: true });
   }
 });
+
+
+test("URL inspector reports local indicators without exposing URL secrets or making requests", async ({ page }) => {
+  const requests = [];
+  await page.goto("/");
+  page.on("request", (request) => requests.push(request.url()));
+  const before = requests.length;
+  await page.locator("#url-inspector-input").fill("http://alice:secret@xn--e1afmkfd.example.a.b.c.d.e:8080/private?token=private-value");
+  await page.getByRole("button", { name: "Inspect URL locally" }).click();
+  await expect(page.locator("#url-inspector-result")).toContainText("Multiple or high-priority warning signs");
+  await expect(page.locator("#url-inspector-result")).toContainText("xn--e1afmkfd.example.a.b.c.d.e");
+  await expect(page.locator("#url-inspector-result")).toContainText("Embedded sign-in information");
+  const report = await page.locator("#url-inspector-result").innerText();
+  expect(report).not.toContain("secret");
+  expect(report).not.toContain("private-value");
+  expect(report).not.toContain("/private");
+  expect(requests).toHaveLength(before);
+});
+
+test("URL inspector distinguishes no obvious indicators from a safety guarantee", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#url-inspector-input").fill("https://example.com/path");
+  await page.getByRole("button", { name: "Inspect URL locally" }).click();
+  await expect(page.locator("#url-inspector-result")).toContainText("No obvious indicators found");
+  await expect(page.locator("#url-inspector-result")).toContainText("No indicators in this limited local checklist");
+  await expect(page.locator("#url-inspector")).toContainText("not a reputation service");
+});
