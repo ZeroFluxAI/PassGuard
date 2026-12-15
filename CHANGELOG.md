@@ -5,6 +5,7 @@ All notable changes to PassGuard are documented here.
 ## [1.3.0] - Unreleased
 
 ### Added
+- Numeric PIN generator for 4-12 digits, using Web Crypto and preserving leading zeroes.
 - Additional local password-pattern checks for date-like sequences and repeated multi-character blocks, integrated into analyzer warnings.
 - Unit coverage for the new pattern inspection module.
 
