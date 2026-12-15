@@ -150,6 +150,14 @@
           <button class="button button-primary" type="submit">Audit against policy</button>
         </form>
         <div id="policy-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Policy results will appear here.</p></div>
+        <div class="section-heading policy-simulator-heading"><div><p class="eyebrow">COMPARE POLICY FIT</p><h3 id="policy-simulator-title">Policy simulator</h3></div></div>
+        <p class="section-description">Compare 2-5 test candidates against the same rules above. Enter one candidate per line; blank lines are ignored. Use synthetic examples, not passwords protecting real accounts.</p>
+        <form id="policy-simulator-form" class="tool-form" aria-labelledby="policy-simulator-title">
+          <label for="policy-simulator-candidates">Test candidates (one per line)</label>
+          <textarea id="policy-simulator-candidates" name="candidates" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ExampleCandidate1!&#10;another-example2#"></textarea>
+          <button class="button button-secondary" type="submit">Simulate policy</button>
+        </form>
+        <div id="policy-simulator-result" class="result-panel" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Simulation summaries will appear here.</p></div>
       </section>
 
       <section class="tool-card diagnostics-card" id="diagnostics" aria-labelledby="diagnostics-title">
