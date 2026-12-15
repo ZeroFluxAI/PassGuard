@@ -76,6 +76,12 @@ The audit summary can be exported as a versioned JSON file. The export uses expl
 - Lookup requires an explicit consent checkbox and submit action; no incremental checks are performed. The input and consent are cleared after the request.
 - k-anonymity reduces disclosure but does not provide zero disclosure. A no-match result is not proof that a password is safe or unique.
 
+### Guessing-cost simulator
+- Calculates theoretical exhaustive-search combinations, search-space bits, average guess position, and illustrative time at a user-selected rate.
+- Uses exact BigInt arithmetic for the search-space count and supports lengths from 1 to 128.
+- Never attempts guesses, accepts no real account credentials, and makes no network requests.
+- Estimates assume uniformly random strings and are not real-world cracking benchmarks.
+
 ### Suspicious URL inspector
 - Parses HTTP and HTTPS URLs locally and reports explainable indicators such as embedded credentials, HTTP, punycode host labels, IP-address hosts, unusually deep hostnames, and selected non-standard ports.
 - The report omits URL paths, query strings, fragments, and embedded credentials.
