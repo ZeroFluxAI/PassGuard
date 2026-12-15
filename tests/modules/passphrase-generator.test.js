@@ -18,24 +18,24 @@ describe("passphrase generator", () => {
     const generated = generatePassphrase({ ...options, wordCount: 6 });
     const parts = generated.split(options.separator);
     const valid = parts.length === 6 && parts.every((word) => PASSPHRASE_WORDS.includes(word));
-    expect(PASSPHRASE_WORDS).toHaveLength(256);
-    expect(new Set(PASSPHRASE_WORDS).size).toBe(256);
+    expect(PASSPHRASE_WORDS).toHaveLength(7776);
+    expect(new Set(PASSPHRASE_WORDS).size).toBe(7776);
     expect(valid).toBe(true);
   });
 
   it("supports separator and capitalization settings", () => {
     useDeterministicCrypto();
-    const generated = generatePassphrase({ wordCount: 4, separator: ".", capitalize: true });
+    const generated = generatePassphrase({ wordCount: 6, separator: ".", capitalize: true });
     const parts = generated.split(".");
-    const valid = parts.length === 4 && parts.every((word) => /^[A-Z][a-z]+$/.test(word));
+    const valid = parts.length === 4 && parts.every((word) => /^[A-Z][a-z]+(?:-[a-z]+)*$/.test(word));
     expect(valid).toBe(true);
   });
 
   it("appends exactly four cryptographically selected digits when requested", () => {
     useDeterministicCrypto();
-    const generated = generatePassphrase({ wordCount: 3, separator: "-", includeNumber: true });
+    const generated = generatePassphrase({ wordCount: 6, separator: "-", includeNumber: true });
     const parts = generated.split("-");
-    const valid = parts.length === 4 && parts.slice(0, 3).every((word) => PASSPHRASE_WORDS.includes(word)) && /^\d{4}$/.test(parts[3]);
+    const valid = parts.length === 7 && parts.slice(0, 6).every((word) => PASSPHRASE_WORDS.includes(word)) && /^\d{4}$/.test(parts[3]);
     expect(valid).toBe(true);
   });
 
@@ -62,7 +62,7 @@ describe("passphrase generator", () => {
     expect(() => generatePassphrase({ ...options, separator: "x\n" })).toThrow(TypeError);
     useDeterministicCrypto();
     const emojiSeparator = String.fromCodePoint(0x1f600);
-    const generated = generatePassphrase({ wordCount: 3, separator: emojiSeparator.repeat(8) });
+    const generated = generatePassphrase({ wordCount: 6, separator: emojiSeparator.repeat(8) });
     expect(generated.includes(emojiSeparator.repeat(8))).toBe(true);
   });
 
