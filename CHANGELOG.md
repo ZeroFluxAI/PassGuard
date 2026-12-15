@@ -5,6 +5,7 @@ All notable changes to PassGuard are documented here.
 ## [1.3.0] - Unreleased
 
 ### Added
+- Policy simulator for comparing 2-5 test candidates against one configured policy, with per-candidate results and aggregate rule coverage that do not echo candidate values.
 - Local comparison and ranking for 2-5 password candidates, returning summary metadata without echoing candidate values.
 - Bulk generation of 1-10 distinct passwords, with duplicate rejection, bounded retries, and individual/batch copy controls.
 - Custom password-generator character exclusions, with validation that preserves every selected character class.
