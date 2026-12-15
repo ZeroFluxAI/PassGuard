@@ -476,3 +476,16 @@ test("interactive controls have accessible names and form fields have labels", a
   await expect(page.locator(".skip-link")).toHaveAttribute("href", "#main-content");
   await expect(page.locator("main#main-content")).toBeVisible();
 });
+
+
+test("dashboard shortcuts navigate to the primary PassGuard tools", async ({ page }) => {
+  await page.goto("/");
+  const shortcuts = page.locator(".dashboard-shortcuts a");
+  await expect(shortcuts).toHaveCount(4);
+  await expect(shortcuts.nth(0)).toHaveAttribute("href", "#password-generator");
+  await expect(shortcuts.nth(1)).toHaveAttribute("href", "#analysis");
+  await expect(shortcuts.nth(2)).toHaveAttribute("href", "#security-audit");
+  await expect(shortcuts.nth(3)).toHaveAttribute("href", "#learning-center");
+  await shortcuts.nth(2).click();
+  await expect(page.locator("#security-audit-title")).toBeInViewport();
+});
