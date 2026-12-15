@@ -51,6 +51,9 @@
             <label class="checkbox-line"><input name="symbols" type="checkbox" checked> Symbols</label>
             <label class="checkbox-line"><input name="excludeAmbiguous" type="checkbox"> Exclude I, l, 1, O, 0, and |</label>
           </div></fieldset>
+          <label for="exclude-characters">Additional characters to exclude (optional)</label>
+          <input id="exclude-characters" name="excludeCharacters" type="text" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="exclude-characters-help">
+          <p id="exclude-characters-help" class="field-help">Enter up to 64 characters. Every matching character will be removed from the selected pools. If an entire selected class is excluded, generation is stopped.</p>
           <button class="button button-primary" type="submit">Generate password</button>
         </form>
         <div id="password-generation-result" class="result-panel generated-result" aria-live="polite" aria-atomic="true"><p class="result-placeholder">A generated password will appear here.</p></div>
