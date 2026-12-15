@@ -59,6 +59,13 @@ PassGuard brings password generation, passphrase generation, numeric PIN generat
 - Reports per-candidate compliance, failed-rule explanations, duplicate positions, and aggregate rule coverage without echoing candidate values.
 - Blank lines are ignored. Candidate text remains in the textarea until cleared or the page is left; use synthetic examples, not real account passwords.
 
+### Personal password security audit
+- Combines the local heuristic strength analyzer and currently configured policy into one summary-only report.
+- Shows strength score/category, Unicode code-point length, policy pass count, findings, and next-step recommendations.
+- Clears the audit password input after report generation and never returns the submitted value from the report module.
+- Clearly marks breach status as not checked; the separate online lookup remains an explicit, consent-based action.
+- This report is guidance, not an entropy measurement or proof of account security.
+
 ### Known breach check
 - Optional Have I Been Pwned Pwned Passwords lookup using its SHA-1 k-anonymity range endpoint.
 - The password is hashed in the browser; only the first five SHA-1 hexadecimal characters are sent. The full hash suffix is compared locally.
