@@ -6,6 +6,7 @@ import { generatePasswordBatch } from "./modules/password-batch-generator.js";
 import { generatePassphrase } from "./modules/passphrase-generator.js";
 import { generatePin } from "./modules/pin-generator.js";
 import { analyzePassword } from "./modules/password-analyzer.js";
+import { comparePasswordCandidates } from "./modules/password-candidate-comparison.js";
 import { auditPasswordPolicy } from "./modules/policy-auditor.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
 
@@ -25,6 +26,9 @@ const pinGenerationResult = document.querySelector("#pin-generation-result");
 const analysisForm = document.querySelector("#analysis-form");
 const analysisPassword = document.querySelector("#analysis-password");
 const analysisResult = document.querySelector("#analysis-result");
+const comparisonForm = document.querySelector("#comparison-form");
+const comparisonCandidates = document.querySelector("#comparison-candidates");
+const comparisonResult = document.querySelector("#comparison-result");
 const policyForm = document.querySelector("#policy-form");
 const policyPassword = document.querySelector("#policy-password");
 const policyResult = document.querySelector("#policy-result");
@@ -219,6 +223,29 @@ analysisForm.addEventListener("submit", (event) => {
     renderAnalysis(analyzePassword(analysisPassword.value));
   } catch {
     showMessage(analysisResult, "Analysis could not be completed. Check the input and try again.");
+  }
+});
+
+
+comparisonForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const candidates = comparisonCandidates.value.split(/\\r?\\n/);
+    const results = comparePasswordCandidates(candidates);
+    resetResult(comparisonResult, "result-panel comparison-results");
+    const list = element("ol", "result-list comparison-list");
+    for (const result of results) {
+      const item = element("li", "comparison-item");
+      item.append(element("h3", "result-heading", `Rank ${result.rank}: Candidate ${result.candidate}`));
+      item.append(element("p", "score-line", `Heuristic score: ${result.score} out of 100 (${result.strength.replaceAll("-", " ")})`));
+      item.append(element("p", "result-detail", `Length: ${result.length} Unicode code points`));
+      appendList(item, "Warnings", result.warnings, "result-list warning-list");
+      appendList(item, "Suggestions", result.feedback);
+      list.append(item);
+    }
+    comparisonResult.append(list);
+  } catch (error) {
+    showMessage(comparisonResult, error instanceof TypeError ? error.message : "Comparison could not be completed.");
   }
 });
 
