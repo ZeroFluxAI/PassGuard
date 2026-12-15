@@ -76,6 +76,12 @@ The audit summary can be exported as a versioned JSON file. The export uses expl
 - Lookup requires an explicit consent checkbox and submit action; no incremental checks are performed. The input and consent are cleared after the request.
 - k-anonymity reduces disclosure but does not provide zero disclosure. A no-match result is not proof that a password is safe or unique.
 
+### Suspicious URL inspector
+- Parses HTTP and HTTPS URLs locally and reports explainable indicators such as embedded credentials, HTTP, punycode host labels, IP-address hosts, unusually deep hostnames, and selected non-standard ports.
+- The report omits URL paths, query strings, fragments, and embedded credentials.
+- Never visits the submitted URL, follows redirects, resolves DNS, or contacts a reputation service.
+- Results are heuristic awareness guidance only; no-indicator results do not establish that a destination is safe.
+
 ### Browser diagnostics and interface
 - Reports availability or callability of selected browser capabilities.
 - Clearly marks conditions that cannot be verified non-invasively.
