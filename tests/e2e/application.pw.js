@@ -105,7 +105,7 @@ test("analysis section renders results without echoing the entered value", async
 });
 
 test("candidate comparison ranks summaries without echoing candidate values", async ({ page }) => {
-  const candidates = ["synthetic-weak-candidate-11", "kP9#mX2$vL8!qZ4@wR7*", "synthetic-weak-candidate-11"];
+  const candidates = ["password", "kP9#mX2$vL8!qZ4@wR7*", "password"];
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Password candidate comparison" })).toBeVisible();
   await page.locator("#comparison-candidates").fill(candidates.join("\n"));
