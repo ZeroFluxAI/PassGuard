@@ -179,6 +179,9 @@
           <p class="field-help">Use a synthetic test value, not a password protecting an account. The input is cleared after the report is generated.</p>
           <button class="button button-primary" type="submit">Generate security audit</button>
         </form>
+        <div class="form-actions audit-export-actions">
+          <button class="button button-secondary" id="export-security-audit" type="button" hidden>Export password-free JSON report</button>
+        </div>
         <div id="security-audit-result" class="result-panel audit-report" aria-live="polite" aria-atomic="true"><p class="result-placeholder">Your combined audit summary will appear here.</p></div>
       </section>
 
