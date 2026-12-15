@@ -366,8 +366,10 @@ exportSecurityAuditButton.addEventListener("click", () => {
     const link = element("a");
     link.href = url;
     link.download = "passguard-security-audit.json";
+    document.body.append(link);
     link.click();
-    URL.revokeObjectURL(url);
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   } catch {
     showMessage(securityAuditResult, "The audit report could not be exported.");
   }
