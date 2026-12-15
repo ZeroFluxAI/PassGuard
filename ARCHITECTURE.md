@@ -2,60 +2,53 @@
 
 ## Overview
 
-PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaScript ES modules.
-
-Vite provides local development and production builds. Application functionality runs in the browser without an application backend.
+PassGuard is a browser-based application built with HTML, CSS, and vanilla JavaScript ES modules. Vite provides local development and production builds. Application functionality runs in the browser without an application backend.
 
 ## Application components
 
 ### Application entry point
-- `src/main.js`: application initialization and user-interface integration.
-- `index.html`: document structure.
-- `src/styles/main.css`: application presentation.
+- index.html: document structure and accessible landmarks.
+- src/main.js: application initialization and user-interface integration.
+- src/theme.js: session-only dark/light theme control and skip navigation.
+- src/policy-presets.js: editable starter templates for the policy auditor.
+- src/styles/main.css: primary application presentation.
+- src/styles/theme.css: light-theme overrides and generated-value controls.
 
 ### Functional modules
-- `password-generator.js`: configurable password generation.
-- `passphrase-generator.js`: configurable passphrase generation.
-- `passphrase-word-list.js`: bundled local word list.
-- `password-analyzer.js`: local strength analysis.
-- `policy-auditor.js`: password policy evaluation.
-- `secure-random.js`: secure random selection utilities.
-- `security-diagnostics.js`: browser capability diagnostics.
+- password-generator.js: configurable password generation.
+- passphrase-generator.js: configurable passphrase generation without repeated words.
+- passphrase-word-list.js: bundled local word list (256 entries).
+- password-analyzer.js: local heuristic strength analysis.
+- policy-auditor.js: password policy evaluation.
+- secure-random.js: secure random selection utilities.
+- security-diagnostics.js: browser capability diagnostics.
 
 ### Quality assurance
 - Vitest: unit and module tests.
 - Playwright: browser-level and end-to-end tests.
 - ESLint: static code analysis.
+- GitHub Actions: automated unit tests, lint, production build, and browser tests.
 
 ## Security design
-
-- Use `crypto.getRandomValues()` for security-sensitive random selection.
+- Use crypto.getRandomValues() for security-sensitive random selection.
 - Use rejection sampling where unbiased bounded selection is required.
 - Fail closed if secure randomness is unavailable.
-- Do not use `Math.random()` for password generation.
+- Do not use Math.random() for password generation.
 - Avoid intentionally transmitting, persisting, or logging password values.
-- Use safe DOM APIs and `textContent` for user-derived text.
+- Use safe DOM APIs and textContent for user-derived text.
+- Clipboard access is explicit and user initiated; copied values are then subject to operating-system clipboard behavior.
+- Keep heuristic strength analysis separate from policy compliance.
 
 ## Build and verification
 
-Development:
+Development: npm run dev
 
-`npm run dev`
+Production build: npm run build
 
-Production build:
+Unit tests: npm test
 
-`npm run build`
+Lint: npm run lint
 
-Unit tests:
+Browser tests: npm run test:e2e
 
-`npm test`
-
-Lint:
-
-`npm run lint`
-
-Browser tests:
-
-`npm run test:e2e`
-
-See SECURITY.md for the boundaries of the application's security and privacy claims.
+See SECURITY.md and THREAT_MODEL.md for the boundaries of the application's security and privacy claims.

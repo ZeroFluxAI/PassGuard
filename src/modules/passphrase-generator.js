@@ -36,8 +36,10 @@ function validateOptions(options) {
 }
 
 /**
- * Generates a passphrase from a bundled local word list using Web Crypto.
- * Words are selected independently with replacement; duplicates can occur.
+ * Generates a passphrase from the bundled local word list using Web Crypto.
+ * Words are selected uniformly without replacement, so a phrase contains no
+ * duplicate words. The list size and word-selection assumptions limit the
+ * maximum choice space; see SECURITY.md.
  * @param {{wordCount: number, separator: string, capitalize?: boolean, includeNumber?: boolean}} options
  * @returns {string}
  * @throws {TypeError} For invalid options.
@@ -45,10 +47,19 @@ function validateOptions(options) {
  */
 export function generatePassphrase(options) {
   validateOptions(options);
-  const words = Array.from({ length: options.wordCount }, () => {
-    const word = PASSPHRASE_WORDS[randomIndexBelow(PASSPHRASE_WORDS.length)];
-    return options.capitalize ? word[0].toUpperCase() + word.slice(1) : word;
-  });
+  const availableWords = [...PASSPHRASE_WORDS];
+  const words = [];
+
+  // Partial Fisher-Yates shuffle: uniformly select distinct words.
+  for (let index = 0; index < options.wordCount; index += 1) {
+    const selectedIndex = index + randomIndexBelow(availableWords.length - index);
+    [availableWords[index], availableWords[selectedIndex]] = [
+      availableWords[selectedIndex],
+      availableWords[index]
+    ];
+    const word = availableWords[index];
+    words.push(options.capitalize ? word[0].toUpperCase() + word.slice(1) : word);
+  }
 
   if (options.includeNumber) {
     words.push(String(randomIndexBelow(10_000)).padStart(4, '0'));

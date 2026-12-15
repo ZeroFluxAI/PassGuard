@@ -1,0 +1,21 @@
+name: Publish PassGuard release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Create GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create release from pushed tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$RELEASE_TAG" --title "PassGuard $RELEASE_TAG" --generate-notes
