@@ -89,6 +89,12 @@ The audit summary can be exported as a versioned JSON file. The export uses expl
 - Never visits the submitted URL, follows redirects, resolves DNS, or contacts a reputation service.
 - Results are heuristic awareness guidance only; no-indicator results do not establish that a destination is safe.
 
+### Security learning center
+- Includes concise lessons on unique passwords, destination verification, and phishing-resistant authentication.
+- Provides a six-question multiple-choice awareness quiz with per-question explanations and a reset control.
+- Quiz content and grading run locally; answers are not persisted or transmitted.
+- Introductory education only, not a certification or substitute for organizational policy.
+
 ### Browser diagnostics and interface
 - Reports availability or callability of selected browser capabilities.
 - Clearly marks conditions that cannot be verified non-invasively.
