@@ -11,6 +11,69 @@ import { auditPasswordPolicy } from "./policy-auditor.js";
 
 const BREACH_STATES = new Set(["not-checked", "found", "not-found"]);
 
+const STRENGTH_CATEGORIES = new Set(["very-weak", "weak", "moderate", "strong", "very-strong"]);
+const PENALTY_REASONS = new Set([
+  "Repeated character clusters",
+  "Sequential or keyboard patterns",
+  "Only one basic character type",
+  "Capitalized word followed by trailing digits"
+]);
+const FIXED_FINDINGS = new Set([
+  "This is a commonly used password that is easily guessed by automated attacks.",
+  "This password uses predictable leetspeak substitutions of a common password.",
+  "Repeating a single character provides virtually no security.",
+  "Contains consecutive repeated characters, which reduces effective entropy.",
+  "Contains predictable sequential or keyboard patterns (e.g., \"123\", \"abc\", or \"qwe\").",
+  "Contains a recognizable keyboard-row sequence.",
+  "May contain a year or date-like sequence that could be guessed from personal information.",
+  "Password contains only digits, making it vulnerable to rapid numeric searches.",
+  "Password contains only letters without numbers or special symbols.",
+  "Password is under 8 code points, which is vulnerable to brute-force attacks.",
+  "Follows a predictable pattern (capitalized word followed by trailing digits).",
+  "This password hash was found in the selected breach corpus."
+]);
+const FIXED_RECOMMENDATIONS = new Set([
+  "Increase password length to at least 12 to 16 code points.",
+  "Add uppercase letters to increase the character pool.",
+  "Add lowercase letters.",
+  "Include numbers to diversify character composition.",
+  "Include special symbols (e.g. !@#$%^&*) to significantly expand entropy.",
+  "Avoid sequential runs and repeated consecutive characters.",
+  "Strong password structure. Avoid reusing this password across different accounts.",
+  "Consider using a multi-word passphrase for high entropy that remains easy to remember.",
+  "Replace this password anywhere it is used; never reuse it.",
+  "Breach status has not been checked. The optional online check is a separate, consent-based action.",
+  "No match was returned by the checked corpus; this does not prove the password is safe or unique."
+]);
+const FIXED_POLICY_FAILURES = new Set([
+  "Must contain at least one uppercase letter",
+  "Must contain at least one lowercase letter",
+  "Must contain at least one number",
+  "Must contain at least one special symbol",
+  "Must not contain whitespace characters"
+]);
+
+function isSafePolicyFailure(value) {
+  return FIXED_POLICY_FAILURES.has(value)
+    || /^Must be at least \\d+ code points \\(currently \\d+\\)$/u.test(value)
+    || /^Exceeds maximum length of \\d+ code points \\(currently \\d+\\)$/u.test(value);
+}
+
+function isSafeFinding(item) {
+  if (item.category === "strength") {
+    return FIXED_FINDINGS.has(item.message)
+      || /^Repeats a \\d+-character block \\d+ times\\.$/u.test(item.message);
+  }
+  if (item.category === "policy") return isSafePolicyFailure(item.message);
+  return item.category === "breach" && item.message === "This password hash was found in the selected breach corpus.";
+}
+
+function isSafeRecommendation(value) {
+  if (FIXED_RECOMMENDATIONS.has(value)) return true;
+  return value.startsWith("Policy: ") && value.endsWith(".")
+    && isSafePolicyFailure(value.slice("Policy: ".length, -1));
+}
+
 /** Serialize a strict allowlist of password-free audit fields. */
 export function serializePasswordSecurityAudit(audit, generatedAt = new Date().toISOString()) {
   if (!audit || typeof audit !== "object" || Array.isArray(audit)) throw new TypeError("An audit report is required.");
@@ -63,14 +126,18 @@ export function serializePasswordSecurityAudit(audit, generatedAt = new Date().t
     findings: findings.map((item) => ({ category: item.category, message: item.message })),
     recommendations: [...recommendations]
   };
-  if (!Number.isFinite(safeReport.strength.score) || !Number.isFinite(safeReport.strength.length)
-    || typeof safeReport.strength.category !== "string"
+  if (!Number.isInteger(safeReport.strength.score) || safeReport.strength.score < 0 || safeReport.strength.score > 100
+    || !Number.isInteger(safeReport.strength.length) || safeReport.strength.length < 0 || safeReport.strength.length > 1_000_000
+    || !STRENGTH_CATEGORIES.has(safeReport.strength.category)
     || typeof safeReport.policy.passed !== "boolean"
     || !Number.isInteger(safeReport.policy.passedChecks) || !Number.isInteger(safeReport.policy.totalChecks)
-    || safeReport.policy.failures.some((item) => typeof item !== "string")
-    || safeReport.findings.some((item) => typeof item.category !== "string" || typeof item.message !== "string")
-    || safeReport.recommendations.some((item) => typeof item !== "string")
-    || safeReport.strength.scoreBreakdown.penalties.some((item) => typeof item.reason !== "string" || !Number.isFinite(item.points))) {
+    || safeReport.policy.totalChecks < 1 || safeReport.policy.totalChecks > 7
+    || safeReport.policy.passedChecks < 0 || safeReport.policy.passedChecks > safeReport.policy.totalChecks
+    || safeReport.policy.failures.length !== safeReport.policy.totalChecks - safeReport.policy.passedChecks
+    || safeReport.policy.failures.some((item) => typeof item !== "string" || !isSafePolicyFailure(item))
+    || safeReport.findings.some((item) => typeof item.category !== "string" || typeof item.message !== "string" || !isSafeFinding(item))
+    || safeReport.recommendations.some((item) => typeof item !== "string" || !isSafeRecommendation(item))
+    || safeReport.strength.scoreBreakdown.penalties.some((item) => typeof item.reason !== "string" || !PENALTY_REASONS.has(item.reason) || !Number.isFinite(item.points))) {
     throw new TypeError("The audit report contains invalid fields.");
   }
   return JSON.stringify(safeReport, null, 2);
