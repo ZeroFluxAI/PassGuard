@@ -158,6 +158,26 @@ test("personal security audit combines local findings without echoing input", as
   await expect(page.locator("#security-audit-password")).toHaveValue("");
 });
 
+test("security audit exports a password-free JSON report", async ({ page }) => {
+  await page.goto("/");
+  const testValue = "synthetic-export-value-42!";
+  await page.locator("#security-audit-password").fill(testValue);
+  await page.getByRole("button", { name: "Generate security audit" }).click();
+  const exportButton = page.getByRole("button", { name: "Export password-free JSON report" });
+  await expect(exportButton).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await exportButton.click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("passguard-security-audit.json");
+  const downloadPath = await download.path();
+  const { readFile } = await import("node:fs/promises");
+  const report = JSON.parse(await readFile(downloadPath, "utf8"));
+  expect(report.schemaVersion).toBe(1);
+  expect(report.assessment).toBeTruthy();
+  expect(JSON.stringify(report)).not.toContain(testValue);
+  expect(JSON.stringify(report)).not.toContain('"password"');
+});
+
 test("breach lookup sends only a five-character SHA-1 prefix after consent", async ({ page }) => {
   const fullHash = "5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8";
   const suffix = fullHash.slice(5);
