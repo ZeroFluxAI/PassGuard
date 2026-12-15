@@ -25,11 +25,11 @@ describe("generatePassphrase", () => {
 
   it("supports the optional four-digit suffix", () => {
     const phrase = generatePassphrase({
-      wordCount: 3,
+      wordCount: 6,
       separator: "-",
       includeNumber: true
     });
-    expect(phrase.split("-")).toHaveLength(4);
+    expect(phrase.split("-")).toHaveLength(7);
     expect(phrase.split("-").at(-1)).toMatch(/^\d{4}$/);
   });
 
