@@ -3,6 +3,7 @@ import "./theme.js";
 import "./policy-presets.js";
 import { generatePassword } from "./modules/password-generator.js";
 import { generatePassphrase } from "./modules/passphrase-generator.js";
+import { generatePin } from "./modules/pin-generator.js";
 import { analyzePassword } from "./modules/password-analyzer.js";
 import { auditPasswordPolicy } from "./modules/policy-auditor.js";
 import { runSecurityDiagnostics } from "./modules/security-diagnostics.js";
@@ -14,6 +15,9 @@ const passphraseGeneratorForm = document.querySelector("#passphrase-generator-fo
 const passphraseWordCountInput = document.querySelector("#passphrase-word-count");
 const passphraseSeparatorInput = document.querySelector("#passphrase-separator");
 const passphraseGenerationResult = document.querySelector("#passphrase-generation-result");
+const pinGeneratorForm = document.querySelector("#pin-generator-form");
+const pinLengthInput = document.querySelector("#pin-length");
+const pinGenerationResult = document.querySelector("#pin-generation-result");
 const analysisForm = document.querySelector("#analysis-form");
 const analysisPassword = document.querySelector("#analysis-password");
 const analysisResult = document.querySelector("#analysis-result");
@@ -135,6 +139,16 @@ passphraseGeneratorForm.addEventListener("submit", (event) => {
     renderGeneratedValue(passphraseGenerationResult, "Generated passphrase", generated);
   } catch (error) {
     showGenerationFailure(passphraseGenerationResult, error, "Secure randomness is unavailable or failed. No passphrase was generated.");
+  }
+});
+
+pinGeneratorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const generated = generatePin({ length: pinLengthInput.valueAsNumber });
+    renderGeneratedValue(pinGenerationResult, "Generated PIN", generated);
+  } catch (error) {
+    showGenerationFailure(pinGenerationResult, error, "Secure randomness is unavailable or failed. No PIN was generated.");
   }
 });
 
